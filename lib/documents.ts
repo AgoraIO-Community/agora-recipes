@@ -19,6 +19,11 @@ export function documentLanguageName(language?: string): string {
   return ({ en: "English", "zh-Hans": "简体中文", "zh-Hant": "繁體中文", ja: "日本語", hi: "हिन्दी", es: "Español", "pt-BR": "Português (Brasil)", pt: "Português", zh: "中文" } as Record<string, string>)[language ?? ""] ?? language ?? "Language not specified"
 }
 
+/** A guide-language note is useful only when the guide's language is known and differs from the site. */
+export function showsDocumentLanguageNote(language: string | undefined, locale: string): boolean {
+  return Boolean(language && language !== locale)
+}
+
 export function documentPath(slug: string, key?: string): string {
   return `/recipes/${slug}${key ? `/guide/${encodeURIComponent(key)}` : ""}`
 }

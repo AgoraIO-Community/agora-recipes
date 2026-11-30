@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { scrollOverflowState } from "@/lib/scroll-overflow.mjs";
 
 function InputGroup({ className, size = "default", ...props }: React.ComponentProps<"div"> & { size?: "default" | "search" }) {
   return (
@@ -128,14 +129,44 @@ function InputGroupInput({
   );
 }
 
+/** Keeps `data-overflow` on a read-only scroller current so CSS can fade its hidden edges. */
+function useScrollOverflow(ref: React.RefObject<HTMLTextAreaElement | null>, enabled: boolean, content: unknown) {
+  React.useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    if (!enabled) {
+      element.removeAttribute("data-overflow");
+      return;
+    }
+    const update = () => element.setAttribute("data-overflow", scrollOverflowState(element));
+    update();
+    element.addEventListener("scroll", update, { passive: true });
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(element);
+    return () => {
+      element.removeEventListener("scroll", update);
+      observer?.disconnect();
+    };
+  }, [ref, enabled, content]);
+}
+
 function InputGroupTextarea({
   className,
+  ref,
   ...props
 }: React.ComponentProps<"textarea">) {
+  const local = React.useRef<HTMLTextAreaElement>(null);
+  useScrollOverflow(local, Boolean(props.readOnly), props.value);
+  const setRef = React.useCallback((node: HTMLTextAreaElement | null) => {
+    local.current = node;
+    if (typeof ref === "function") return ref(node);
+    if (ref) ref.current = node;
+  }, [ref]);
   return (
     <Textarea
       data-slot="input-group-control"
       className={cn("ag-composer-textarea", className)}
+      ref={setRef}
       {...props}
     />
   );

@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useState } from "react"
 import { useIsMobile } from "@/hooks/use-mobile"
-import { ArrowDownWideNarrow, ChevronDown, Grid2X2, List, Search, SlidersHorizontal } from "lucide-react"
+import { ArrowDownWideNarrow, ChevronDown, Github, Grid2X2, List, Search, SlidersHorizontal } from "lucide-react"
 import { RecipeDocument } from "@/components/recipe-document"
 import { RecipeCard } from "@/components/recipe-card"
 import type { RecipeSummary } from "@/lib/recipe-discovery"
@@ -12,6 +12,10 @@ import { usePrivacySettings } from "@/components/privacy-provider"
 import { Disclosure, DisclosureTrigger, DisclosureContent } from "@/components/ui/disclosure"
 import { Toolbar, ToolbarActions } from "@/components/ui/toolbar"
 import { CodePanel, CopyTextButton } from "@/components/code-panel"
+import { RecipeCommandBlock } from "@/components/recipe-command-block"
+import { buildRecipePrompt } from "@/lib/recipe-prompt.mjs"
+import { LocaleProvider } from "@/components/locale-provider"
+import type { Messages } from "@/lib/locales"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button, ButtonArrow } from "@/components/ui/button"
@@ -36,8 +40,13 @@ import { Textarea } from "@/components/ui/textarea"
 import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
+const exampleMeta = { title: "Example Voice Assistant", recipeUrl: "https://github.com/example/project/blob/main/README.md", mainRepoUrl: "https://github.com/example/project", setup: { directory: "my-app", testRequest: "Find running shoes under GBP 150." } }
+const exampleDocument = { rawUrl: "https://raw.githubusercontent.com/example/project/main/README.md" }
+const examplePrompt = buildRecipePrompt(exampleMeta, exampleDocument, "example")
+const exampleChinaPrompt = buildRecipePrompt(exampleMeta, exampleDocument, "example", "cn")
+
 /** Live reference for shared primitives; all state is local and disposable. */
-export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSummary[] }) {
+export function DesignSystemShowcase({ cardExamples, simplifiedChinese }: { cardExamples: RecipeSummary[]; simplifiedChinese: Messages }) {
   const mobile = useIsMobile()
   const openPrivacy = usePrivacySettings()
   const [category, setCategory] = useState("all")
@@ -58,6 +67,7 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
       </div>
       <div className="ds-row" data-reference="directional-actions"><Button>Start a submission<ButtonArrow /></Button><Button disabled>Unavailable<ButtonArrow /></Button><Button variant="outline" disabled>Unavailable picker</Button><Button busy>Copy recipe</Button><Button variant="destructive">Remove selection</Button></div>
       <div className="ds-row"><CopyTextButton text="Recipes design system example" label="Copy example" subject="Example" variant="outline" /><span className="ds-caption">Copies example text. Label space stays reserved through every state.</span></div>
+      <div className="ds-row" data-reference="copy-compact"><CopyTextButton text="Recipes design system example" label="Copy" subject="Example" variant="outline" compact /><span className="ds-caption">Compact copy hugs icon and label with no reserved width; the icon swap and status text carry feedback.</span></div>
     </section>
 
     <section aria-labelledby="ds-recipe-cards"><h2 id="ds-recipe-cards">Recipe cards and cover actions</h2><p>Actual cards with missing media, video, and live Demo destinations. Video posters open the on-site player; Open demo is a separate action. Demo-only covers open Demo, and titles open details.</p>
@@ -99,15 +109,27 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
       <Field><FieldLabel htmlFor="ds-notes">Description</FieldLabel><Textarea id="ds-notes" placeholder="Describe what someone can build." /></Field>
     </FieldGroup></section>
 
-    <section aria-labelledby="ds-reader"><h2 id="ds-reader">Reader and document tools</h2><p>The actual reader, CLI command and shared disclosure used on recipe pages.</p>
-      <div className="ds-row"><CodePanel code="agora init example --recipe example" label="Agora CLI" variant="inline" /><ShareActions url="https://github.com/AgoraIO-Community/agora-recipes" title="Recipes example" /></div>
-      <RecipeDocument markdown="# Example recipe\n\nUse the guide or copy its Markdown."><div className="prose-recipe"><p>A reading plane with the same control bar as the real recipe.</p><CodePanel code="agora --help" label="Shell" /><Disclosure><DisclosureTrigger meta="2">Requirements and setup</DisclosureTrigger><DisclosureContent>Bring your project and a public repository.</DisclosureContent></Disclosure></div></RecipeDocument>
+    <section aria-labelledby="ds-reader"><h2 id="ds-reader">Reader and document tools</h2><p>The actual recipe actions, CLI command, reader and shared disclosure used on recipe pages. The composer’s Copy is the one primary action. The Markdown tab fills the reader as one fixed-height scroller.</p>
+      <div className="ds-hero-example" data-reference="recipe-run-block">
+        <p className="ds-caption">GitHub and Share close the meta row as outline icon buttons. The Demo lives on the preview cover.</p>
+        <div className="detail-meta detail-meta--recipe"><span className="detail-meta__items"><span>TypeScript</span><span>Intermediate</span><span>Agora</span></span><span className="detail-meta__actions"><IconButton asChild variant="outline" label="Source on GitHub (opens in a new tab)"><a href="https://github.com/AgoraIO-Community/agora-recipes" target="_blank" rel="noreferrer"><Github aria-hidden="true" /></a></IconButton><ShareActions url="https://github.com/AgoraIO-Community/agora-recipes" title="Recipes example" /></span></div>
+        <p className="ds-caption">Line tabs above a read-only text-area field; overflowing text fades at its hidden edges. The field keeps at least three lines and grows when the hero stretches it. The block-end Copy is the page’s one primary action; the Prompt tab joins an Open prompt in… menu. Hints below open the setup popovers.</p>
+        <RecipeCommandBlock command="agora init my-recruitment-app --recipe agora-recruitment-screening-assistant-demo" prompt={examplePrompt} />
+        <p className="ds-caption">A single view (a guide without CLI) shows a plain label and no hints. The Prompt view starts its action row with View full prompt, which opens the whole prompt in a dialog with one Copy in its footer.</p>
+        <RecipeCommandBlock prompt={examplePrompt} />
+        <p className="ds-caption">zh-Hans starts on Agora（中国）: the CLI adds the login line, the prompt and Install steps switch, and 中国区域配置 holds the region choice.</p>
+        <div lang="zh-Hans" data-reference="run-block-zh-hans"><LocaleProvider locale="zh-Hans" messages={simplifiedChinese}><RecipeCommandBlock command="agora init my-app --recipe example" prompt={examplePrompt} chinaPrompt={exampleChinaPrompt} /></LocaleProvider></div>
+        <p className="ds-caption">Hint button: 12px secondary text with a dashed underline; hover and focus raise the text to the foreground. Phone and coarse pointers get a 46px hit area.</p>
+        <div className="ds-row" data-reference="button-hint"><Button variant="hint">New to Agora CLI?</Button><Button variant="hint">A longer hint label that wraps inside narrow bounded layouts on phones</Button><Button variant="hint" disabled>Unavailable hint</Button></div>
+      </div>
+      <RecipeDocument markdown={"# Example recipe\n\nUse the guide or copy its Markdown."}><div className="prose-recipe"><p>A reading plane with the same control bar as the real recipe.</p><CodePanel code="agora --help" label="Shell" /><Disclosure><DisclosureTrigger meta="2">Requirements and setup</DisclosureTrigger><DisclosureContent>Bring your project and a public repository.</DisclosureContent></Disclosure></div></RecipeDocument>
     </section>
 
     <section aria-labelledby="ds-surfaces"><h2 id="ds-surfaces">Floating surfaces</h2><p>Menus share the optical surface. Forms and reading content stay solid.</p><div className="ds-row">
       <DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline">Actions</Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuGroup><DropdownMenuItem>Open guide</DropdownMenuItem><DropdownMenuCheckboxItem checked={includeVideo} onCheckedChange={setIncludeVideo}>Include video</DropdownMenuCheckboxItem><DropdownMenuSub><DropdownMenuSubTrigger>Source options</DropdownMenuSubTrigger><DropdownMenuSubContent><DropdownMenuGroup><DropdownMenuItem>View source</DropdownMenuItem></DropdownMenuGroup></DropdownMenuSubContent></DropdownMenuSub><DropdownMenuItem disabled>Unavailable action</DropdownMenuItem></DropdownMenuGroup></DropdownMenuContent></DropdownMenu>
       <Popover><PopoverTrigger asChild><Button variant="outline">Details</Button></PopoverTrigger><PopoverContent><p>One compact surface for secondary information.</p></PopoverContent></Popover>
       <Dialog><DialogTrigger asChild><Button variant="outline">Open dialog</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Review recipe</DialogTitle><DialogDescription>Example dialog. Escape dismisses it and restores trigger focus.</DialogDescription></DialogHeader><DialogBody>A solid reading plane inside the floating frame.</DialogBody><DialogFooter><DialogClose asChild><Button variant="outline">Done</Button></DialogClose></DialogFooter></DialogContent></Dialog>
+      <Dialog><DialogTrigger asChild><Button variant="outline">Open reading dialog</Button></DialogTrigger><DialogContent size="reading" data-reference="dialog-reading"><DialogHeader><DialogTitle>Prompt</DialogTitle><DialogDescription>size=&quot;reading&quot;: 720px, bounded by the viewport, for long text such as the full prompt and the help steps.</DialogDescription></DialogHeader><DialogBody><CodePanel code={examplePrompt} label="Prompt" wrap copyable={false} variant="embedded" /></DialogBody><DialogFooter><CopyTextButton text={examplePrompt} label="Copy" subject="Recipe prompt" primary compact /></DialogFooter></DialogContent></Dialog>
       <Sheet><SheetTrigger asChild><Button variant="outline"><SlidersHorizontal aria-hidden="true" />Open sheet</Button></SheetTrigger><SheetContent side={mobile ? "bottom" : "right"} className="catalog-filter-sheet" aria-describedby={undefined}><SheetHeader><SheetTitle>Refine recipes</SheetTitle></SheetHeader><SheetBody className="catalog-filter-sheet__body"><Field orientation="horizontal"><Checkbox id="ds-sheet-option" /><Label htmlFor="ds-sheet-option">Include native mobile applications</Label></Field></SheetBody><SheetFooter><SheetClose asChild><Button>Show results</Button></SheetClose></SheetFooter></SheetContent></Sheet>
     </div></section>
 

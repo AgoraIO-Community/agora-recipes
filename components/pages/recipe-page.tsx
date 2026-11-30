@@ -2,31 +2,31 @@ import { pageAlternates } from "@/lib/seo"
 import { StructuredData } from "@/components/structured-data"
 import { breadcrumbSchema, recipeSchema } from "@/lib/structured-data"
 import { siteUrl } from "@/lib/site"
-import { AttributionLink } from "@/components/attribution-link"
+
 import { Disclosure, DisclosureTrigger, DisclosureContent } from "@/components/ui/disclosure"
 import { socialMetadata } from "@/lib/social"
 import { absoluteUrl } from "@/lib/site"
 import { ShareActions } from "@/components/share-actions"
 import DocumentUnavailable from "./document-not-found"
 import { headingId } from "@/lib/headings"
-import { selectDocument, documentLanguageName } from "@/lib/documents"
+import { selectDocument, documentLanguageName, showsDocumentLanguageNote } from "@/lib/documents"
 import { DocumentLanguageSwitcher } from "@/components/document-language-switcher"
 import Link from "next/link"
 import { getEntryTopics, topicNames } from "@/lib/topics"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
-import { Github, MonitorPlay } from "lucide-react"
+import { Github } from "lucide-react"
 import { getAllEntries, getAllRecipes, getEntry, getEntryModified, getRelatedEntries, buildPrimaryPrompt } from "@/lib/recipes"
 import { getRecipeSummaries } from "@/lib/showcase"
 import { RecipeBackLink } from "@/components/recipe-back-link"
-import { CodePanel } from "@/components/code-panel"
+import { RecipeCommandBlock } from "@/components/recipe-command-block"
+import { recipeInitCommand } from "@/lib/recipe-prompt.mjs"
 import { RecipeDocument } from "@/components/recipe-document"
 import { Markdown } from "@/components/markdown"
 import { RecipePreview } from "@/components/recipe-preview"
 import { RecipeOutline } from "@/components/recipe-outline"
 import { RecipeAuthor } from "@/components/recipe-author"
 import { IconButton } from "@/components/ui/icon-button"
-import { ButtonGroup } from "@/components/ui/button-group"
 import { getT, getMessages, localizeEntry } from "@/lib/i18n"
 import { locales, localePath, type Locale } from "@/lib/locales"
 import { RelatedEntryLink } from "@/components/related-entry-link"
@@ -99,7 +99,8 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
   const summary = getRecipeSummaries(locale).find(entry => entry.slug === slug)!
   const related = getRelatedEntries(slug, 3).map(entry => localizeEntry(entry, locale))
   const sections = guideSections(recipe.recipeDocument.markdown)
-  const command = `agora init my-${slug} --recipe ${slug}`
+  const command = recipeInitCommand(source, slug)
+  const hasRunBlock = Boolean(recipe.primaryPrompt || (recipe.recipeUrl && recipe.cli))
 
   const path = localePath(`/recipes/${slug}`, locale)
   const modified = getEntryModified(source)
@@ -109,19 +110,18 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
     <header className="detail-hero">
       <div className="shell">
         <RecipeBackLink topics={topicNames(locale)} />
-        <div className={summary.showcase ? "detail-overview detail-overview--media" : "detail-overview"}>
+        <div className={summary.showcase || summary.demoUrl ? "detail-overview detail-overview--media" : hasRunBlock ? "detail-overview detail-overview--run-block" : "detail-overview"}>
           <div className="detail-overview__content">
             <h1 className="hero-title">{recipe.title}</h1>
             <p className="detail-description">{recipe.tagline}</p>
-            <div className="detail-meta detail-meta--recipe"><span>{recipe.platforms.join(" / ")}</span>{recipe.difficulty && <span>{t(recipe.difficulty)}</span>}<RecipeAuthor name={recipe.author} /><time dateTime={modified}>{t("Updated")} {new Date(modified.length === 10 ? `${modified}T00:00:00Z` : modified).toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" })}</time></div>
-            <div className="detail-actions detail-actions--recipe">
-              {recipe.recipeUrl && recipe.cli && <CodePanel code={command} label="Agora CLI" variant="inline" />}
-              <ButtonGroup className="recipe-material-actions" aria-label={t("Available materials")}>
-                {recipe.demoUrl && <IconButton asChild variant="outline" label={t("Try demo (opens in a new tab)")}><AttributionLink href={recipe.demoUrl} data-material="demo" target="_blank" rel="noreferrer"><MonitorPlay aria-hidden="true" /></AttributionLink></IconButton>}
+            <div className="detail-meta detail-meta--recipe"><span className="detail-meta__items"><span>{recipe.platforms.join(" / ")}</span>{recipe.difficulty && <span>{t(recipe.difficulty)}</span>}<RecipeAuthor name={recipe.author} /><time dateTime={modified}>{t("Updated")} {new Date(modified.length === 10 ? `${modified}T00:00:00Z` : modified).toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" })}</time></span>
+              <span className="detail-meta__actions">
                 {recipe.mainRepoUrl && <IconButton asChild variant="outline" label={t("Source on GitHub (opens in a new tab)")}><a href={recipe.mainRepoUrl} data-material="source" target="_blank" rel="noreferrer"><Github aria-hidden="true" /></a></IconButton>}
-              </ButtonGroup>
-              <ShareActions url={absoluteUrl(localePath(`/recipes/${slug}`, locale))} title={recipe.title} />
+                <ShareActions url={absoluteUrl(localePath(`/recipes/${slug}`, locale))} title={recipe.title} />
+              </span>
             </div>
+            {hasRunBlock && <RecipeCommandBlock command={recipe.recipeUrl && recipe.cli ? command : undefined}
+              prompt={recipe.primaryPrompt || undefined} chinaPrompt={locale === "zh-Hans" && recipe.primaryPrompt ? buildPrimaryPrompt(source, selectedDocument, slug, "cn") : undefined} />}
           </div>
           <RecipePreview recipe={summary} />
         </div>
@@ -132,7 +132,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
         <section id="recipe-markdown-heading" aria-labelledby="recipe-guide-heading" className="recipe-guide">
           <h2 id="recipe-guide-heading" className="sr-only">{t("Implementation guide")}</h2>
           {sections.length > 0 && <Disclosure className="mobile-guide-outline"><DisclosureTrigger>{t("In this guide")}</DisclosureTrigger><DisclosureContent asChild><nav aria-label={t("Guide contents on mobile")}>{sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}</nav></DisclosureContent></Disclosure>}
-          {(!selected.language || selected.language !== locale) && <p className="recipe-source-note" data-guide-language={selected.language ?? "und"}>{t("Document language: {language}", { language: t(languageName) })}{selected.language && !selected.manual ? ` · ${t("The requested language is unavailable; showing the available author version.")}` : ""}</p>}
+          {showsDocumentLanguageNote(selected.language, locale) && <p className="recipe-source-note" data-guide-language={selected.language ?? "und"}>{t("Document language: {language}", { language: t(languageName) })}{selected.language && !selected.manual ? ` · ${t("The requested language is unavailable; showing the available author version.")}` : ""}</p>}
           <RecipeDocument markdown={recipe.recipeDocument.markdown} rawUrl={recipe.recipeDocument.rawUrl}
             languageControl={options.length > 2 ? <DocumentLanguageSwitcher key="document-language" slug={slug} selected={selected.manual ? selected.key : "auto"} label={t(languageName)}
               description={`${t("Document language: {language}", { language: t(languageName) })}${!selected.manual && selected.language && selected.language !== locale ? ` · ${t("The requested language is unavailable; showing the available author version.")}` : ""}`} options={options} /> : undefined}>

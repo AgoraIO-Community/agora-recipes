@@ -18,6 +18,7 @@ const buttonVariants = cva("ag-button", {
       quiet: "ag-button-ghost",
       link: "ag-button-link",
       field: "ag-button-field",
+      hint: "ag-button-hint",
     },
     size: {
       default: "ag-control-sm",

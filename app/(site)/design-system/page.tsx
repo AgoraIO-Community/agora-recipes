@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import { DesignSystemShowcase } from "@/components/design-system/showcase"
 import { getRecipeSummaries } from "@/lib/showcase"
+import { getMessages } from "@/lib/i18n"
 import "@/components/design-system/showcase.css"
 
 export const metadata = {
@@ -15,5 +16,5 @@ export default function DesignSystemPage() {
     const recipe = recipes.find(recipe => recipe.slug === slug)
     return recipe ? [index < 2 ? { ...recipe, showcase: undefined } : recipe] : []
   })
-  return <DesignSystemShowcase cardExamples={cardExamples} />
+  return <DesignSystemShowcase cardExamples={cardExamples} simplifiedChinese={getMessages("zh-Hans")} />
 }

@@ -44,7 +44,7 @@ export function RecipeDocument({ markdown, children, rawUrl, languageControl }: 
     </Toolbar>}
     {markdown ? <>
       <TabsContent value="guide" forceMount hidden={selected !== "guide"} ref={guidePanel}>{children}</TabsContent>
-      <TabsContent value="markdown" forceMount hidden={selected !== "markdown"}><CodePanel code={markdown} label="Markdown" wrap copyable={false} /></TabsContent>
+      <TabsContent value="markdown" forceMount hidden={selected !== "markdown"} className="recipe-document__source"><CodePanel code={markdown} label="Markdown" variant="document" wrap copyable={false} /></TabsContent>
     </> : children}
   </Tabs>
 }

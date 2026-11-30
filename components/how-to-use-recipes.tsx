@@ -46,7 +46,7 @@ export function HowToUseRecipes({ variant = "button" }: { variant?: "button" | "
           {t(variant === "footer" ? "How to use recipes" : "How to use these recipes")}
         </Button>
       </DialogTrigger>
-      <DialogContent className="recipe-help-dialog" aria-describedby={undefined}>
+      <DialogContent size="reading" aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>
             {t("How to use these recipes")}

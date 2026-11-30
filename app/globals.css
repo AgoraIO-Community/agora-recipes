@@ -212,7 +212,8 @@
 .recipe-cover::after, .detail-preview__cover::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--control-glass-edge); border-radius: inherit; pointer-events: none; }
 .recipe-cover__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--thumbnail-origin,50% 50%); transform: scale(var(--thumbnail-scale,1)); transform-origin: var(--thumbnail-origin,50% 50%); }
 .recipe-cover, .detail-preview__cover { container-type: inline-size; }
-.recipe-generated-cover { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 6.5cqw 7cqw; overflow: hidden; color: #fff; background: #000; font-family: Jokker, var(--font-sans); text-align: left; }
+/* --poster-action-band: a host's bottom band for media actions; the content stays above it. */
+.recipe-generated-cover { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 6.5cqw 7cqw max(6.5cqw, var(--poster-action-band, 0px)); overflow: hidden; color: #fff; background: #000; font-family: Jokker, var(--font-sans); text-align: left; }
 .recipe-generated-cover__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 9.2cqw; font-weight: 700; line-height: 1.02; letter-spacing: -.035em; }
 .recipe-generated-cover__name[data-length=short] { font-size: 11.5cqw; }
 .recipe-generated-cover__name[data-length=long] { font-size: 7.4cqw; }
@@ -224,13 +225,13 @@
 .recipe-generated-cover[data-style=mark] .recipe-generated-cover__tags { position: relative; max-width: 48cqw; margin-top: 3cqw; }
 .recipe-generated-cover__mark { position: absolute; top: -6cqw; right: -27cqw; order: -1; width: 66cqw; height: 66cqw; background: url(/agora-icon-rgb-blue-v2.svg) center / contain no-repeat; }
 .recipe-generated-cover[data-style=code] { flex-direction: row; padding: 0; background: #0f1115; }
-.recipe-generated-cover__panel { display: flex; flex: none; flex-direction: column; width: 46%; padding: 6cqw; color: #04111d; background: #00c2ff; }
+.recipe-generated-cover__panel { display: flex; flex: none; flex-direction: column; width: 46%; padding: 6cqw 6cqw max(6cqw, var(--poster-action-band, 0px)); color: #04111d; background: #00c2ff; }
 .recipe-generated-cover__panel .recipe-generated-cover__name { font-size: 7cqw; }
 .recipe-generated-cover__panel .recipe-generated-cover__name[data-length=short] { font-size: 8.4cqw; }
 .recipe-generated-cover__panel .recipe-generated-cover__name[data-length=long] { font-size: 5.8cqw; }
 .recipe-generated-cover__panel .recipe-generated-cover__tags > span { border-color: transparent; color: inherit; background: rgb(4 17 29 / 12%); }
 .recipe-generated-cover__panel .recipe-generated-cover__tags > span + span { display: none; }
-.recipe-generated-cover__code { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; padding: 5cqw; color: #8b93a7; font: 400 2.9cqw/2 var(--font-mono); white-space: nowrap; }
+.recipe-generated-cover__code { display: flex; flex: 1; flex-direction: column; justify-content: center; min-width: 0; padding: 5cqw 5cqw max(5cqw, var(--poster-action-band, 0px)); color: #8b93a7; font: 400 2.9cqw/2 var(--font-mono); white-space: nowrap; }
 .recipe-generated-cover__code > span { overflow: hidden; text-overflow: clip; }
 .recipe-generated-cover__code i { color: #00c2ff; font-style: normal; }
 .recipe-generated-cover__code b { color: #ffd479; font-weight: 400; }
@@ -302,20 +303,73 @@ a.recipe-author:hover { color: var(--foreground); }
 .detail-overview:not(.detail-overview--media) .hero-title, .detail-overview:not(.detail-overview--media) .detail-description { grid-column: 1 / -1; }
 .detail-overview:not(.detail-overview--media) .detail-meta { align-self: center; margin-top: 20px; }
 .detail-overview:not(.detail-overview--media) .detail-actions { justify-self: end; }
-.detail-overview--media { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: 40px; }
+/* The hero has two columns only from 901px; narrower layouts stack it so the preview stays an uncropped 16:9. */
+@media (min-width: 901px) {
+  /* Guide-only overviews give the run block the preview column: two equal columns of equal height.
+     A taller text column grows the run block's field; a taller run block pins the meta row to the bottom. */
+  .detail-overview.detail-overview--run-block > .detail-overview__content { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto auto 1fr; column-gap: 40px; }
+  .detail-overview.detail-overview--run-block :is(.hero-title, .detail-description, .detail-meta) { grid-column: 1; }
+  .detail-overview.detail-overview--run-block .detail-meta { align-self: end; }
+  .detail-overview.detail-overview--run-block .detail-command { grid-column: 2; grid-row: 1 / span 3; align-self: stretch; margin-top: 0; }
+  .detail-overview--media { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: 40px; }
+  /* With a run block, both media columns share one height. The text column grows its field; the preview
+     card is 16:9 at minimum and grows with a taller text column, its cover cropping from the configured origin. */
+  .detail-overview--media:has(> .detail-overview__content > .detail-command) { align-items: stretch; }
+  .detail-overview--media > .detail-overview__content:has(> .detail-command) { display: flex; flex-direction: column; }
+  .detail-overview--media:has(> .detail-overview__content > .detail-command) > .detail-preview { display: flex; flex-direction: column; }
+  .detail-overview--media:has(> .detail-overview__content > .detail-command) .detail-preview__frame { display: flex; flex: 1 1 auto; flex-direction: column; }
+  .detail-overview--media:has(> .detail-overview__content > .detail-command) .detail-preview__cover { flex: 1 0 auto; }
+  /* Two-column heroes need only two lines of field; the stretched layout grows it. Phones use four. */
+  .detail-overview .command-block__field { --composer-lines: 2; }
+}
 .detail-overview__content { min-width: 0; }
 .detail-description { max-width: 72ch; margin-top: 12px; color: var(--muted-foreground); font-size: 16px; line-height: 1.65; }
 .detail-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; color: var(--muted-foreground); font-size: 13px; }
-.detail-meta.detail-meta--recipe { gap: 0; }
-.detail-meta--recipe > :not(:first-child) { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--border); }
+.detail-meta.detail-meta--recipe { align-items: flex-start; gap: 0 12px; container-type: inline-size; }
+/* Meta items take the remaining width and wrap among themselves; the icons stay on the first line. */
+/* Every item carries its leading separator; the list starts 25px early and clips that strip, so a
+   separator never shows at the start of a line, including after a wrap. */
+.detail-meta__items { display: flex; flex: 1 1 0; flex-wrap: wrap; align-items: center; min-width: 0; min-height: var(--field-size); row-gap: 4px; margin-left: -25px; clip-path: inset(-8px -8px -8px 25px); }
+.detail-meta__items > * { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--border); }
+/* GitHub and Share close the meta row as outline icon buttons, without a separator. */
+.detail-meta--recipe > .detail-meta__actions { display: inline-flex; flex: none; align-items: center; gap: 8px; margin-left: auto; }
+/* A narrow meta row drops the updated date instead of wrapping it onto a second line. */
+@container (max-width: 500px) { .detail-meta__items > time { display: none; } }
+@media (max-width: 359px) { .detail-meta.detail-meta--recipe { flex-wrap: wrap; } .detail-meta--recipe > .detail-meta__actions { flex-basis: 100%; margin-left: 0; margin-top: 8px; } }
 .detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
-.detail-actions--recipe > .code-block { flex: 1; min-width: 0; }
-.detail-actions--recipe:has(> .code-block) { flex-wrap: nowrap; grid-column: 1 / -1; justify-self: stretch; }
-.detail-actions.detail-actions--recipe > [data-slot=button]:not(:first-child) { flex: none; }
-.detail-preview { min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--card); }
+/* The run block: line tabs above a read-only text-area field, then hint buttons below it.
+   The field is the block's only flexible part, so a stretched block grows its text area. */
+.detail-command { display: flex; flex-direction: column; flex: 1 1 auto; grid-column: 1 / -1; min-width: 0; margin-top: 20px; }
+.command-block { display: flex; flex: 1 1 auto; flex-direction: column; align-items: stretch; gap: 0; min-width: 0; }
+.command-block > .ag-tabs-list { align-self: flex-start; }
+.command-block__label { padding-bottom: 6px; color: var(--muted-foreground); font-size: 13px; line-height: 20px; }
+.command-block__field { flex: 1 1 auto; margin-top: 6px; }
+.command-block__view:not([hidden]) { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; min-block-size: auto; }
+.command-block__addon { justify-content: flex-end; padding: 8px 8px 8px 12px; cursor: default; }
+/* The Prompt tab's expand action holds the addon's start; Copy stays at its end. */
+.command-block__expand { margin-inline-end: auto; }
+.command-block__hints { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+.detail-preview { --preview-action-offset: 12px; --preview-action-size: 36px; min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--card); }
 .detail-preview__cover { position: relative; display: block; width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 10px; background: var(--secondary); }
 .detail-preview__cover img { width: 100%; height: 100%; object-fit: cover; }
-.detail-preview__action { position: absolute; bottom: 12px; left: 12px; }
+/* A grown cover keeps its media filling the frame: the image crops, the generated poster lays out taller. */
+.detail-preview__cover > :is(img, .recipe-generated-cover) { position: absolute; inset: 0; }
+.detail-preview__frame { position: relative; }
+.detail-preview__action { position: absolute; bottom: var(--preview-action-offset); left: var(--preview-action-offset); }
+/* With a video, the Demo is its own target at the lower right: a 46px hit area around the 36px glass action. */
+.detail-preview__demo { position: absolute; right: calc(var(--preview-action-offset) - 5px); bottom: calc(var(--preview-action-offset) - 5px); display: flex; padding: 5px; border-radius: 15px; }
+.detail-preview__demo > .detail-preview__action { position: static; }
+/* A generated poster keeps its name and tags above the actions: offset + action height + an 8px gap.
+   The Demo's 46px hit area also ends inside this band. */
+.detail-preview__frame:has(.detail-preview__action) .recipe-generated-cover { --poster-action-band: calc(var(--preview-action-offset) + var(--preview-action-size) + 8px); }
+/* The poster scales with the frame, so whether the tags still fit depends on the name's line count, not on the
+   width. When they do not fit, the tag row wraps into a second column beyond the frame and is clipped whole;
+   the name keeps its full height. */
+.detail-preview__frame:has(.detail-preview__action) :is(.recipe-generated-cover:not([data-style=code]), .recipe-generated-cover__panel) { flex-wrap: wrap; column-gap: 100cqw; }
+.detail-preview__frame:has(.detail-preview__action) .recipe-generated-cover__panel { row-gap: 3cqw; overflow: hidden; }
+/* The tilted sticker and its shadow reach below its layout box; the gap keeps the tags clear of them. */
+.detail-preview__frame:has(.detail-preview__action) .recipe-generated-cover[data-style=sticker] { row-gap: 4cqw; }
+.detail-preview__frame:has(.detail-preview__action) .recipe-generated-cover__name { flex-shrink: 0; }
 .detail-layout { display: grid; grid-template-columns: var(--reader-rail-width) minmax(0,1fr); gap: var(--reader-column-gap); padding-top: 28px; }
 .detail-main { grid-column: 2; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
 .detail-rail { grid-column: 1; grid-row: 1; position: sticky; top: calc(var(--header-height) + 28px); align-self: start; display: flex; flex-direction: column; gap: 28px; padding-top: 20px; max-height: calc(100dvh - var(--header-height) - 56px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
@@ -349,21 +403,24 @@ a.recipe-author:hover { color: var(--foreground); }
 .code-block[data-variant=embedded] pre { max-height: none; padding: 0; overflow: visible; }
 .code-block[data-variant=embedded][data-copyable=true] { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 12px; width: 100%; }
 .code-block[data-variant=embedded] pre { min-width: 0; }
-.code-block[data-variant=inline] { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; }
-.code-block[data-variant=inline] pre { min-width: 0; padding: 4px 12px; }
+/* Center the command's first line on the adjacent copy action. */
+.code-block[data-variant=embedded][data-copyable=true] pre { padding-top: calc((var(--field-size) - 1.65em) / 2); }
+/* A document source fills its reading panel as the only frame and scroller. */
+.code-block[data-variant=document] { border: 0; border-radius: 0; background: transparent; }
+.code-block[data-variant=document] pre { height: min(560px, max(320px, calc(100dvh - var(--header-height) - 112px))); max-height: none; padding: 24px 32px; }
 .code-block__inline-copy { display: contents; }
 .code-block__inline-copy .copy-error { grid-column: 1 / -1; }
 .recipe-document { gap: 0; border: 1px solid var(--border); border-radius: var(--radius-group); overflow: hidden; background: var(--secondary); }
 .recipe-document-tabs { padding: 12px 16px; border-bottom: 1px solid var(--border); }
 .recipe-document[data-unavailable] .recipe-document-tools { width: 100%; justify-content: space-between; }
 .recipe-document > [data-slot=tabs-content] { padding: 28px 32px; }
+.recipe-document > [data-slot=tabs-content].recipe-document__source { padding: 0; }
 .recipe-document-actions { position: relative; gap: 0; }
 .recipe-document-actions > .copy-error { position: absolute; top: calc(100% + 8px); right: 0; width: max-content; max-width: min(320px,calc(100vw - 60px)); }
 .recipe-document-tabs:has(.copy-error) { padding-bottom: 64px; }
 .recipe-document-menu { max-width: min(300px, calc(100vw - 32px)); }
 .skip-link { position: fixed; top: 8px; left: 8px; z-index: 150; display: flex; align-items: center; min-height: 44px; padding: 8px 16px; color: var(--primary-foreground); background: var(--primary); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
-.recipe-help-dialog { max-width: 720px; }
 .video-preview__footer { justify-content: flex-end; }
 .video-preview__actions { gap: 0; }
 .recipe-video-player { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: 6px; background: #000; }
@@ -418,7 +475,9 @@ a.recipe-author:hover { color: var(--foreground); }
   .catalog-sheet-controls { display: flex; align-items: center; gap: 8px; }
   .catalog-sheet-view { display: flex; flex: none; }
   .catalog-sheet-sort { display: block; flex: none; }
-  .detail-overview--media { gap: 24px; }
+  /* One column: media pages lead with the full-width 16:9 preview; guide-only pages place the run block after the meta row. */
+  .detail-overview--media { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .recipe-detail .detail-preview { grid-row: 1; }
   .detail-overview:not(.detail-overview--media) > .detail-overview__content { display: block; }
   .recipe-detail { --reader-rail-width: 168px; --reader-column-gap: 28px; }
   .recipe-result { grid-template-columns: minmax(0,1fr) 128px; gap: 20px; }
@@ -479,8 +538,7 @@ a.recipe-author:hover { color: var(--foreground); }
   .recipe-result__byline { margin-top: auto; }
   .detail-back { margin-bottom: 12px; }
   .detail-hero { padding-top: 12px; }
-  .detail-overview--media { grid-template-columns: 1fr; gap: 16px; }
-  .recipe-detail .detail-preview { grid-row: 1; }
+  .detail-overview--media { gap: 16px; }
   .recipe-detail .detail-description, .detail-meta--recipe time { display: none; }
   .hero-title { font-size: 30px; }
   .detail-description { margin-top: 12px; font-size: 15px; }
@@ -488,7 +546,9 @@ a.recipe-author:hover { color: var(--foreground); }
   .detail-actions { gap: 8px; margin-top: 16px; }
   .detail-actions > [data-slot=button]:first-child { flex-basis: 100%; }
   .detail-actions > [data-slot=button]:not(:first-child) { flex: 1; }
-  .detail-preview__action { bottom: 10px; left: 10px; }
+  .detail-command { margin-top: 12px; }
+  .command-block__field { --composer-lines: 4; }
+  .detail-preview { --preview-action-offset: 10px; }
   .detail-layout { grid-template-columns: 1fr; gap: 32px; padding-top: 16px; }
   .detail-main { grid-column: auto; gap: 28px; }
   .detail-title { font-size: 20px; }
@@ -500,6 +560,7 @@ a.recipe-author:hover { color: var(--foreground); }
   .recipe-document-tabs { padding: 8px; }
   .recipe-document > [data-slot=tabs-content] { padding: 24px 16px; }
   .code-block pre { padding: 16px; }
+  .code-block[data-variant=document] pre { padding: 16px; }
   .site-footer { margin-top: 32px; padding-bottom: 16px; }
   .footer-invitation { align-items: start; padding-block: 28px; }
   .footer-invitation > div, .footer-invitation > .ag-button { grid-column: 1 / -1; justify-self: start; }
@@ -685,3 +746,9 @@ a.recipe-author:hover { color: var(--foreground); }
 .recipe-directory__link > span { display: block; margin-top: 8px; color: var(--muted-foreground); font-size: 12px; }
 .recipe-directory__link:is(:hover, :focus-visible) h2 { color: var(--signal-text); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 640px) { .recipe-directory__list { grid-template-columns: minmax(0, 1fr); } }
+
+/* Agora CLI install steps inside the shared popover Body. */
+.cli-install__steps { display: grid; gap: 16px; }
+.cli-install__step { display: grid; gap: 6px; min-width: 0; }
+.cli-install__label { color: var(--muted-foreground); font-size: 12px; font-weight: 400; line-height: 18px; }
+.cli-install__note { color: var(--muted-foreground); font-size: 13px; line-height: 20px; }

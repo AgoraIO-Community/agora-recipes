@@ -1,5 +1,6 @@
 import { getAllRecipes, getEntryModified, type Recipe } from "@/lib/recipes"
 import { absoluteUrl } from "@/lib/site"
+import { recipeInitCommand } from "@/lib/recipe-prompt.mjs"
 
 function inline(text: string): string {
   return text.replace(/\s+/g, " ").replace(/[\\[\]]/g, "\\$&")
@@ -66,7 +67,7 @@ export function recipeMarkdown(recipe: Recipe): string {
       "",
       "## Use with Agora CLI",
       "",
-      `agora init my-${recipe.slug} --recipe ${recipe.slug}`,
+      recipeInitCommand(recipe, recipe.slug),
     ] : []),
     "",
     "## Implementation guide",

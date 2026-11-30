@@ -53,6 +53,29 @@ component variant when geometry must differ by role.
 - CodePanel uses its normal reading frame in documents and an explicit
   `variant="embedded"` within a floating panel's opaque Body. Embedded code uses
   the parent's scroller without feature-specific frame or padding overrides.
+  `variant="document"` fills a reading panel edge to
+  edge as its only fixed-height scroller, without a second border, corner or fill.
+- A read-only `InputGroup` with `InputGroupTextarea readOnly` shows code: one
+  card-colored field with wrapped 13px monospace text (also on phones, where it
+  is not text entry), a minimum height of `--composer-lines` lines, and actions in an
+  `InputGroupAddon align="block-end"`. The text area is the group's flexible
+  part: when a layout stretches the group, the text area takes the extra height
+  and the actions stay at the bottom. Overflowing text scrolls without a
+  visible scrollbar. A mask fades the hidden edges: 24px at the bottom while
+  more text follows, 16px at the top after scrolling. The last line at the end
+  and text that fits stay unmasked. The fade stops above the actions. Forced
+  colors and reduced transparency drop the mask and show a thin scrollbar.
+- `CopyTextButton compact` hugs its icon and label with no reserved width. The
+  label stays the same in every state; the icon swap (progress, drawn check)
+  shows feedback, and the status text carries the result for screen readers and
+  the visible failure message.
+- `Button variant="hint"` is a small dashed-underline text action under a field:
+  12px secondary text that rises to the foreground on hover and focus, never a
+  fill. `TabsList variant="line"` is the compact underline tab row above a field,
+  without a list-wide rule. On phones and coarse pointers both keep their look
+  and extend their hit areas to 46px.
+- Form popovers with copyable commands use `data-size="wide"` (480px, bounded
+  by the viewport) instead of feature-specific panel widths.
 - Tooltip composition must preserve the wrapped control's `data-slot`, selected
   state and expanded state, alongside its focus and event handlers.
 
@@ -271,7 +294,9 @@ Keep header and footer outside that scroller. Do not nest another bordered card
 or scrolling code plane inside it. The form body uses the existing canvas color;
 the full optical engine remains on the outer surface and its chrome.
 
-Default dialogs are bounded to 480px; the help layout can use 720px and video
+Default dialogs are bounded to 480px; `DialogContent size="reading"` is 720px,
+bounded by the viewport with the same 16px clearance, for the help steps and the
+full prompt. Video
 can use its existing wider media layout. A desktop drawer is 384px wide with
 12px outer clearance and 16px corners. Bottom sheets use the screen width,
 16px top corners, and at most 88dvh, including a safe-area footer. Plain popovers
@@ -389,7 +414,8 @@ directory grid. Both grids use three columns on desktop and two at 900px. Phone
 cards remain in two columns. Desktop gaps are 20px; phone gaps are 12px across
 and 16px down. A charcoal tile contains an inset real preview, title, concise
 outcome, author, and one meaningful platform or capability label. Gallery crops
-are 16:8.4; detail previews retain 16:9. Preserve the chosen crop origin.
+are 16:8.4; detail previews are 16:9 at minimum and, on the two-column hero (901px
+and up), grow with the left column; below 901px they are exactly 16:9. Preserve the chosen crop origin.
 Directory cards share one layout for title, summary, technology, difficulty,
 author, and available preview actions.
 Prefer author screenshots and demo frames that show the actual project. Preserve
@@ -499,14 +525,95 @@ All includes both groups and collections.
 
 ## Recipe pages and reading
 
-Lead with the outcome, technology, author, and available Demo, GitHub and Share
-actions. Keep author, difficulty, and update date together in the hero metadata.
-In the header action row, show the Agora CLI initialization command in an inline
-CodePanel to the left of GitHub and Share, with its adjacent command-copy action.
-Recipes without CLI support omit the command. Neither layout uses setup tabs or
-an extra prompt-copy button; retain the reader's existing Copy Markdown action.
+Lead with the outcome, technology, author, and the actions a visitor needs to
+judge, run, and read the project. Keep author, difficulty, and update date
+together in the hero metadata. GitHub and Share close the meta row as outline
+icon buttons, pushed to its right end without a separator. The meta items take
+the remaining width and may wrap among themselves; the icons stay on the first
+line at every width from 360px. A separator never starts a line. When the meta
+row is 500px or narrower, the updated date is hidden instead of wrapping (a
+container query on the row). Below 360px the icons wrap to their own row. There
+is no separate action row.
+
+The Demo lives on the preview cover. Without a video, the whole cover opens the
+Demo and carries a persistent labelled glass Try demo action at its lower left
+(`GlassSurface material="liquid"` with the floating-control class). With a
+video, the cover opens the on-site video with its play control and duration at
+the lower left, and the Demo is a separate sibling link at the lower right with
+its own accessible name and a 46px hit target. A Demo without project media uses
+the generated cover. On the preview, the generated poster still fills the frame
+but keeps its name, tags and code lines above the band the media actions use:
+the action offset plus the action height plus an 8px gap. When the tag row no
+longer fits above that band, the tag row is dropped; the name is never clipped
+or shrunk. Do not show a caption beneath the detail preview.
+
+A run block follows the meta row (20px below it, 12px on phones). Line tabs for
+CLI and Prompt sit above a read-only text-area field; with a single view a 13px
+secondary label takes their place. CLI is the default when the recipe has `cli`,
+otherwise Prompt; entries with neither show no block. The field shows at least
+two lines in the two-column hero, three fixed lines from 641px to 900px and four
+fixed lines on phones, and scrolls inside its height; both tabs have the
+same height, so switching tabs never moves the page. Overflowing Prompt text fades at its hidden edges instead of a
+hard cut. Its block-end split Copy is the page's one primary action: a
+compact Copy for the active tab, joined without a separator on the Prompt tab to
+an Open prompt in… menu. The menu lists only local coding tools whose vendor
+documents a prompt-prefilling URL, IDEs first: Cursor, VS Code, Zed, then Claude
+Code and Codex. Each row has a 16px leading icon: the product's own glyph where a
+redistributable one exists, otherwise a neutral icon. A deep link that would
+exceed its target's documented length is omitted rather than truncating the
+prompt. On guide-only overviews without a preview, the block takes the
+preview's column from 901px: two equal columns with a 40px gap; at 900px and
+below it follows the meta row with the normal top margin.
+
+The hero has two columns only from 901px, where both columns always have equal
+height; both columns are flexible. On media pages the title starts at the preview
+card's top edge and the run block's last row (hints, otherwise the field) ends at
+its bottom edge. When the preview is taller, the field grows; title, tagline,
+meta, tabs and hints keep their natural heights. When the text column is taller,
+the preview card grows instead: its frame is 16:9 at minimum, the cover image
+fills the taller frame with `object-fit: cover` from the recipe's
+`thumbnailOrigin`, the generated poster lays out in the taller frame, and the
+media actions stay in the frame's corners. Never letterbox or stretch the image.
+On guide-only pages the run block takes the right column and both columns start
+at the same top. When the text column is taller, the field grows; when the run
+block is taller, the meta row pins to the bottom so it ends with the hint row.
+Media pages without a run block keep the preview and text vertically centered.
+From 641px to 900px the hero is one column, so the preview is never cropped into a
+narrow frame: media pages show the preview first at the full column width and
+exactly 16:9, then title, tagline, meta row and run block; the tagline and updated
+date stay visible when they fit, under the same meta-row rule. Guide-only pages
+show title, tagline, meta row, then the run block.
+
+The Prompt tab (never the CLI tab) starts its block-end row with a ghost
+`IconButton` (Maximize2, View full prompt) opposite the Copy group, at the same
+32/46px size. It opens a `size="reading"` Dialog (720px): the Header holds the Prompt title
+and the close action; the Body shows the whole active prompt (the same region
+version as the field) as wrapping monospace in an embedded `CodePanel`, with the
+Body as the only scroller; the Footer holds one primary compact Copy with the
+same analytics subject. Escape closes it and returns focus to the expand action.
+
+Hint buttons sit 8px under the field, 16px apart, and stay the same on both tabs.
+New to Agora CLI? appears when the recipe has `cli` and opens a wide form popover
+with the installers, the login command, each with a copy action aligned to the
+command's first line, and the Agora CLI documentation link. The init command
+uses the recipe's `setup.directory`, otherwise `my-app`; the page and its
+`index.md` export share one helper.
+
+zh-Hans pages start on Agora（中国）; every other locale is always Agora（全球）.
+The region is component state only: no storage, URL parameter, or location
+detection. On zh-Hans a second hint, 中国区域配置, opens a wide popover with a
+`ToggleGroup` of Agora（中国） and Agora（全球） and one line about `--region cn`
+and the missing managed model keys; switching updates the block at once and
+keeps the popover open. Agora（中国） shows `agora login --region cn` above the
+init line (Copy copies both), uses the China prompt, which opens with a short
+preface (Agora (China), `--region cn` for every login, the developer's own model
+keys) before the normal body, and points the install
+hint at the mirror-only installers without a documentation link until a verified
+China-site CLI page exists. Agora（全球） matches the English page. The global
+prompt is the only one used by the API, CLI, `index.md` and generated artifacts.
+Do not add setup tabs; retain the reader's existing Copy Markdown action.
+
 On phones, place the preview above the title and hide the tagline and updated date.
-Do not show a caption beneath the detail preview.
 Keep existing CLI and setup metadata intact for prompt generation and API consumers.
 
 Inside the shared page shell, the desktop guide uses a 216px left contents rail
@@ -516,15 +623,20 @@ disclosure sits near the guide. The current section uses `aria-current` and the
 shared moving selection underlay. Anchors must clear the sticky header.
 
 The recipe overview uses the full shared shell width and starts at the page gutter.
-On wide guide-only pages, place metadata at the left and primary actions at the
-right of the overview’s final row. Media overviews use two equal columns: title,
-metadata and actions occupy the left half, and the preview fills the right half.
+From 901px, media overviews use two equal columns: title, metadata and the run
+block occupy the left half, and the preview fills the right half. Guide-only
+overviews give the run block the right half; pages with neither stay single
+column. At 900px and below every overview is one column.
 
 The document is an opaque reading panel. Its header separates view choice from
 document actions: Guide / Markdown form a solid segmented tab group at the left;
 Copy Markdown sits at the right; GitHub remains in the overview actions.
+The Markdown tab shows the source in a `CodePanel variant="document"` that fills
+the panel below the toolbar: one fixed-height scroller, 560px on desktop and
+bounded by the viewport on phones, with the text keeping its own padding.
 Keep author-language selection with the document
-actions and put fallback details in its tooltip. Preserve Radix tab semantics and
+actions and put fallback details in its tooltip. Show the guide-language note
+only when the guide's language is known and differs from the site language. Preserve Radix tab semantics and
 keyboard navigation. Use the full available main column while constraining prose
 to 68ch inside the panel. Place
 optional machine metadata after the authored guide, not before its introduction. Preserve the fetched source

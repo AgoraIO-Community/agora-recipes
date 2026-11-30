@@ -6,6 +6,8 @@
     overflow: hidden; border-radius: var(--panel-radius); color: var(--foreground); outline: none;
   }
   .ag-dialog-panel { position: fixed; z-index: 50; top: 50%; left: 50%; translate: -50% -50%; width: calc(100vw - 32px); max-width: 480px; max-height: calc(100dvh - 32px); }
+  /* Reading dialogs (full prompt, help) fit long monospace lines; the 16px viewport clearance stays. */
+  .ag-dialog-panel[data-size=reading] { max-width: 720px; }
   .ag-sheet-panel { position: fixed; z-index: 50; }
   .ag-sheet-panel:is([data-side=right],[data-side=left]) { inset-block: 12px; width: min(384px,calc(100vw - 24px)); }
   .ag-sheet-panel[data-side=right] { right: 12px; }
@@ -14,6 +16,8 @@
   .ag-sheet-panel[data-side=bottom] { bottom: 0; border-radius: var(--panel-radius) var(--panel-radius) 0 0; }
   .ag-sheet-panel[data-side=top] { top: 0; border-radius: 0 0 var(--panel-radius) var(--panel-radius); }
   .ag-popover-panel { z-index: 50; width: min(320px,calc(100vw - 32px)); max-height: min(640px,var(--radix-popover-content-available-height,640px)); border-radius: 12px; font-size: 13px; line-height: 20px; }
+  /* Wide form popovers fit one command line of a copyable install step. */
+  .ag-popover-panel[data-size=wide] { width: min(480px,calc(100vw - 32px)); }
   .ag-popover-panel:not(:has(>[data-slot=popover-header])) { padding: 12px; overflow-y: auto; }
   .ag-panel-header { display: flex; align-items: center; flex: none; gap: 8px; min-width: 0; padding: 12px var(--panel-padding); border-bottom: 1px solid var(--border); background: color-mix(in srgb,var(--popover) 90%,transparent); }
   .ag-panel-heading { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }

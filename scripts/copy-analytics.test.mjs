@@ -45,7 +45,7 @@ test('PR prompt copies remain contribution preparation and source-Topic engageme
 })
 
 test('existing prompt, guide, CLI and code copy categories remain intact', () => {
-  for (const [subject, action] of [['Recipe prompt', 'prompt'], ['Prompt', 'prompt'], ['Submission prompt', 'prompt'], ['Markdown', 'guide'], ['Agora CLI', 'cli_command'], ['TypeScript', 'code']]) {
+  for (const [subject, action] of [['Recipe prompt', 'prompt'], ['Prompt', 'prompt'], ['Submission prompt', 'prompt'], ['Markdown', 'guide'], ['Agora CLI', 'cli_command'], ['Install command for macOS and Linux', 'cli_command'], ['Install command for Windows PowerShell', 'cli_command'], ['Login command', 'cli_command'], ['TypeScript', 'code']]) {
     const button = copyButton(subject)
     button.confirmCopy()
     assert.equal(button.events[0].properties.action, action, subject)

@@ -56,8 +56,27 @@ edges, long labels, field pickers and directory rows. InputGroup's search size
 owns hero search geometry. Tooltip adapters preserve the target's own slot and
 state attributes. Native Disclosure slots own host summary controls, including
 reader metadata, diagram source, filters and contribution disclosures.
-The inline CodePanel variant keeps a single-line command and its copy action
-together in a toolbar; long commands scroll within the code column.
+A read-only `InputGroup` + `InputGroupTextarea readOnly` shows code as one
+card-colored field with block-end actions. `--composer-lines` sets its minimum
+height; the text area is the group's flexible part and fills any extra height a
+layout gives the group (the two-column recipe hero, from 901px, stretches it to
+match the preview).
+The Prompt view adds a ghost `IconButton` (Maximize2, View full prompt) at the
+addon's start that opens a `Dialog` with `size="reading"`: Header title, an embedded
+wrapping `CodePanel` as the only content of the Body, and one primary compact Copy
+in the Footer.
+The textarea sets `data-overflow` (`none`, `start`, `middle`, `end`) from its
+scroll position; `controls.css` masks the hidden edges and hides the scrollbar,
+with a thin scrollbar and no mask under forced colors or reduced transparency.
+`CopyTextButton compact` hugs icon and label with no reserved width; feedback
+is the icon swap plus its status line. `Button variant="hint"` is the dashed-underline text action under a field,
+and `TabsList variant="line"` the compact underline tabs above it; both extend
+their hit areas to 46px on phones without changing their look. The document
+CodePanel variant fills a reading panel edge to edge as its single fixed-height
+scroller, without a second frame. Form popovers with copyable commands use
+`PopoverContent data-size="wide"`. Reading dialogs (the full prompt and the help
+steps) use `DialogContent size="reading"`: 720px, bounded by the viewport, defined
+once in `panels.css`.
 The embedded CodePanel variant belongs in a floating panel Body and delegates
 scrolling to that body. Its copy action sits beside the code at the top right,
 without a separate header or repeated label. A dedicated grid column keeps the
@@ -156,7 +175,8 @@ titles always open details. A video cover is one full-area DialogTrigger button
 with a decorative centred play indicator and Watch video caption. Desktop video
 cards with Demo provide an independent sibling Open demo link, revealed on
 cover hover/focus or its own keyboard focus, with a 46px hit target. Demo-only
-covers retain a passive Open demo caption. Both use the original duration
+covers retain a passive Open demo caption. The recipe detail cover instead carries
+a persistent labelled glass Try demo action (a sibling link when the cover plays video). Both use the original duration
 `Badge` with `ag-overlay`; duration yields while the Demo caption is visible.
 Desktop grid footers omit the repeated Demo link. Phone and coarse-pointer cards
 keep duration on video covers and the footer Demo link visible. List rows keep

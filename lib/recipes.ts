@@ -259,8 +259,8 @@ function rawGithubUrlToViewUrl(rawUrl: string): string {
   return `https://github.com/${org}/${repo}/blob/${branch}/${filePath}`
 }
 
-export function buildPrimaryPrompt(meta: RecipeMeta, document: RecipeDocument, slug = ""): string {
-  return buildRecipePrompt(meta, document, slug)
+export function buildPrimaryPrompt(meta: RecipeMeta, document: RecipeDocument, slug = "", region: "global" | "cn" = "global"): string {
+  return buildRecipePrompt(meta, document, slug, region)
 }
 
 function loadGeneratedArtifact(slug: string): GeneratedRecipeArtifact | null {

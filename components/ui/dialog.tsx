@@ -51,13 +51,16 @@ function DialogOverlay({
   );
 }
 
+/** `size="reading"` widens the panel to 720px (bounded by the viewport) for long text and multi-column help. */
 function DialogContent({
   className,
   children,
   showCloseButton = true,
+  size = "default",
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
+  size?: "default" | "reading";
 }) {
   return (
     <DialogPortal data-slot="dialog-portal">
@@ -65,6 +68,7 @@ function DialogContent({
       <DialogPrimitive.Content
         asChild
         data-slot="dialog-content"
+        data-size={size}
         className={cn(
           "ag-glass-panel ag-dialog-panel",
           className,
