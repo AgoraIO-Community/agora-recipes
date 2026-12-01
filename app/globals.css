@@ -335,7 +335,8 @@ a.recipe-author:hover { color: var(--foreground); }
 .detail-meta--recipe > .detail-meta__actions { display: inline-flex; flex: none; align-items: center; gap: 8px; margin-left: auto; }
 /* A narrow meta row drops the updated date instead of wrapping it onto a second line. */
 @container (max-width: 500px) { .detail-meta__items > time { display: none; } }
-@media (max-width: 359px) { .detail-meta.detail-meta--recipe { flex-wrap: wrap; } .detail-meta--recipe > .detail-meta__actions { flex-basis: 100%; margin-left: 0; margin-top: 8px; } }
+/* Below 360px the icons take their own row. The items need a full-width basis too: their negative separator offset would otherwise let both fit on one line and squeeze the items to nothing. */
+@media (max-width: 359px) { .detail-meta.detail-meta--recipe { flex-wrap: wrap; } .detail-meta--recipe > :is(.detail-meta__items, .detail-meta__actions) { flex-basis: 100%; } .detail-meta--recipe > .detail-meta__actions { margin-left: 0; margin-top: 8px; } }
 .detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
 /* The run block: line tabs above a read-only text-area field, then hint buttons below it.
    The field is the block's only flexible part, so a stretched block grows its text area. */
@@ -346,8 +347,10 @@ a.recipe-author:hover { color: var(--foreground); }
 .command-block__field { flex: 1 1 auto; margin-top: 6px; }
 .command-block__view:not([hidden]) { display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; min-block-size: auto; }
 .command-block__addon { justify-content: flex-end; padding: 8px 8px 8px 12px; cursor: default; }
-/* The Prompt tab's expand action holds the addon's start; Copy stays at its end. */
-.command-block__expand { margin-inline-end: auto; }
+/* The action row's start holds the zh-Hans region picker and the Prompt tab's expand action; Copy stays at its end.
+   The ghost picker's text lines up with the field text. */
+.command-block__start { display: flex; align-items: center; gap: 4px; min-width: 0; margin-inline-end: auto; }
+.command-block__start > .ag-select { margin-inline-start: -8px; }
 .command-block__hints { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
 .detail-preview { --preview-action-offset: 12px; --preview-action-size: 36px; min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--card); }
 .detail-preview__cover { position: relative; display: block; width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 10px; background: var(--secondary); }

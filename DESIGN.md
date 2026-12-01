@@ -599,13 +599,16 @@ command's first line, and the Agora CLI documentation link. The init command
 uses the recipe's `setup.directory`, otherwise `my-app`; the page and its
 `index.md` export share one helper.
 
-zh-Hans pages start on Agora（中国）; every other locale is always Agora（全球）.
+zh-Hans pages start on Agora（中国区域）; every other locale is always Agora（全球）.
 The region is component state only: no storage, URL parameter, or location
-detection. On zh-Hans a second hint, 中国区域配置, opens a wide popover with a
-`ToggleGroup` of Agora（中国） and Agora（全球） and one line about `--region cn`
-and the missing managed model keys; switching updates the block at once and
-keeps the popover open. Agora（中国） shows `agora login --region cn` above the
-init line (Copy copies both), uses the China prompt, which opens with a short
+detection. On zh-Hans a ghost `Select` (`SelectTrigger variant="ghost"`) of
+Agora（中国区域） and Agora（全球） starts the field's block-end action row on
+both tabs, opposite Copy, so the active region is always visible and the text area keeps the same height on every tab
+and region; switching updates the block at once. On the CLI
+tab Agora（中国区域） shows a `# Agora（中国区域）需自备模型 API Key` line as the
+first line of the field text; it is not part of the copied text, because zsh runs a pasted `#` line unless
+`interactive_comments` is on. Agora（中国区域） shows `agora login --region cn` above
+the init line (Copy copies both), uses the China prompt, which opens with a short
 preface (Agora (China), `--region cn` for every login, the developer's own model
 keys) before the normal body, and points the install
 hint at the mirror-only installers without a documentation link until a verified

@@ -28,16 +28,20 @@ function SelectValue({
 function SelectTrigger({
   className,
   size = "default",
+  variant = "default",
   children,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
   size?: "sm" | "default" | "icon";
+  /** `ghost` is a borderless inline picker: secondary text and chevron, fill on hover/open only. */
+  variant?: "default" | "ghost";
 }) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
-      className={cn("ag-select", size === "icon" && "ag-icon-select", className)}
+      data-variant={variant}
+      className={cn("ag-select", size === "icon" && "ag-icon-select", variant === "ghost" && "ag-select-ghost", className)}
       {...props}
     >
       {children}

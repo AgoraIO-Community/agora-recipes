@@ -117,7 +117,7 @@ export function DesignSystemShowcase({ cardExamples, simplifiedChinese }: { card
         <RecipeCommandBlock command="agora init my-recruitment-app --recipe agora-recruitment-screening-assistant-demo" prompt={examplePrompt} />
         <p className="ds-caption">A single view (a guide without CLI) shows a plain label and no hints. The Prompt view starts its action row with View full prompt, which opens the whole prompt in a dialog with one Copy in its footer.</p>
         <RecipeCommandBlock prompt={examplePrompt} />
-        <p className="ds-caption">zh-Hans starts on Agora（中国）: the CLI adds the login line, the prompt and Install steps switch, and 中国区域配置 holds the region choice.</p>
+        <p className="ds-caption">zh-Hans starts on Agora（中国区域）: a ghost Select starts the action row on both tabs, the CLI shows a key note line (not copied) and the login line, and the prompt and Install steps follow the region.</p>
         <div lang="zh-Hans" data-reference="run-block-zh-hans"><LocaleProvider locale="zh-Hans" messages={simplifiedChinese}><RecipeCommandBlock command="agora init my-app --recipe example" prompt={examplePrompt} chinaPrompt={exampleChinaPrompt} /></LocaleProvider></div>
         <p className="ds-caption">Hint button: 12px secondary text with a dashed underline; hover and focus raise the text to the foreground. Phone and coarse pointers get a 46px hit area.</p>
         <div className="ds-row" data-reference="button-hint"><Button variant="hint">New to Agora CLI?</Button><Button variant="hint">A longer hint label that wraps inside narrow bounded layouts on phones</Button><Button variant="hint" disabled>Unavailable hint</Button></div>

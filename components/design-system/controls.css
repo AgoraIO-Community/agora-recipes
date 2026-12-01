@@ -176,6 +176,8 @@
   .ag-select [data-slot=select-icon] { flex: none; width: 16px; height: 16px; color: inherit; transition: transform var(--motion-control); }
   .ag-select[data-state=open] [data-slot=select-icon] { transform: rotate(180deg); }
   .ag-select[data-size=sm] { height: var(--field-size); font-size: 13px; padding-inline: 10px; }
+  /* Ghost picker: an inline choice inside a field or toolbar. No edge or fill until hover, press or open. */
+  .ag-select.ag-select-ghost { --control-hover-edge: transparent; width: auto; height: var(--control-sm); justify-content: flex-start; gap: 4px; padding-inline: 8px; border-color: transparent; background: transparent; color: var(--muted-foreground); font-size: 13px; }
   .ag-select-content { width: max(176px,var(--radix-select-trigger-width,0px)); max-width: calc(100vw - 32px); padding: 4px; border-radius: 12px; overflow-wrap: anywhere; }
   .ag-select-viewport { padding: 0; }
   .ag-select-item { position: relative; display: flex; align-items: center; gap: 8px; min-height: var(--control-sm); padding: 6px 32px 6px 10px; border-radius: var(--radius); color: var(--foreground); font-size: 13px; line-height: 20px; outline: none; cursor: pointer; }
@@ -355,11 +357,14 @@
   .ag-button, .ag-toggle, .ag-tab, .ag-select, .ag-button-group-text { min-height: 46px; }
   .ag-icon-button, .ag-toggle { min-width: 46px; }
   .ag-input, .ag-input-group, .ag-textarea, .ag-select { font-size: 16px; }
+  /* A ghost picker is not text entry, so it keeps the 13px label size. */
+  .ag-select.ag-select-ghost { font-size: 13px; }
   .ag-field-search { --field-size: 46px; }
   .facet-option { min-height: 46px; }
   .ag-menu-item, .ag-select-item, .ag-button-group-text { min-height: 46px; }
   .ag-toggle { min-width: 46px; }
   .ag-select.ag-icon-select, .ag-select.ag-icon-select[data-size=sm] { width: 46px; min-width: 46px; height: 46px; }
+  .ag-select.ag-select-ghost { height: 46px; }
   .ag-tabs-list .ag-icon-tab { width: 46px; min-width: 46px; height: 46px; }
   .ag-disclosure-trigger { min-height: 46px; }
   .ag-button-field { font-size: 16px; }

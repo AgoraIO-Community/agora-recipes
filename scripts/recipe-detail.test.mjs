@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { recipeInitCommand, buildRecipePrompt } from '../lib/recipe-prompt.mjs'
 import { showsDocumentLanguageNote } from '../lib/documents.ts'
-import { commandBlockCli, commandBlockHints, commandBlockRegion, commandBlockViews } from '../lib/command-block.mjs'
+import { commandBlockCli, commandBlockHints, commandBlockRegion, commandBlockRegions, commandBlockViews } from '../lib/command-block.mjs'
 import { promptLinks } from '../lib/prompt-links.mjs'
 import { createHash } from 'node:crypto'
 
@@ -55,17 +55,28 @@ test('the run block offers CLI first when the recipe has cli, otherwise Prompt, 
   assert.doesNotMatch(block, /primary=\{/, 'primary no longer depends on the Demo')
 })
 
-test('hints need cli; the China region setup hint is zh-Hans only', () => {
-  assert.deepEqual(commandBlockHints(false, 'en'), [])
-  assert.deepEqual(commandBlockHints(false, 'zh-Hans'), [])
-  assert.deepEqual(commandBlockHints(true, 'zh-Hans'), ['install', 'china'])
-  for (const locale of ['en', 'zh-Hant', 'ja', 'hi', 'es', 'pt-BR']) assert.deepEqual(commandBlockHints(true, locale), ['install'], locale)
+test('the install hint needs cli; only zh-Hans offers the region switch', () => {
+  assert.deepEqual(commandBlockHints(false), [])
+  assert.deepEqual(commandBlockHints(true), ['install'])
+  assert.deepEqual(commandBlockRegions('zh-Hans'), ['cn', 'global'])
+  for (const locale of ['en', 'zh-Hant', 'ja', 'hi', 'es', 'pt-BR']) assert.deepEqual(commandBlockRegions(locale), [], locale)
+  const block = read('../components/recipe-command-block.tsx')
+  assert.match(block, /<span className="command-block__start">\s*\{picker\}/, 'the region picker starts the field\'s action row and never changes the text area')
+  assert.match(block, /<SelectTrigger variant="ghost"/, 'the region picker is the kit ghost Select')
+  assert.doesNotMatch(block, /China region setup|RegionSetup/, 'the separate region popover is gone')
   const simplified = JSON.parse(read('../content/i18n/zh-Hans.json')).ui
   assert.equal(simplified['New to Agora CLI?'], '第一次用 Agora CLI？')
-  assert.equal(simplified['China region setup'], '中国区域配置')
-  assert.equal(simplified['Agora (China)'], 'Agora（中国）')
+  assert.equal(simplified['Agora (China)'], 'Agora（中国区域）')
   assert.equal(simplified['Agora (Global)'], 'Agora（全球）')
-  assert.equal(simplified['The China region logs in with --region cn and has no Agora-managed model keys. Bring your own.'], '中国区域用 --region cn 登录，不含 Agora 托管的模型 key，需要自备。')
+  assert.equal(simplified['# Agora (China) needs your own model API keys'], '# Agora（中国区域）需自备模型 API Key')
+})
+
+test('the China note is shown above the commands but never copied', () => {
+  const block = read('../components/recipe-command-block.tsx')
+  assert.match(block, /cliText = region === "cn"/, 'the note is part of the displayed CLI text')
+  assert.match(block, /value=\{key === "cli" \? cliText : activePrompt\}/, 'the field shows the note')
+  assert.match(block, /useCopyAction\(content,/, 'Copy uses the commands, not the displayed text')
+  assert.equal(commandBlockCli('agora init my-app --recipe x', 'cn'), 'agora login --region cn\nagora init my-app --recipe x', 'the copy payload holds only the commands')
 })
 
 test('zh-Hans starts on Agora (China); every other locale is always Agora (Global)', () => {
@@ -74,7 +85,7 @@ test('zh-Hans starts on Agora (China); every other locale is always Agora (Globa
   const block = read('../components/recipe-command-block.tsx')
   assert.match(block, /useState<CliRegion>\(commandBlockRegion\(locale\)/, 'the region is component state seeded from the locale')
   assert.doesNotMatch(block, /localStorage|sessionStorage|searchParams|geolocation/, 'no storage, URL parameter or location detection')
-  assert.match(block, /<ToggleGroup type="single" value=\{region\}/, 'the region choice is a ToggleGroup inside the zh-Hans setup popover')
+  assert.match(block, /<Select value=\{region\}/, 'the region choice is a Select driven by the component state')
   assert.match(read('../components/pages/recipe-page.tsx'), /chinaPrompt=\{locale === "zh-Hans"/, 'the China prompt is computed only for zh-Hans pages')
 })
 
@@ -238,7 +249,7 @@ const blockStubs = {
   },
   '@/components/cli-install': { CliInstall: () => null },
   '@/components/brand-glyphs': { ClaudeGlyph: () => null, CursorGlyph: () => null, ZedGlyph: () => null },
-  '@/lib/command-block.mjs': { commandBlockCli, commandBlockHints, commandBlockRegion, commandBlockViews },
+  '@/lib/command-block.mjs': { commandBlockCli, commandBlockHints, commandBlockRegion, commandBlockRegions, commandBlockViews },
   '@/lib/prompt-links.mjs': { promptLinks },
   'lucide-react': new Proxy({}, { get: (_, name) => name === '__esModule' ? undefined : () => h('svg', { 'data-icon': name }) }),
 }
