@@ -20,7 +20,9 @@
   "difficulty": "Advanced",
   "media": {
     "thumbnail": "/recipes/agora-reachy-voice-ai-companion/cover.webp",
-    "thumbnailAlt": "Reachy Mini running the Agora multilingual voice AI companion",
+    "thumbnailAlt": "Illustration of Rishi Raj Singh Ahluwalia beside Reachy Mini, with an Agora Conversational AI audio waveform",
+    "videoUrl": "https://huggingface.co/spaces/rrsa12/agora-reachy-voice-ai-companion/resolve/main/media/Reachy-Mini-Agora-Demo.mp4",
+    "videoDuration": "1:28",
     "demoNote": "Requires a Hugging Face account and a Pollen Robotics Reachy Mini associated with that account and online in Reachy Mini Control. The hosted community instance provides a limited daily conversation allowance.",
     "labels": ["Reachy Mini", "Multilingual voice AI", "Physical AI"]
   }
