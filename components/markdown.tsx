@@ -1,4 +1,5 @@
 import { Disclosure, DisclosureTrigger, DisclosureContent } from "@/components/ui/disclosure"
+import { demoLinkProps, isRecipeDemoLink } from "@/lib/demo-link"
 import { headingId } from "@/lib/headings"
 import { translate, type Messages } from "@/lib/locales"
 import * as React from "react"
@@ -14,14 +15,17 @@ export function Markdown({
   source,
   headingOffset = 0,
   sourceUrl,
+  demoUrl,
   messages = {},
 }: {
   source: string
   headingOffset?: number
   sourceUrl?: string
+  demoUrl?: string
   messages?: Messages
 }) {
   const t = (key: string) => translate(messages, key)
+  const demo = demoUrl ? new URL(demoUrl) : undefined
   const lines = source.replace(/\r\n/g, "\n").split("\n")
   let fields: FrontmatterField[] = []
   let body = source
@@ -49,11 +53,9 @@ export function Markdown({
       }
       return <pre>{children}</pre>
     },
-    a: ({ children, href }) => (
-      <a href={href} target={href?.startsWith("#") ? undefined : "_blank"} rel="noreferrer">
-        {children}
-      </a>
-    ),
+    a: ({ children, href }) => isRecipeDemoLink(href, demo)
+      ? <a href={href} {...demoLinkProps}>{children}</a>
+      : <a href={href} target={href?.startsWith("#") ? undefined : "_blank"} rel="noreferrer">{children}</a>,
     table: ({ children }) => <div className="overflow-x-auto"><table>{children}</table></div>,
     input: ({ checked, disabled, type }) => <input type={type} disabled={disabled} checked={checked} readOnly aria-label={t(checked ? "Completed task" : "Incomplete task")} />,
   }
