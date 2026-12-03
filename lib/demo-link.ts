@@ -6,7 +6,5 @@ export const demoLinkProps = {
 
 export function isRecipeDemoLink(href: string | undefined, demo: URL | undefined) {
   if (!demo || !href || !URL.canParse(href)) return false
-  const link = new URL(href)
-  return link.origin === demo.origin && link.pathname === demo.pathname &&
-    (!demo.search || link.search === demo.search)
+  return new URL(href).href === demo.href
 }
