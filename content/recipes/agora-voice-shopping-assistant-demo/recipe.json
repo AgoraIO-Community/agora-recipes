@@ -1,7 +1,7 @@
 {
   "title": "Voice Shopping Assistant",
-  "tagline": "Tell it what you’re shopping for. Find products by voice.",
-  "description": "Search live Shopify Global Catalog listings by voice, compare products against a budget and visit merchant websites. Product discovery is read-only; the demo does not change carts, place orders or collect payments.",
+  "tagline": "Try an outbound sales call for office headsets.",
+  "description": "Play the customer on a simulated call from Jamie, an office headset sales representative. Discuss your team’s purchasing needs, compare live Shopify offers, and try a simulated sales handoff by agreeing to follow-up.",
   "tags": [
     "voice-ai"
   ],
@@ -10,6 +10,7 @@
   ],
   "useCases": [
     "Shopping",
+    "Sales",
     "Voice AI"
   ],
   "capabilities": [
@@ -24,7 +25,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-voice-shopping-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-voice-shopping-assistant-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-11-16",
+  "updated": "2026-12-01",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-voice-shopping-assistant-demo/main/docs/recipe-cover.webp",
@@ -44,10 +45,10 @@
   },
   "setup": {
     "packageName": "agora-voice-shopping-assistant-demo",
-    "packageVersion": "0.1.0",
+    "packageVersion": "0.1.7",
     "npmAvailable": true,
     "directory": "my-shopping-app",
-    "testRequest": "Find running shoes under $100 that ship to the United States.",
+    "testRequest": "We need 20 wired headsets for our support team next month. What can we get for under $100 each?",
     "configurationNote": "Optional Shopify settings can remain empty for a limited anonymous trial."
   }
 }

@@ -1,0 +1,14 @@
+{
+  "title": "Gemini 4 Live Translate for Go",
+  "tagline": "Build live speech-to-speech translation with Gemini 4 Live Translate, Go and Agora.",
+  "description": "Create a browser app backed by Go and Gin that translates speech live with the gemini-4-live-translate model: pick a target language, speak in any language, and hear the translation, with an optional echo of input already in the target language, over Agora RTC and RTM.",
+  "tags": ["voice-ai"],
+  "platforms": ["Go", "TypeScript"],
+  "useCases": ["Quickstart", "Voice AI", "Translation", "Multimodal"],
+  "capabilities": ["Conversational AI", "Voice Agent", "Speech Translation", "Gemini", "Gemini Live", "Multimodal", "Go"],
+  "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-gemini-4-live-translate-go",
+  "recipeUrl": "https://github.com/AgoraIO-Community/agora-gemini-4-live-translate-go/blob/main/docs/ai/RECIPE.md",
+  "author": "Agora",
+  "updated": "2026-12-02",
+  "difficulty": "Intermediate"
+}
