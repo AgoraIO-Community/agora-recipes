@@ -97,6 +97,21 @@ test("resolves HTML and Markdown images relative to the GitHub recipe", async ()
   assert.match(html, /src="https:\/\/raw.githubusercontent.com\/owner\/repo\/main\/demo.png"/)
 })
 
+for (const [name, demoUrl, otherUrl] of [
+  ["hash route", "https://example.org/app#/demo", "https://example.org/app#/billing"],
+  ["extra query parameter", "https://example.org/app", "https://example.org/app?view=billing"],
+  ["different query value", "https://example.org/app?view=demo", "https://example.org/app?view=billing"],
+]) {
+  test(`guide links require the configured demo URL when checking the ${name}`, async () => {
+    const html = await render(`[Try demo](${demoUrl}) and [Billing](${otherUrl})`, { demoUrl })
+    const [demo, billing] = html.match(/<a\b[^>]*>/g)
+    assert.match(demo, /rel="noopener"/)
+    assert.match(demo, /referrerPolicy="origin"/i)
+    assert.match(billing, /rel="noreferrer"/)
+    assert.doesNotMatch(billing, /referrerPolicy=/i)
+  })
+}
+
 test("preserves metadata, heading links, nested lists, and tables", async () => {
   const html = await render('---\nrecipe_version: 1\n---\n\n# Setup\n\n[Setup](#setup)\n\n- Parent\n  - Child\n\n| A | B |\n| --- | --- |\n| 1 | 2 |', { headingOffset: 1 })
   assert.match(html, /data-recipe-frontmatter/)
