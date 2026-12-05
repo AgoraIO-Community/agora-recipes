@@ -16,10 +16,10 @@
   "mainRepoUrl": "https://huggingface.co/spaces/rrsa12/agora-reachy-voice-ai-companion",
   "recipeUrl": "https://huggingface.co/spaces/rrsa12/agora-reachy-voice-ai-companion/resolve/main/docs/RECIPE.md",
   "author": "Rishi Raj Singh Ahluwalia — Director of Solutions Architecture at Agora",
-  "updated": "2026-12-02",
+  "updated": "2026-12-05",
   "difficulty": "Advanced",
   "media": {
-    "thumbnail": "/recipes/agora-reachy-voice-ai-companion/cover.webp",
+    "thumbnail": "https://huggingface.co/spaces/rrsa12/agora-reachy-voice-ai-companion/resolve/main/media/cover.webp",
     "thumbnailAlt": "Illustration of Rishi Raj Singh Ahluwalia beside Reachy Mini, with an Agora Conversational AI audio waveform",
     "videoUrl": "https://huggingface.co/spaces/rrsa12/agora-reachy-voice-ai-companion/resolve/main/media/Reachy-Mini-Agora-Demo.mp4",
     "videoDuration": "1:28",
