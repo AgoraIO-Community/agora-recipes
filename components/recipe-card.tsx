@@ -1,5 +1,6 @@
 "use client"
 
+import { demoLinkProps } from "@/lib/demo-link"
 import { AttributionLink } from "@/components/attribution-link"
 import { useI18n } from "@/components/locale-provider"
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react"
@@ -87,8 +88,8 @@ function RecipeCover({ recipe, title, href }: { recipe: RecipeSummary; title: st
   </div>
   return <div className="recipe-cover-frame" data-has-demo={Boolean(recipe.demoUrl) || undefined} onPointerEnter={startPreview} onPointerLeave={stopPreview} onPointerDown={stopPreview} onClick={stopPreview}>
     {recipe.isPicked && <Badge variant="announcement" shape="ribbon" className="recipe-cover__pick">FEATURED</Badge>}
-    {media?.videoUrl ? <DialogTrigger asChild><button type="button" className="recipe-cover-link" data-cover-action="video" aria-label={t("Watch {title} video", { title })}>{cover}</button></DialogTrigger> : recipe.demoUrl ? <AttributionLink href={recipe.demoUrl} className="recipe-cover-link" data-material="demo" target="_blank" rel="noreferrer" aria-label={t("Try {title} demo (opens in a new tab)", { title })}>{cover}</AttributionLink> : <Link prefetch={false} href={href} className="recipe-cover-link" aria-label={t("Open {title} recipe", { title })}>{cover}</Link>}
-    {media?.videoUrl && recipe.demoUrl && <AttributionLink href={recipe.demoUrl} className="recipe-cover__demo-action" data-material="demo" target="_blank" rel="noreferrer" aria-label={t("Try {title} demo (opens in a new tab)", { title })}><Badge className="ag-overlay">{t("Open demo")}</Badge></AttributionLink>}
+    {media?.videoUrl ? <DialogTrigger asChild><button type="button" className="recipe-cover-link" data-cover-action="video" aria-label={t("Watch {title} video", { title })}>{cover}</button></DialogTrigger> : recipe.demoUrl ? <AttributionLink href={recipe.demoUrl} className="recipe-cover-link" data-material="demo" {...demoLinkProps} aria-label={t("Try {title} demo (opens in a new tab)", { title })}>{cover}</AttributionLink> : <Link prefetch={false} href={href} className="recipe-cover-link" aria-label={t("Open {title} recipe", { title })}>{cover}</Link>}
+    {media?.videoUrl && recipe.demoUrl && <AttributionLink href={recipe.demoUrl} className="recipe-cover__demo-action" data-material="demo" {...demoLinkProps} aria-label={t("Try {title} demo (opens in a new tab)", { title })}><Badge className="ag-overlay">{t("Open demo")}</Badge></AttributionLink>}
   </div>
 }
 
@@ -101,7 +102,7 @@ export function RecipeCard({ recipe, compact = false, returnTo }: { recipe: Reci
   const label = media?.labels.find(value => recipe.platforms.includes(value)) ?? media?.labels[0] ?? recipe.platforms[0]
   const previewActions = (recipe.demoUrl || compact && media?.videoUrl) && <ButtonGroup className="recipe-card-actions" aria-label={t("Available materials")}>
     {compact && media?.videoUrl && <DialogTrigger asChild><IconButton size="icon-sm" label={t("Watch {title} video", { title })}><Play aria-hidden="true" /></IconButton></DialogTrigger>}
-    {recipe.demoUrl && <Button asChild variant="link" size="sm" className="recipe-demo-link"><AttributionLink href={recipe.demoUrl} data-material="demo" target="_blank" rel="noreferrer" aria-label={t("Try {title} demo (opens in a new tab)", { title })}><span className="recipe-demo-link__full">{t("Try demo")}</span><span className="recipe-demo-link__compact">{t("Demo")}</span></AttributionLink></Button>}
+    {recipe.demoUrl && <Button asChild variant="link" size="sm" className="recipe-demo-link"><AttributionLink href={recipe.demoUrl} data-material="demo" {...demoLinkProps} aria-label={t("Try {title} demo (opens in a new tab)", { title })}><span className="recipe-demo-link__full">{t("Try demo")}</span><span className="recipe-demo-link__compact">{t("Demo")}</span></AttributionLink></Button>}
   </ButtonGroup>
 
   const topicLink = recipe.isPopularUseCase && <Button asChild variant="link" size="sm" edge wrap className="recipe-topic-link"><Link prefetch={false} href={localePath("/topics/popular-use-cases", locale)}>Popular Use Cases</Link></Button>
