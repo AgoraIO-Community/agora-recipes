@@ -22,11 +22,11 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-vehicle-service-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-vehicle-service-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-11-24",
+  "updated": "2026-12-08",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-vehicle-service-demo/main/docs/recipe-cover.webp",
-    "thumbnailAlt": "Illustration for Auto Service Advisor",
+    "thumbnailAlt": "Auto Service Advisor. A navy car beside a silver wrench.",
     "thumbnailSource": "https://github.com/AgoraIO-Community/agora-vehicle-service-demo/blob/main/docs/recipe-cover.webp"
   },
   "cli": {

@@ -79,14 +79,12 @@ Edit the provided official iRTE2026 conference poster. Preserve the original bla
 
 The `popular-use-cases` collection follows the owner's supplied Community repositories
 and Demo URLs. Membership is explicit in `content/topics/popular-use-cases/topic.json`.
-Its directory card uses `public/topics/popular-use-cases-pixel-town.png`, preserving
-the town illustration with a new pixel-lettered Popular Use Cases title. The old
-collection route permanently redirects to the new route, preserving the locale and query string.
+The directory card uses `public/topics/popular-use-cases.webp`, featuring a
+desktop studio microphone. The old collection route permanently redirects to
+the new route, preserving the locale and query string.
 
-The ten covers are owner-supplied ASCII illustrations received on 2026-11-11.
-They are theme artwork, not screenshots or recordings of running demos. Each
-entry's image alt text preserves that distinction. No video is claimed or
-synthesized.
+Each scenario cover pairs its title with a product illustration on a light
+background. Its alt text identifies the scenario and describes the illustration.
 
 Each implementation repository owns its compressed display cover at
 `docs/recipe-cover.webp`. Recipe metadata references the image directly through

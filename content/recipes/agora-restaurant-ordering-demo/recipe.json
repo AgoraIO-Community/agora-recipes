@@ -22,11 +22,11 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-restaurant-ordering-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-restaurant-ordering-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-11-24",
+  "updated": "2026-12-08",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-restaurant-ordering-demo/main/docs/recipe-cover.webp",
-    "thumbnailAlt": "Illustration for Takeout & Delivery Ordering",
+    "thumbnailAlt": "Takeout Ordering. A takeout carton with chopsticks and an order ticket.",
     "thumbnailSource": "https://github.com/AgoraIO-Community/agora-restaurant-ordering-demo/blob/main/docs/recipe-cover.webp"
   },
   "cli": {
