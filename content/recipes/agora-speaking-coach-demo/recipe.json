@@ -22,11 +22,11 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-speaking-coach-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-speaking-coach-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-11-24",
+  "updated": "2026-12-08",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-speaking-coach-demo/main/docs/recipe-cover.webp",
-    "thumbnailAlt": "Speaking Coach illustration with Hola, Bonjour and Hallo speech bubbles",
+    "thumbnailAlt": "Speaking Coach. A speech bubble saying “Hola” beside a bubble showing a voice waveform.",
     "thumbnailSource": "https://github.com/AgoraIO-Community/agora-speaking-coach-demo/blob/main/docs/recipe-cover.webp"
   },
   "cli": {

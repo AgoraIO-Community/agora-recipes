@@ -22,11 +22,11 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-rental-follow-up-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-rental-follow-up-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-11-24",
+  "updated": "2026-12-08",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-rental-follow-up-demo/main/docs/recipe-cover.webp",
-    "thumbnailAlt": "Illustration for Real Estate Follow-Up Assistant",
+    "thumbnailAlt": "Real Estate Follow-Up. A white model house with a navy roof and a key.",
     "thumbnailSource": "https://github.com/AgoraIO-Community/agora-rental-follow-up-demo/blob/main/docs/recipe-cover.webp"
   },
   "cli": {

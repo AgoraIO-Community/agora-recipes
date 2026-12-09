@@ -22,11 +22,11 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-customer-support-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-customer-support-assistant-de.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-01",
+  "updated": "2026-12-08",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-customer-support-assistant-demo/main/docs/recipe-cover.webp",
-    "thumbnailAlt": "ASCII illustration for Customer Support Assistant; supplied cover artwork, not a demo screenshot",
+    "thumbnailAlt": "Customer Support. A single-ear headset with a boom microphone.",
     "thumbnailSource": "https://github.com/AgoraIO-Community/agora-customer-support-assistant-demo/blob/main/docs/recipe-cover.webp"
   },
   "cli": {

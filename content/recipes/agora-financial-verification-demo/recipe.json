@@ -22,11 +22,11 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-financial-verification-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-financial-verification-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-11-24",
+  "updated": "2026-12-08",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-financial-verification-demo/main/docs/recipe-cover.webp",
-    "thumbnailAlt": "Illustration for Financial Verification Assistant",
+    "thumbnailAlt": "Financial Verification. A navy payment card with a checkmark badge.",
     "thumbnailSource": "https://github.com/AgoraIO-Community/agora-financial-verification-demo/blob/main/docs/recipe-cover.webp"
   },
   "cli": {
