@@ -1,7 +1,7 @@
 {
   "title": "Aria AI Tutor",
   "tagline": "A real-time voice AI tutor that sees the student's work and can call a human tutor.",
-  "description": "Aria is a voice AI teacher built on Agora Conversational AI (ARES, OpenAI, Murf, Anam avatar). She reads the student's notebook through a camera, teaches on a whiteboard, remembers past lessons, and on request phones a human tutor through the Agora PSTN gateway with a spoken summary of the lesson.",
+  "description": "Aria is a voice AI teacher built on Agora Conversational AI (ARES, OpenAI, Murf, Anam avatar). She reads the student's notebook through a camera, teaches on a whiteboard, remembers past lessons, and on request phones a human tutor through the Agora PSTN gateway and briefs them with a spoken summary. The handoff covers the call and briefing only; there is no live tutor session.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
     "Learning memory"
   ],
   "mainRepoUrl": "https://github.com/arundroid94/aria-ai-tutor",
-  "recipeUrl": "https://github.com/arundroid94/aria-ai-tutor/blob/recipe-v1/README.md",
+  "recipeUrl": "https://github.com/arundroid94/aria-ai-tutor/blob/recipe-v2/README.md",
   "author": "Arunkumar, Solutions Architect Manager",
   "updated": "2026-12-09",
   "difficulty": "Intermediate",
