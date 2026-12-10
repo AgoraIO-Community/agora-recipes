@@ -1,7 +1,7 @@
 {
   "title": "Slide Narrator",
-  "tagline": "Upload a deck and an Agora voice agent presents it, live or as an MP4 with captions.",
-  "description": "Upload a PowerPoint or PDF and an Agora Conversational AI Engine agent presents your real slides: it advances each slide when its narration ends, answers typed or spoken questions mid-talk, then finishes the slide and carries on. Make a hands-off video that downloads as an MP4 with captions, or present live. Slides are drawn and recorded in the browser, and the presenter is a see-through orb or your own picture.",
+  "tagline": "Upload a deck and an Agora voice agent presents it, live or as an MP4 with a separate captions file.",
+  "description": "Upload a PowerPoint or PDF (up to 40 slides) and an Agora Conversational AI Engine agent presents your real slides, advancing each one when its narration ends. Make a hands-off video that downloads as an MP4 with separate caption files, or present live and type a question mid-talk: the presenter answers, finishes the slide and carries on. Spoken interruption is built in but not yet tested. Slides are drawn and recorded in the browser and the files are not uploaded, but slide text is sent to Agora's AI agent and, with small slide images, to Gemini to draft the script.",
   "tags": ["voice-ai", "rtc"],
   "platforms": ["TypeScript", "Web"],
   "useCases": ["Voice AI", "Conversational AI", "Realtime"],
@@ -18,5 +18,8 @@
   "recipeUrl": "https://github.com/dear-arah/Agora-AI-Explainer/blob/main/README.md",
   "author": "dear-arah",
   "updated": "2026-12-10",
-  "difficulty": "Intermediate"
+  "difficulty": "Intermediate",
+  "media": {
+    "videoUrl": "https://youtu.be/0_y-IRZzmsA"
+  }
 }
