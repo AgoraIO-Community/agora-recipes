@@ -5,17 +5,17 @@
   "tags": ["rtc"],
   "platforms": ["Web", "TypeScript"],
   "useCases": ["Transcription", "Translation"],
-  "capabilities": ["Agora RTC", "Real-Time Transcription", "Live Translation"],
+  "capabilities": ["Agora RTC", "RTM", "Real-Time Transcription", "Speech Translation", "Live Captions"],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/stt-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/stt-demo/blob/main/docs/ai/RECIPE.md",
   "difficulty": "Intermediate",
   "demoUrl": "https://stt-demo-global.agora.io/",
   "author": "Agora",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "media": {
-    "thumbnail": "/recipes/stt-demo.webp",
+    "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/stt-demo/main/docs/recipe-cover.webp",
     "thumbnailAlt": "The Agora demo landing page with its Try now button and an example of the caption display",
-    "thumbnailSource": "https://stt-demo-global.agora.io/",
+    "thumbnailSource": "https://raw.githubusercontent.com/AgoraIO-Community/stt-demo/main/docs/recipe-cover.webp.json",
     "demoNote": "Sign in to start a room. Allow microphone access to transcribe your voice."
   }
 }
