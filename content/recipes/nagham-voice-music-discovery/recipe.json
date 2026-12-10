@@ -20,7 +20,7 @@
     "thumbnail": "https://raw.githubusercontent.com/arundroid94/nagham-voice-music-discovery/main/docs/recipe-cover.webp",
     "thumbnailAlt": "Nagham (نغم) AI title graphic with a glowing microphone and the text Just talk. It plays.",
     "thumbnailSource": "https://github.com/arundroid94/nagham-voice-music-discovery/blob/main/docs/recipe-cover.webp",
-    "demoNote": "Microphone and desktop Chrome required. Speech input is English only; replies can be in English or Arabic. Set an access code and token before exposing the server. Needs your own Agora, OpenAI and ElevenLabs keys.",
+    "demoNote": "Microphone and desktop Chrome required. Speech input in English and Arabic; replies in English or Arabic. Set an access code and token before exposing the server. Needs your own Agora, OpenAI and ElevenLabs keys.",
     "labels": ["Voice agent"]
   },
   "author": "Arunkumar, Solutions Architect Manager",
