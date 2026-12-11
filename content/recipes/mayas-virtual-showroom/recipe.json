@@ -1,0 +1,20 @@
+{
+  "title": "Maya’s — Interactive Virtual Showroom",
+  "tagline": "Explore a virtual shop with an AI shopkeeper and human support handoff.",
+  "description": "Browse a panoramic showroom, inspect product images from multiple sides, and ask Maya about the selected item. This Next.js demo combines Agora Conversational AI and RTC with an Anam avatar and Murf speech, visible transcripts, English/Hindi conversation, and a demo cart. Human assistance collects the customer's reason and offers video, optional browser-to-phone support through Agora PSTN and Vobiz, or a callback request with date, time, and timezone review. Phone handoffs include a spoken briefing before opening the customer's microphone. Checkout and callback confirmation are demo flows, not real orders or calendar bookings.",
+  "tags": ["voice-ai", "rtc"],
+  "platforms": ["TypeScript"],
+  "useCases": ["Shopping", "Customer Support", "Voice AI"],
+  "capabilities": ["Conversational AI", "Voice Agent", "Agora RTC", "Next.js", "Multilingual", "Avatar", "PSTN"],
+  "mainRepoUrl": "https://github.com/Arpitnolkha/virtualMall",
+  "author": "Arpit Nolkha",
+  "updated": "2026-12-10",
+  "media": {
+    "thumbnail": "/showcase/mayas-virtual-showroom.webp",
+    "thumbnailAlt": "Maya's showroom product popup with the AI avatar, headphones, alternate product images, and voice controls.",
+    "videoUrl": "https://youtu.be/S2LRrkRdvvw",
+    "videoDuration": "1:16",
+    "demoNote": "Video and source available. To run live voice locally, configure Agora and Murf accounts and allow microphone access; Anam credentials enable the live avatar. Optional phone support requires provisioned Agora PSTN, a Vobiz SIP trunk, a support number, and a single-process server; it is disabled on Vercel. Video support needs another participant. Callback requests are demo records, not calendar bookings. English/Hindi ASR is configured; mixed-language recognition depends on provider and audio conditions.",
+    "labels": ["AI shopping", "Human handoff", "Avatar"]
+  }
+}
