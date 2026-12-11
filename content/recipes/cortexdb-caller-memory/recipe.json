@@ -1,0 +1,37 @@
+{
+  "title": "Caller Memory with CortexDB",
+  "tagline": "Know returning callers and recall what they said on any earlier call.",
+  "description": "Use Agora's custom LLM endpoint with CortexDB so a voice agent gets a brief before the first word, looks up the caller's own memories on every turn, and saves turns word for word while the call runs. The last turns are saved when the caller hangs up.",
+  "tags": [
+    "voice-ai"
+  ],
+  "platforms": [
+    "Python",
+    "TypeScript"
+  ],
+  "useCases": [
+    "Memory",
+    "Personalization",
+    "Customer Support",
+    "Voice AI"
+  ],
+  "capabilities": [
+    "Conversational AI",
+    "Voice Agent",
+    "Custom LLM",
+    "Memory"
+  ],
+  "mainRepoUrl": "https://github.com/cortex-db-ai/cortexdb-agora-recipes",
+  "recipeUrl": "https://github.com/cortex-db-ai/cortexdb-agora-recipes/blob/main/recipes/caller-memory/README.md",
+  "author": "CortexDB",
+  "updated": "2026-12-06",
+  "difficulty": "Intermediate",
+  "media": {
+    "generatedCover": true,
+    "demoNote": "Needs a microphone, an Agora project, a public tunnel and a CortexDB server. A model key is optional.",
+    "labels": [
+      "Python",
+      "TypeScript"
+    ]
+  }
+}
