@@ -1,0 +1,21 @@
+{
+  "title": "Agora Realtime Transcription and Translation",
+  "tagline": "Follow a conversation in a shared room with live bilingual captions.",
+  "description": "Start a room, choose the languages spoken and the languages to translate into, and share the room with other speakers. Read captions alongside the call or open the mobile viewer to follow from a second device.",
+  "tags": ["rtc"],
+  "platforms": ["Web", "TypeScript"],
+  "useCases": ["Transcription", "Translation"],
+  "capabilities": ["Agora RTC", "Real-Time Transcription", "Live Translation"],
+  "mainRepoUrl": "https://github.com/AgoraIO-Community/stt-demo",
+  "recipeUrl": "https://github.com/AgoraIO-Community/stt-demo/blob/main/docs/ai/RECIPE.md",
+  "difficulty": "Intermediate",
+  "demoUrl": "https://stt-demo-global.agora.io/",
+  "author": "Agora",
+  "updated": "2026-12-09",
+  "media": {
+    "thumbnail": "/recipes/stt-demo.webp",
+    "thumbnailAlt": "The Agora demo landing page with its Try now button and an example of the caption display",
+    "thumbnailSource": "https://stt-demo-global.agora.io/",
+    "demoNote": "Sign in to start a room. Allow microphone access to transcribe your voice."
+  }
+}
