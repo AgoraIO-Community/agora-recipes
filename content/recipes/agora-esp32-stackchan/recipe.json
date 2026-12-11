@@ -1,0 +1,30 @@
+{
+  "title": "Build a talking desktop robot with Agora and ESP32",
+  "tagline": "Tap StackChan to talk to an AI companion, or call the robot from a browser.",
+  "description": "This developer preview adapts Espressif’s WebRTC firmware for the M5Stack StackChan/CoreS3. The guide walks through flashing the ESP32-S3 and deploying a Cloudflare Worker that manages AI sessions and password-protected, two-way human calls on separate Agora channels.",
+  "tags": [
+    "voice-ai",
+    "rtc"
+  ],
+  "platforms": [
+    "ESP32",
+    "ESP-IDF",
+    "Web"
+  ],
+  "useCases": [
+    "Conversational AI",
+    "Voice Calling",
+    "Embedded"
+  ],
+  "capabilities": [
+    "Agora RTC",
+    "Conversational AI",
+    "Device Calling",
+    "Cloudflare Workers"
+  ],
+  "mainRepoUrl": "https://github.com/SyunWong/agora-esp32-stackchan",
+  "recipeUrl": "https://github.com/SyunWong/agora-esp32-stackchan/blob/main/docs/GETTING-STARTED.md",
+  "author": "SyunWong",
+  "updated": "2026-12-01",
+  "difficulty": "Advanced"
+}

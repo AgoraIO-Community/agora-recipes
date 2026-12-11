@@ -1,0 +1,28 @@
+{
+  "title": "Nagham (نغم) AI — Voice-First Music Discovery",
+  "tagline": "Talk to find, refine and play music and podcasts, in Arabic or English.",
+  "description": "A voice-first music and podcast discovery web app built with Agora Conversational AI. Users tap the mic and speak naturally; a custom LLM endpoint with tool calling turns each request into structured actions that update the UI in real time over Server-Sent Events, then start playback. It uses Agora ARES for speech recognition, OpenAI for the language model and ElevenLabs for voice, and is designed for Arabic-speaking markets. The pattern applies to any audio or content platform.",
+  "tags": ["voice-ai", "rtc"],
+  "platforms": ["Web"],
+  "useCases": ["Music & Audio Streaming", "Voice Search & Discovery"],
+  "capabilities": [
+    "Custom LLM",
+    "Tool Calling",
+    "Real-time UI Updates",
+    "Arabic & English Responses",
+    "Conversation Context"
+  ],
+  "difficulty": "Intermediate",
+  "mainRepoUrl": "https://github.com/arundroid94/nagham-voice-music-discovery",
+  "recipeUrl": "https://github.com/arundroid94/nagham-voice-music-discovery/blob/main/RECIPE.md",
+  "media": {
+    "videoUrl": "https://youtu.be/fcu06FhuJVM",
+    "thumbnail": "https://raw.githubusercontent.com/arundroid94/nagham-voice-music-discovery/main/docs/recipe-cover.webp",
+    "thumbnailAlt": "Nagham (نغم) AI title graphic with a glowing microphone and the text Just talk. It plays.",
+    "thumbnailSource": "https://github.com/arundroid94/nagham-voice-music-discovery/blob/main/docs/recipe-cover.webp",
+    "demoNote": "Microphone and desktop Chrome required. Speech input in English and Arabic; replies in English or Arabic. Set an access code and token before exposing the server. Needs your own Agora, OpenAI and ElevenLabs keys.",
+    "labels": ["Voice agent"]
+  },
+  "author": "Arunkumar, Solutions Architect Manager",
+  "updated": "2026-12-10"
+}
