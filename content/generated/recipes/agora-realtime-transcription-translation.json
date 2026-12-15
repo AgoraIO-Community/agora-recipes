@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "slug": "stt-demo",
+  "slug": "agora-realtime-transcription-translation",
   "generatedAt": "2026-12-09T13:09:11.118Z",
   "source": {
     "mainRepoUrl": "https://github.com/AgoraIO-Community/stt-demo",
