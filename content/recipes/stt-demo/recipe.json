@@ -15,7 +15,7 @@
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/stt-demo/main/docs/recipe-cover.webp",
     "thumbnailAlt": "The Agora demo landing page with its Try now button and an example of the caption display",
-    "thumbnailSource": "https://raw.githubusercontent.com/AgoraIO-Community/stt-demo/main/docs/recipe-cover.webp.json",
+    "thumbnailSource": "https://stt-demo-global.agora.io/",
     "demoNote": "Sign in to start a room. Allow microphone access to transcribe your voice."
   }
 }

@@ -98,8 +98,6 @@ Keep media in the entry's `recipe.json`, independently of recommendation:
 
 The fragment above is optional metadata, not a complete entry. Use real images and videos. Keep `demoNote` accurate about supported languages, devices, accounts, and API-key requirements. Images can use a local public path or an HTTPS URL; keep posters below 150 KB where practical. Optional `compactTitle`, `compactSummary`, `videoDuration`, `thumbnailScale`, and `thumbnailOrigin` retain the existing media-card presentation options.
 
-To include provenance for a remote image in the media export, host the JSON next to the image and set `thumbnailSource` to the raw image URL with `.json` appended.
-
 ### Video hosting
 
 Keep using **`media.videoUrl`**. No provider field or uploaded copy is required:

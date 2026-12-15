@@ -23,14 +23,11 @@ for (const slug of (await fs.readdir(path.join(root, "content/recipes"))).filter
   if (!media?.thumbnail) continue // Text covers have no image to export.
   let bytes
   let extension
-  let provenance = null
   if (media.thumbnail.startsWith("/recipes/")) {
     const source = path.resolve(root, "public", `.${media.thumbnail}`)
     if (!source.startsWith(path.join(root, "public/recipes/"))) throw new Error(`Invalid local image: ${slug}`)
     bytes = await fs.readFile(source)
     extension = path.extname(source)
-    try { provenance = JSON.parse(await fs.readFile(`${source}.json`, "utf8")) }
-    catch (error) { if (error.code !== "ENOENT") throw error }
   } else {
     const url = new URL(media.thumbnail)
     if (url.protocol !== "https:") throw new Error(`Expected HTTPS: ${slug}`)
@@ -40,14 +37,14 @@ for (const slug of (await fs.readdir(path.join(root, "content/recipes"))).filter
     extension = { "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp" }[type]
     if (!extension) throw new Error(`${slug}: unsupported image ${type}`)
     bytes = Buffer.from(await response.arrayBuffer())
-    if (media.thumbnailSource === `${media.thumbnail}.json`) {
-      const sidecar = await fetch(media.thumbnailSource, { signal: AbortSignal.timeout(30000), redirect: "error" })
-      if (!sidecar.ok) throw new Error(`${slug}: thumbnail provenance HTTP ${sidecar.status}`)
-      provenance = await sidecar.json()
-    }
   }
   const file = `images/${slug}${extension}`
   await fs.writeFile(path.join(destination, file), bytes)
+  let provenance = null
+  if (media.thumbnail.startsWith("/recipes/")) {
+    try { provenance = JSON.parse(await fs.readFile(path.join(root, "public", `.${media.thumbnail}.json`), "utf8")) }
+    catch (error) { if (error.code !== "ENOENT") throw error }
+  }
   provenance ??= captureRecords.find(r => r.asset === media.thumbnail) ?? null
   const kind = provenance?.kind ?? (provenance?.sourceVideo || /author/.test(media.thumbnail) ? "author-demo-frame" : provenance?.captureUrl ? "local-app-screenshot" : "existing-project-media")
   records.push({ slug, title: recipe.title, file, kind, alt: media.thumbnailAlt ?? recipe.title, source: media.thumbnailSource, repository: recipe.mainRepoUrl, recipe: recipe.recipeUrl, notes: media.demoNote ?? "Existing project media; not newly verified in this export.", sha256: createHash("sha256").update(bytes).digest("hex"), provenance })
