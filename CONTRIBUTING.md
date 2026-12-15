@@ -86,9 +86,9 @@ Keep media in the entry's `recipe.json`, independently of recommendation:
 ```json
 {
   "media": {
-    "thumbnail": "/showcase/my-project.webp",
+    "thumbnail": "https://raw.githubusercontent.com/OWNER/REPO/COMMIT_SHA/docs/screenshot.webp",
     "thumbnailAlt": "Describe the actual project screen.",
-    "thumbnailSource": "https://github.com/OWNER/REPO/blob/main/screenshot.png",
+    "thumbnailSource": "https://raw.githubusercontent.com/OWNER/REPO/COMMIT_SHA/docs/screenshot.webp",
     "videoUrl": "https://example.com/existing-demo.mp4",
     "demoNote": "Microphone needed",
     "labels": ["Voice agent"]
@@ -96,7 +96,31 @@ Keep media in the entry's `recipe.json`, independently of recommendation:
 }
 ```
 
-The fragment above is optional metadata, not a complete entry. Use real images and videos. Keep `demoNote` accurate about supported languages, devices, accounts, and API-key requirements. Images can use a local public path or an HTTPS URL; keep posters below 150 KB where practical. Optional `compactTitle`, `compactSummary`, `videoDuration`, `thumbnailScale`, and `thumbnailOrigin` retain the existing media-card presentation options.
+The fragment above is optional metadata, not a complete entry. Use real images and videos. Keep `demoNote` accurate about supported languages, devices, accounts, and API-key requirements. Keep posters below 150 KB where practical; see [Image hosting](#image-hosting) for where images must live. Optional `compactTitle`, `compactSummary`, `videoDuration`, `thumbnailScale`, and `thumbnailOrigin` retain the existing media-card presentation options.
+
+### Image hosting
+
+Host every image outside this repository, in one of two places:
+
+- **The project's own GitHub repository (preferred).** Commit the image to the implementation repo and use its `raw.githubusercontent.com` URL pinned to a commit SHA, not a branch such as `main`, so the image cannot change or disappear underneath the catalog. Set `thumbnailSource` to the same file in that repo.
+- **S3 or another stable HTTPS object store** you control, when the image cannot live in the repo.
+
+Do not:
+
+- add new image files to this repository's `public/` folder;
+- link images from a deployed demo's public folder, such as a Vercel or Netlify site. Those files change or vanish with each deploy;
+- use a live demo URL as `thumbnailSource`. It should point to where the image file itself lives.
+
+For example:
+
+```json
+{
+  "thumbnail": "https://raw.githubusercontent.com/OWNER/REPO/COMMIT_SHA/docs/recipe-cover.webp",
+  "thumbnailSource": "https://raw.githubusercontent.com/OWNER/REPO/COMMIT_SHA/docs/recipe-cover.webp"
+}
+```
+
+Existing entries with local images keep working; this applies to new and updated submissions.
 
 ### Video hosting
 

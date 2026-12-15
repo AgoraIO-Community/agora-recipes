@@ -1,7 +1,7 @@
 {
   "title": "Clinic Appointment Assistant",
-  "tagline": "Ask clinic questions and prepare your visit by voice.",
-  "description": "Ask about a fictional clinic, discuss preferred visit times and prepare questions for staff. This conversation-only demo does not book appointments or access patient records.",
+  "tagline": "Book, reschedule, or cancel clinic appointments by voice.",
+  "description": "Book, reschedule, or cancel visits at a fictional clinic by voice. The demo does not access patient records. Ask about clinic hours, find an open time, and confirm a booking to create a real event on a Cal.com demo calendar. Verify your email to look up or change an existing appointment.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-clinic-appointment-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-clinic-appointment-assistant.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-clinic-appointment-assistant-demo/main/docs/recipe-cover.webp",

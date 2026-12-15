@@ -138,5 +138,6 @@ Optional `demoUrl` is an absolute HTTPS link to an existing web demo or native d
 - When supplied, `mainRepoUrl` points to the implementation repository root.
 - When supplied, `recipeUrl` points to public Markdown, preferably a GitHub `blob` URL, with a valid `difficulty`.
 - Relative links inside a guide make sense when resolved from its source folder.
+- Images come from the project's GitHub repo as a commit-pinned `raw.githubusercontent.com` URL, or from S3. Do not add images to `public/` or link them from a deployed demo (for example a Vercel public folder). See [Image hosting in CONTRIBUTING.md](CONTRIBUTING.md#image-hosting).
 - `updated` reflects the date of the recipe metadata change.
 - `npm run build` succeeds.
