@@ -1,0 +1,38 @@
+{
+  "title": "Live Knowledge with CortexDB",
+  "tagline": "Answer from company policies and FAQs, looked up on every turn of a live call.",
+  "description": "Ground a voice agent in your own content through Agora's custom LLM endpoint. Each turn is one CortexDB recall over a shared knowledge scope, combining vector and keyword search within a token budget. It does not look up or save caller memories in CortexDB.",
+  "tags": [
+    "voice-ai"
+  ],
+  "platforms": [
+    "Python",
+    "TypeScript"
+  ],
+  "useCases": [
+    "RAG",
+    "Knowledge Base",
+    "Customer Support",
+    "Voice AI"
+  ],
+  "capabilities": [
+    "Conversational AI",
+    "Voice Agent",
+    "Custom LLM",
+    "RAG",
+    "Retrieval"
+  ],
+  "mainRepoUrl": "https://github.com/cortex-db-ai/cortexdb-agora-recipes",
+  "recipeUrl": "https://github.com/cortex-db-ai/cortexdb-agora-recipes/blob/main/recipes/live-knowledge/README.md",
+  "author": "CortexDB",
+  "updated": "2026-12-06",
+  "difficulty": "Intermediate",
+  "media": {
+    "generatedCover": true,
+    "demoNote": "Needs a microphone, an Agora project, a public tunnel and a CortexDB server. A model key is optional.",
+    "labels": [
+      "Python",
+      "TypeScript"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Fish Audio Realtime for Next.js",
+  "tagline": "Build a speech-to-speech voice agent with Fish Audio Realtime-1 Mini, Next.js and Agora.",
+  "description": "Create a browser app with a Next.js server that talks with a Fish Audio Realtime-1 Mini speech-to-speech agent over Agora RTC and RTM, with live transcripts, latency metrics and Fish's own turn detection.",
+  "tags": ["voice-ai"],
+  "platforms": ["TypeScript"],
+  "useCases": ["Quickstart", "Voice AI", "Multimodal"],
+  "capabilities": ["Conversational AI", "Voice Agent", "Speech-to-Speech", "Fish Audio", "Multimodal", "Next.js"],
+  "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-fish-audio-nextjs",
+  "recipeUrl": "https://github.com/AgoraIO-Community/agora-fish-audio-nextjs/blob/main/docs/ai/RECIPE.md",
+  "author": "Agora",
+  "updated": "2026-12-14",
+  "difficulty": "Intermediate",
+  "cli": {
+    "projectType": "nextjs",
+    "env": {
+      "examplePath": "env.local.example",
+      "targetPath": ".env.local",
+      "appIdKey": "NEXT_PUBLIC_AGORA_APP_ID",
+      "appCertificateKey": "NEXT_AGORA_APP_CERTIFICATE"
+    },
+    "installCommand": "pnpm install",
+    "runCommand": "pnpm run dev"
+  }
+}

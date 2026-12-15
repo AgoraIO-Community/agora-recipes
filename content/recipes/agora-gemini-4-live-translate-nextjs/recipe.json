@@ -1,0 +1,14 @@
+{
+  "title": "Gemini 4 Live Translate for Next.js",
+  "tagline": "Build live speech-to-speech translation with Gemini 4 Live Translate, Next.js and Agora.",
+  "description": "Create a browser app with a Next.js server that translates speech live with the gemini-4-live-translate model: pick a target language, speak in any language, and hear the translation, with an optional echo of input already in the target language, over Agora RTC and RTM.",
+  "tags": ["voice-ai"],
+  "platforms": ["TypeScript"],
+  "useCases": ["Quickstart", "Voice AI", "Translation", "Multimodal"],
+  "capabilities": ["Conversational AI", "Voice Agent", "Speech Translation", "Gemini", "Gemini Live", "Multimodal", "Next.js"],
+  "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-gemini-4-live-translate-nextjs",
+  "recipeUrl": "https://github.com/AgoraIO-Community/agora-gemini-4-live-translate-nextjs/blob/main/docs/ai/RECIPE.md",
+  "author": "Agora",
+  "updated": "2026-12-02",
+  "difficulty": "Intermediate"
+}

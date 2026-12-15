@@ -1,0 +1,14 @@
+{
+  "title": "Gemini 4 Live Translate for Python",
+  "tagline": "Build live speech-to-speech translation with Gemini 4 Live Translate, Python and Agora.",
+  "description": "Create a browser app backed by FastAPI that translates speech live with the gemini-4-live-translate model: pick a target language, speak in any language, and hear the translation, with an optional echo of input already in the target language, over Agora RTC and RTM.",
+  "tags": ["voice-ai"],
+  "platforms": ["Python", "TypeScript"],
+  "useCases": ["Quickstart", "Voice AI", "Translation", "Multimodal"],
+  "capabilities": ["Conversational AI", "Voice Agent", "Speech Translation", "Gemini", "Gemini Live", "Multimodal", "FastAPI"],
+  "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-gemini-4-live-translate-python",
+  "recipeUrl": "https://github.com/AgoraIO-Community/agora-gemini-4-live-translate-python/blob/main/docs/ai/RECIPE.md",
+  "author": "Agora",
+  "updated": "2026-12-02",
+  "difficulty": "Intermediate"
+}

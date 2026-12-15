@@ -22,11 +22,11 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-recruitment-screening-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-recruitment-screening-assista.vercel.app/",
   "author": "Agora",
-  "updated": "2026-11-12",
+  "updated": "2026-12-08",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-recruitment-screening-assistant-demo/main/docs/recipe-cover.webp",
-    "thumbnailAlt": "ASCII illustration for Recruitment Screening Assistant; supplied cover artwork, not a demo screenshot",
+    "thumbnailAlt": "Recruitment Screening. A résumé on a navy clipboard with a speech bubble.",
     "thumbnailSource": "https://github.com/AgoraIO-Community/agora-recruitment-screening-assistant-demo/blob/main/docs/recipe-cover.webp"
   },
   "cli": {

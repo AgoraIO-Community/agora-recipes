@@ -1,0 +1,52 @@
+{
+  "title": "Popular Use Cases",
+  "summary": "Try Voice AI demos for customer support, travel, housing, healthcare, language learning, recruiting, shopping and more. Explore each recipe to build your own.",
+  "compactSummary": "Practical Voice AI use cases to try and build.",
+  "kind": "collection",
+  "cover": {
+    "src": "/topics/popular-use-cases.webp",
+    "alt": "Popular Use Cases. A navy studio microphone on a desktop stand.",
+    "sourceUrl": "https://github.com/AgoraIO-Community/agora-recipes"
+  },
+  "members": [
+    {
+      "slug": "agora-voice-shopping-assistant-demo"
+    },
+    {
+      "slug": "agora-customer-support-assistant-demo"
+    },
+    {
+      "slug": "agora-clinic-appointment-assistant-demo"
+    },
+    {
+      "slug": "agora-restaurant-ordering-demo"
+    },
+    {
+      "slug": "agora-hotel-reception-assistant-demo"
+    },
+    {
+      "slug": "agora-travel-booking-assistant-demo"
+    },
+    {
+      "slug": "agora-rental-follow-up-demo"
+    },
+    {
+      "slug": "agora-speaking-coach-demo"
+    },
+    {
+      "slug": "agora-recruitment-screening-assistant-demo"
+    },
+    {
+      "slug": "agora-dental-reminder-demo"
+    },
+    {
+      "slug": "agora-service-feedback-survey-demo"
+    },
+    {
+      "slug": "agora-vehicle-service-demo"
+    },
+    {
+      "slug": "agora-financial-verification-demo"
+    }
+  ]
+}

@@ -75,17 +75,16 @@ Edit the provided official iRTE2026 conference poster. Preserve the original bla
 ```
 
 
-## Top-10 covers and membership
+## Popular Use Cases cover and membership
 
-The `top-10` collection follows the owner's ten supplied Community repositories
-and Demo URLs. Membership is explicit in `content/topics/top-10/topic.json`.
-Its directory card uses the existing branded fallback until a collection cover
-is supplied.
+The `popular-use-cases` collection follows the owner's supplied Community repositories
+and Demo URLs. Membership is explicit in `content/topics/popular-use-cases/topic.json`.
+The directory card uses `public/topics/popular-use-cases.webp`, featuring a
+desktop studio microphone. The old collection route permanently redirects to
+the new route, preserving the locale and query string.
 
-The ten covers are owner-supplied ASCII illustrations received on 2026-11-11.
-They are theme artwork, not screenshots or recordings of running demos. Each
-entry's image alt text preserves that distinction. No video is claimed or
-synthesized.
+Each scenario cover pairs its title with a product illustration on a light
+background. Its alt text identifies the scenario and describes the illustration.
 
 Each implementation repository owns its compressed display cover at
 `docs/recipe-cover.webp`. Recipe metadata references the image directly through

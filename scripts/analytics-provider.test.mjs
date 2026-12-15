@@ -31,14 +31,59 @@ const fixtureUrl = url(`
   export const Suspense = 'Suspense';
   export const Analytics = 'Analytics';
 `)
-let source = compile(readFileSync(new URL('../components/analytics-provider.tsx', import.meta.url), 'utf8') + '\nexport { PageAnalytics, LinkAnalytics };')
-source = source.replace(/from "([^"]+)"/g, (match, specifier) => `from ${JSON.stringify(specifier === '@/lib/analytics-events' ? eventsUrl : specifier === '@/lib/analytics-context' ? contextUrl : fixtureUrl)}`)
+let source = compile(readFileSync(new URL('../components/analytics-provider.tsx', import.meta.url), 'utf8') + '\nexport { BasicPageAnalytics, PageAnalytics, LinkAnalytics };')
+const modules = { '@/lib/analytics-events': eventsUrl, '@/lib/analytics-context': contextUrl, '@/lib/analytics-attribution': attributionUrl }
+source = source.replace(/from "([^"]+)"/g, (match, specifier) => `from ${JSON.stringify(modules[specifier] ?? fixtureUrl)}`)
 const provider = await import(url(source))
 const { state } = await import(fixtureUrl)
 
-function renderPage() {
+test('anonymous source counts once on the external landing across SPA navigation and consent changes', async () => {
+  const landing = 'https://recipes.agora.io/?utm_source=partner'
+  const navigation = { name: landing, type: 'navigate' }
+  globalThis.window = { location: new URL(landing) }
+  globalThis.document = { referrer: 'https://github.com/org/project?private=1' }
+  const mockNavigation = test.mock.method(performance, 'getEntriesByType', () => [navigation])
+  const render = (instance = provider) => {
+    state.cursor = 0
+    instance.BasicPageAnalytics()
+    state.effects.splice(0).forEach(effect => effect())
+  }
+  try {
+    state.refs = []; state.basic = []; state.consent = false; state.pathname = '/'
+    render()
+    render()
+    state.consent = true
+    render()
+    state.pathname = '/recipes/example'
+    window.location = new URL(state.pathname, landing)
+    render()
+    state.pathname = '/'
+    window.location = new URL(landing)
+    render()
+    assert.deepEqual(state.basic.map(count => count.$referring_domain), ['github.com', undefined, undefined])
+    assert.equal(state.basic[0].utm_source, 'partner')
+    assert.doesNotMatch(JSON.stringify(state.basic), /private|project/)
+
+    for (const [type, expected] of [['reload', undefined], ['back_forward', undefined], ['navigate', 'github.com']]) {
+      state.refs = []; state.basic = []
+      state.pathname = '/recipes/example'
+      window.location = new URL(state.pathname, landing)
+      Object.assign(navigation, { type, name: window.location.href })
+      const freshDocument = await import(url(source + '\n// ' + type))
+      render(freshDocument)
+      assert.deepEqual(state.basic.map(count => count.$referring_domain), [expected])
+    }
+  } finally {
+    mockNavigation.mock.restore()
+    state.refs = []; state.enabled = true; state.pathname = '/'
+    delete globalThis.document
+    delete globalThis.window
+  }
+})
+
+function renderPage(component = provider.PageAnalytics) {
   state.cursor = 0
-  provider.PageAnalytics()
+  component()
   const effects = state.effects.splice(0)
   effects.forEach(effect => effect())
 }
@@ -107,6 +152,33 @@ test('pending/refused/granted usage produces one anonymous count per successful 
   state.basicEnabled=false
   provider.useAnalytics()('content_copy',{action:'code'})
   assert.equal(state.basic.length,17,'local/preview origins remain disabled')
+  delete globalThis.window
+})
+
+test('directory page views count once in both tiers across locales and trailing slashes', () => {
+  for (const locale of ['', 'en', 'zh-Hans', 'zh-Hant', 'ja', 'hi', 'es', 'pt-BR']) {
+    for (const suffix of ['', '/']) {
+      const pathname = '/' + (locale ? locale + '/' : '') + 'recipes' + suffix
+      globalThis.window = { location:new URL('https://recipes.agora.io' + pathname + '?utm_source=Directory-Link'), addEventListener(){}, removeEventListener(){} }
+      Object.assign(state, { pathname, search:window.location.search, basicEnabled:true, enabled:false, consent:false, controller:undefined, refs:[], effects:[], basic:[], posthog:[], vercel:[] })
+      renderPage(provider.BasicPageAnalytics)
+      renderPage(provider.BasicPageAnalytics)
+      assert.deepEqual(state.basic, [{ metric:'page_view', page_type:'catalog', utm_source:'Directory-Link' }], pathname)
+      assert.deepEqual(state.posthog, [], 'refused consent keeps optional adapters off')
+
+      Object.assign(state, { enabled:true, consent:true, refs:[] })
+      renderPage()
+      renderPage()
+      assert.equal(state.posthog.length, 1, pathname)
+      const event = state.posthog[0]
+      assert.equal(event.name, '$pageview')
+      assert.equal(event.properties.page_type, 'catalog', pathname)
+      assert.equal(event.properties.locale, locale || 'en')
+      assert.equal(event.properties.content_slug, undefined)
+      assert.equal(event.properties.$current_url, 'https://recipes.agora.io' + pathname)
+    }
+  }
+  state.effects=[]
   delete globalThis.window
 })
 

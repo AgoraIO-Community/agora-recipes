@@ -1,0 +1,35 @@
+{
+  "title": "AstroVani — The Cosmic Journey",
+  "tagline": "Explore Vedic astrology with a multilingual voice guide and an optional phone handoff to a human astrologer.",
+  "description": "AstroVani uses Agora Conversational AI and RTC to guide users through an interactive birth chart, a camera-assisted palm reading, and a personalized astrology timeline. Its live avatar follows the conversation, and with the user’s consent, the app can connect them to a human astrologer through the Agora PSTN gateway.",
+  "tags": [
+    "voice-ai",
+    "rtc"
+  ],
+  "platforms": [
+    "Web",
+    "TypeScript",
+    "React"
+  ],
+  "useCases": [
+    "Voice AI",
+    "Entertainment",
+    "Personalization"
+  ],
+  "capabilities": [
+    "Conversational AI",
+    "Agora RTC",
+    "Avatar",
+    "Multilingual",
+    "Vision",
+    "Agent Handoff"
+  ],
+  "mainRepoUrl": "https://github.com/Deenan-Vasan/AstroVani",
+  "recipeUrl": "https://github.com/Deenan-Vasan/AstroVani/blob/main/docs/astrologer-handoff.md",
+  "author": "Deenan Vasan",
+  "updated": "2026-12-10",
+  "difficulty": "Advanced",
+  "media": {
+    "videoUrl": "https://youtu.be/TQuvhaj-abw"
+  }
+}

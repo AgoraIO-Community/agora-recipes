@@ -1,0 +1,34 @@
+{
+  "title": "Call Santa Claus",
+  "tagline": "Build a Santa video call with Agora Conversational AI and LiveAvatar.",
+  "description": "Christmas is coming. Build a Santa calling app for your own children with Agora Conversational AI and LiveAvatar, so they can share their Christmas wishes and hear Santa reply. Follow agent creation, real-time media, interruption handling, and session cleanup.",
+  "tags": [
+    "voice-ai",
+    "rtc"
+  ],
+  "platforms": [
+    "Web",
+    "TypeScript"
+  ],
+  "useCases": [
+    "Entertainment",
+    "Voice AI"
+  ],
+  "capabilities": [
+    "Voice Agent",
+    "Avatar",
+    "Agora RTC"
+  ],
+  "mainRepoUrl": "https://github.com/zicojiao/call-santa-claus",
+  "recipeUrl": "https://github.com/zicojiao/call-santa-claus/blob/main/docs/ai/RECIPE.md",
+  "demoUrl": "https://callsantaclaus.app/",
+  "author": "zicojiao",
+  "updated": "2026-11-30",
+  "difficulty": "Intermediate",
+  "media": {
+    "thumbnail": "https://raw.githubusercontent.com/zicojiao/call-santa-claus/main/public/brand/recipe-device-cover.webp",
+    "thumbnailSource": "https://github.com/zicojiao/call-santa-claus/blob/main/docs/images/call-santa-claus.png",
+    "thumbnailAlt": "Call Santa Claus title beside a real-device Santa video call showing a timer, camera toggle, mute and hang-up controls",
+    "demoNote": "Microphone required; the local camera preview is optional. Hosted calls have usage and provider limits. Self-hosting needs your own Agora and TTS credentials; video also needs LiveAvatar access and credits."
+  }
+}

@@ -36,6 +36,7 @@ export type BasicCount = BasicCampaign & {
   search_term?: string
   zero_results?: boolean
   action?: string
+  $referring_domain?: string
 }
 
 type PublicEntry = { slug: string; title: string; platforms: readonly string[]; useCases: readonly string[]; capabilities: readonly string[] }
@@ -66,7 +67,7 @@ export function basicSearchTerm(value: string, vocabulary: ReadonlyMap<string, s
 
 export function basicPageCount(pathname: string): BasicCount | undefined {
   const path = pathname.replace(/^\/(en|zh-Hans|zh-Hant|ja|hi|es|pt-BR)(?=\/|$)/, "").replace(/\/$/, "") || "/"
-  if (path === "/") return { metric: "page_view", page_type: "catalog" }
+  if (path === "/" || path === "/recipes") return { metric: "page_view", page_type: "catalog" }
   if (path === "/topics") return { metric: "page_view", page_type: "topic_directory" }
   if (path === "/contribute") return { metric: "page_view", page_type: "contribute" }
   const recipe = path.match(/^\/recipes\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/guide\/(?:original|en|zh-Hans|zh-Hant|ja|hi|es|pt-BR))?$/)?.[1]
@@ -85,7 +86,7 @@ export function basicUsageCount(pathname: string, metric: AnalyticsEvent, proper
 }
 
 export function sendBasicCount(count: BasicCount, send: typeof fetch = fetch) {
-  // Do not attach cookies, referrers, a timestamp, a consent value, or any ID.
+  // Do not attach cookies, full referrer URLs, timestamps, consent or IDs.
   // Best-effort delivery has no retry or per-visitor deduplication token.
   void send("/api/analytics/basic", {
     method: "POST", headers: { "Content-Type": "application/json" },
