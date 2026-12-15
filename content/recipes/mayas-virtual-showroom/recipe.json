@@ -8,14 +8,14 @@
   "capabilities": ["Conversational AI", "Voice Agent", "Agora RTC", "Next.js", "Multilingual", "Avatar", "PSTN"],
   "mainRepoUrl": "https://github.com/Arpitnolkha/virtualMall",
   "author": "Arpit Nolkha",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/Arpitnolkha/virtualMall/main/docs/mayas-virtual-showroom.webp",
     "thumbnailSource": "https://github.com/Arpitnolkha/virtualMall/blob/main/docs/mayas-virtual-showroom.webp",
     "thumbnailAlt": "Maya's showroom product popup with the AI avatar, headphones, alternate product images, and voice controls.",
     "videoUrl": "https://youtu.be/S2LRrkRdvvw",
     "videoDuration": "1:16",
-    "demoNote": "Local voice needs a microphone, Agora and Murf credentials. Anam enables the live avatar. English and Hindi are configured. Video needs another participant. Callbacks are demo requests. Phone support requires Agora PSTN, a Vobiz trunk, a support number and a single-process server. It is disabled on Vercel. Automated PSTN tests use mocks. Manual live calls confirmed the full briefing followed by two-way audio on one setup. Test the spoken briefing and microphone handoff live on your deployment, including whether the microphone stays private throughout the briefing and what happens if playback is interrupted.",
+    "demoNote": "Needs a microphone plus Agora and Murf credentials; Anam adds the live avatar. English and Hindi. Phone support needs Agora PSTN and a Vobiz trunk and is disabled on Vercel. Callbacks are demo-only.",
     "labels": ["AI shopping", "Human handoff", "Avatar"]
   }
 }
