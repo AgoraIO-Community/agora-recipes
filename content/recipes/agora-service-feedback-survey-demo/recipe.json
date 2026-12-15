@@ -1,7 +1,7 @@
 {
   "title": "Service Feedback Survey",
-  "tagline": "Share a support experience in an adaptive voice survey.",
-  "description": "Discuss whether an issue was resolved, optionally give a satisfaction rating and review a spoken feedback recap. Responses are not submitted or saved to a survey system.",
+  "tagline": "Share service feedback by voice or in writing.",
+  "description": "Rate your support experience by voice or in writing. Change or skip answers, then confirm submission to save your response and get a receipt. Survey reports show aggregate results and support CSV export.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-service-feedback-survey-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-service-feedback-survey-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-service-feedback-survey-demo/main/docs/recipe-cover.webp",
@@ -45,6 +45,6 @@
     "packageVersion": "0.1.0",
     "npmAvailable": true,
     "directory": "my-feedback-app",
-    "testRequest": "Ask me a few questions about my recent customer service experience."
+    "testRequest": "My issue was resolved, but I had to wait a long time. Can I explain what happened before I rate the service?"
   }
 }
