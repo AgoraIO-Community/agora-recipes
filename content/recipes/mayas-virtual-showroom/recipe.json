@@ -1,0 +1,21 @@
+{
+  "title": "Maya’s — Interactive Virtual Showroom",
+  "tagline": "Explore a virtual shop with an AI shopkeeper and human support handoff.",
+  "description": "Browse a panoramic showroom, inspect product images from multiple sides, and ask Maya about the selected item. This Next.js demo combines Agora Conversational AI and RTC with an Anam avatar and Murf speech, visible transcripts, English/Hindi conversation, and a demo cart. Human assistance collects the customer's reason and offers video, optional browser-to-phone support through Agora PSTN and Vobiz, or a callback request with date, time, and timezone review. Phone handoffs include a spoken briefing before opening the customer's microphone. Checkout and callback confirmation are demo flows, not real orders or calendar bookings.",
+  "tags": ["voice-ai", "rtc"],
+  "platforms": ["TypeScript"],
+  "useCases": ["Shopping", "Customer Support", "Voice AI"],
+  "capabilities": ["Conversational AI", "Voice Agent", "Agora RTC", "Next.js", "Multilingual", "Avatar", "PSTN"],
+  "mainRepoUrl": "https://github.com/Arpitnolkha/virtualMall",
+  "author": "Arpit Nolkha",
+  "updated": "2026-12-14",
+  "media": {
+    "thumbnail": "https://raw.githubusercontent.com/Arpitnolkha/virtualMall/main/docs/mayas-virtual-showroom.webp",
+    "thumbnailSource": "https://github.com/Arpitnolkha/virtualMall/blob/main/docs/mayas-virtual-showroom.webp",
+    "thumbnailAlt": "Maya's showroom product popup with the AI avatar, headphones, alternate product images, and voice controls.",
+    "videoUrl": "https://youtu.be/S2LRrkRdvvw",
+    "videoDuration": "1:16",
+    "demoNote": "Local voice needs a microphone, Agora and Murf credentials. Anam enables the live avatar. English and Hindi are configured. Video needs another participant. Callbacks are demo requests. Phone support requires Agora PSTN, a Vobiz trunk, a support number and a single-process server. It is disabled on Vercel. Automated PSTN tests use mocks. Manual live calls confirmed the full briefing followed by two-way audio on one setup. Test the spoken briefing and microphone handoff live on your deployment, including whether the microphone stays private throughout the briefing and what happens if playback is interrupted.",
+    "labels": ["AI shopping", "Human handoff", "Avatar"]
+  }
+}
