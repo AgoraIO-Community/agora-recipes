@@ -1,7 +1,7 @@
 {
   "title": "Customer Support Assistant",
   "tagline": "Get live voice support for Agora products and SDKs.",
-  "description": "Ask what Agora supports, get integration guidance, or troubleshoot an SDK or API issue. The voice assistant looks up official Agora documentation and can save a simulated support case in your browser.",
+  "description": "Ask what Agora supports, get integration guidance or troubleshoot an SDK or API issue, then save a simulated support case in your browser. The voice assistant looks up official Agora documentation.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-customer-support-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-customer-support-assistant-de.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-customer-support-assistant-demo/main/docs/recipe-cover.webp",
