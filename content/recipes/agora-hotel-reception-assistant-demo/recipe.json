@@ -1,7 +1,7 @@
 {
   "title": "Hotel Reception Assistant",
-  "tagline": "Compare rooms and plan a simulated hotel stay by voice.",
-  "description": "Explore a fictional Boston hotel, compare rooms and review demo prices before confirming a simulated stay. The conversation does not create a real reservation or save booking records.",
+  "tagline": "Compare rooms and book a simulated hotel stay by voice.",
+  "description": "Check room availability for your dates at a fictional Boston hotel. Review an itemized quote and confirm a sandbox reservation by voice or on screen. Use the reservation number to retrieve your receipt in the same browser.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-hotel-reception-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-hotel-reception-assistant-dem.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-hotel-reception-assistant-demo/main/docs/recipe-cover.webp",
@@ -45,6 +45,6 @@
     "packageVersion": "0.1.0",
     "npmAvailable": true,
     "directory": "my-hotel-app",
-    "testRequest": "What time is check-in, and what facilities does the hotel offer?"
+    "testRequest": "What rooms are available for two adults for two nights starting tomorrow, and how much would each cost?"
   }
 }

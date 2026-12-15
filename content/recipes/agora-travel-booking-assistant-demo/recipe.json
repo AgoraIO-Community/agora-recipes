@@ -1,7 +1,7 @@
 {
   "title": "Travel Booking Assistant",
-  "tagline": "Plan a Bar Harbor trip and compare fictional hotels by voice.",
-  "description": "Discuss a Bar Harbor or Acadia trip, compare airport options and fictional hotels, then review a simulated booking. No real travel reservations or payments are made.",
+  "tagline": "Compare flights and rental cars by voice and try a test booking.",
+  "description": "Search for flights and rental cars in the Duffel sandbox. Review a quote, confirm a test booking, and check the receipt. You can cancel eligible bookings. No real tickets are issued or payments taken.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-travel-booking-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-travel-booking-assistant-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-15",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-travel-booking-assistant-demo/main/docs/recipe-cover.webp",
@@ -45,6 +45,6 @@
     "packageVersion": "0.1.0",
     "npmAvailable": true,
     "directory": "my-travel-app",
-    "testRequest": "Help me discuss a ride to the airport tomorrow morning."
+    "testRequest": "Find a round-trip flight from JFK to LAX for one adult, leaving in two weeks and returning five days later."
   }
 }
