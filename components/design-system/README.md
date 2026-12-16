@@ -63,6 +63,17 @@ scrolling to that body. Its copy action sits beside the code at the top right,
 without a separate header or repeated label. A dedicated grid column keeps the
 copy target clear of wrapped commands, including on phones.
 
+Use `Shelf` for a horizontally scrolling row of like items. `ShelfHeader` holds a
+`ShelfHeading` and `ShelfActions`; put one text action before `ShelfControls`,
+which takes localized previous/next names that include the row title.
+`ShelfViewport` is the native snap scroller and `ShelfItem` sizes each entry.
+Page CSS sets `--shelf-inset` (the gutter the row bleeds through),
+`--shelf-gap` and `--shelf-visible` (how many items show, fractional to clip the
+last one) on the shelf itself. The row moves only for its visitor. At an end the
+matching button is `aria-disabled` and keeps focus; a row that fits hides the
+pair; phones and coarse pointers swipe instead. Keyboard focus on a clipped item
+brings it to the start, and reduced motion scrolls instantly.
+
 The style check included in `npm run lint` rejects page-level control type,
 material, padding and height overrides. Keep placement in page CSS and extend
 shared variants for new reusable roles. The reference mounts real reader and

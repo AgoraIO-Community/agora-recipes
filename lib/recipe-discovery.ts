@@ -1,4 +1,5 @@
 import type { RecipeMeta } from "./recipes"
+import { categories, categoryIds } from "./categories.mjs"
 
 export type Showcase = {
   slug: string
@@ -45,7 +46,10 @@ export const legacyTopics = [
 export type DiscoveryFilters = {
   query: string
   topic: string
+  /** One catalog category id from lib/categories.mjs, or "all". */
   category: string
+  /** Product areas: voice-ai and/or rtc. Any selected area matches. */
+  tags: string[]
   platforms: string[]
   useCases: string[]
   capabilities: string[]
@@ -56,11 +60,13 @@ export type DiscoveryFilters = {
 }
 
 export const defaultFilters: DiscoveryFilters = {
-  query: "", topic: "all", category: "all",
+  query: "", topic: "all", category: "all", tags: [],
   platforms: [], useCases: [], capabilities: [], materials: [], previewOnly: false, sort: "recommended", view: "cards",
 }
 
-const filterParams = ["q", "topic", "category", "platform", "useCase", "capability", "demo", "sort", "material", "view"]
+// `category` once carried the product area. Those shared links still resolve to `tag`.
+export const productAreas = ["voice-ai", "rtc"]
+const filterParams = ["q", "topic", "category", "tag", "platform", "useCase", "capability", "demo", "sort", "material", "view"]
 
 export function readDiscoveryFilters(params: URLSearchParams): DiscoveryFilters {
   const values = (key: string) => [...new Set(params.getAll(key).filter(Boolean))]
@@ -70,7 +76,8 @@ export function readDiscoveryFilters(params: URLSearchParams): DiscoveryFilters 
   return {
     query: params.get("q") ?? "",
     topic: legacyTopics.some(tag => tag.value === topic) ? topic : "all",
-    category: ["voice-ai", "rtc"].includes(category) ? category : "all",
+    category: (categoryIds as readonly string[]).includes(category) ? category : "all",
+    tags: productAreas.filter(tag => category === tag || params.getAll("tag").includes(tag)),
     platforms: values("platform"),
     useCases: values("useCase"),
     capabilities: values("capability"),
@@ -87,6 +94,7 @@ export function writeDiscoveryFilters(filters: DiscoveryFilters, current = new U
   if (filters.query) params.set("q", filters.query)
   if (filters.topic !== "all") params.set("topic", filters.topic)
   if (filters.category !== "all") params.set("category", filters.category)
+  for (const value of filters.tags) params.append("tag", value)
   for (const value of filters.platforms) params.append("platform", value)
   for (const value of filters.useCases) params.append("useCase", value)
   for (const value of filters.capabilities) params.append("capability", value)
@@ -244,7 +252,8 @@ export function discoverRecipes(recipes: RecipeSummary[], filters: DiscoveryFilt
     .filter(({ recipe, score }) => {
       const topics = normalize([...recipe.useCases, ...recipe.capabilities, ...(recipe.showcase?.searchTerms ?? [])].join(" "))
       return score > 0 &&
-        (filters.category === "all" || recipe.tags.includes(filters.category as "voice-ai" | "rtc")) &&
+        (filters.category === "all" || recipe.category === filters.category) &&
+        (!filters.tags.length || filters.tags.some(tag => (recipe.tags as string[]).includes(tag))) &&
         (!filters.platforms.length || filters.platforms.some((platform) => recipe.platforms.includes(platform))) &&
         (!filters.useCases.length || filters.useCases.some((useCase) => recipe.useCases.includes(useCase))) &&
         (!filters.capabilities.length || filters.capabilities.every((capability) => recipe.capabilities.includes(capability))) &&
@@ -266,4 +275,24 @@ export function catalogVisibleCount(params: URLSearchParams, total: number) {
   if (params.get("all") === "1") return total // Existing shared list URLs remain valid.
   const requested = Number(params.get("loaded"))
   return Math.min(total, Number.isSafeInteger(requested) && requested >= CATALOG_BATCH_SIZE ? requested : CATALOG_BATCH_SIZE)
+}
+
+// The homepage opens on browse rows. Any query, refinement, sort, list view or
+// loaded-count link shows the search-and-filter directory instead.
+export function catalogMode(params: URLSearchParams): "browse" | "search" {
+  const { query, ...filters } = readDiscoveryFilters(params)
+  const { query: _query, ...defaults } = defaultFilters
+  if (query.trim() || params.has("loaded") || params.get("all") === "1") return "search"
+  return JSON.stringify(filters) === JSON.stringify(defaults) ? "browse" : "search"
+}
+
+export const BROWSE_ROW_LIMIT = 12
+export function browseRows(recipes: RecipeSummary[]) {
+  return {
+    featured: recipes.filter(recipe => recipe.recommendedOrder !== undefined).sort((a, b) => a.recommendedOrder! - b.recommendedOrder!),
+    categories: categories.map(category => {
+      const entries = discoverRecipes(recipes, { ...defaultFilters, category: category.id })
+      return { ...category, total: entries.length, entries: entries.slice(0, BROWSE_ROW_LIMIT) }
+    }).filter(row => row.total),
+  }
 }

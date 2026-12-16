@@ -547,7 +547,19 @@
     "Video, audio & streaming": "Video, audio y streaming",
     "Video calls, live streaming, spatial audio and custom media.": "Videollamadas, transmisiones en directo, audio espacial y medios personalizados.",
     "Devices & robotics": "Dispositivos y robótica",
-    "Voice and video on hardware, IoT devices and robots.": "Voz y video en hardware, dispositivos IoT y robots."
+    "Voice and video on hardware, IoT devices and robots.": "Voz y video en hardware, dispositivos IoT y robots.",
+    "Featured": "Destacados",
+    "Editor-selected projects to watch and try first.": "Proyectos elegidos por el equipo para ver y probar primero.",
+    "1 project": "1 proyecto",
+    "{count} projects": "{count} proyectos",
+    "See all": "Ver todo",
+    "See all {count} in {title}": "Ver los {count} proyectos de {title}",
+    "Previous in {title}": "Anteriores en {title}",
+    "Next in {title}": "Siguientes en {title}",
+    "Browse all {count} projects": "Explorar los {count} proyectos",
+    "Browse categories": "Explorar categorías",
+    "All categories": "Todas las categorías",
+    "Product area": "Área de producto"
   },
   "entries": {
     "ag-iot-ios-app": {

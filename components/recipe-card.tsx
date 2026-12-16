@@ -26,7 +26,7 @@ function prefersExplicitPlayback() {
   return connection?.saveData === true || window.matchMedia("(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)").matches
 }
 
-function RecipeCover({ recipe, title, href }: { recipe: RecipeSummary; title: string; href: string }) {
+function RecipeCover({ recipe, title, href, loading }: { recipe: RecipeSummary; title: string; href: string; loading?: "eager" | "lazy" }) {
   const { t } = useI18n()
   const [imageFailed, setImageFailed] = useState(false)
   const [preview, setPreview] = useState(false)
@@ -80,7 +80,7 @@ function RecipeCover({ recipe, title, href }: { recipe: RecipeSummary; title: st
     }, 2000)
   }
   const cover = <div className="recipe-cover" data-preview={playing ? "playing" : preview ? "loading" : undefined} style={{ "--thumbnail-scale": media?.thumbnailScale ?? 1, "--thumbnail-origin": media?.thumbnailOrigin ?? "50% 50%" } as CSSProperties}>
-    {imageFailed || !media?.thumbnail || media.generatedCover ? <RecipeGeneratedCover recipe={recipe} title={title} /> : <Image src={media.thumbnail} alt={media.thumbnailAlt} width={1600} height={840} loading={recipe.recommendedOrder !== undefined ? "eager" : "lazy"} className="recipe-cover__image" onError={() => setImageFailed(true)} />}
+    {imageFailed || !media?.thumbnail || media.generatedCover ? <RecipeGeneratedCover recipe={recipe} title={title} /> : <Image src={media.thumbnail} alt={media.thumbnailAlt} width={1600} height={840} loading={loading ?? (recipe.recommendedOrder !== undefined ? "eager" : "lazy")} className="recipe-cover__image" onError={() => setImageFailed(true)} />}
     {preview && videoUrl && <video ref={video} src={videoUrl} className="recipe-cover__video" muted loop playsInline preload="metadata" aria-hidden="true" onPlaying={() => { if (hovered.current) setPlaying(true) }} onError={stopPreview} />}
     {media?.videoUrl && <Badge className="recipe-cover__label recipe-cover__duration ag-overlay">{media.videoDuration || t("Video")}</Badge>}
     {recipe.demoUrl && !media?.videoUrl && <Badge className="recipe-cover__label recipe-cover__demo ag-overlay" aria-hidden="true">{t("Open demo")}</Badge>}
@@ -93,7 +93,7 @@ function RecipeCover({ recipe, title, href }: { recipe: RecipeSummary; title: st
   </div>
 }
 
-export function RecipeCard({ recipe, compact = false, returnTo }: { recipe: RecipeSummary; compact?: boolean; returnTo?: string }) {
+export function RecipeCard({ recipe, compact = false, returnTo, loading }: { recipe: RecipeSummary; compact?: boolean; returnTo?: string; loading?: "eager" | "lazy" }) {
   const { t, locale } = useI18n()
   const href = localePath(`/recipes/${recipe.slug}`, locale) + (returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : "")
   const media = recipe.showcase
@@ -122,7 +122,7 @@ export function RecipeCard({ recipe, compact = false, returnTo }: { recipe: Reci
 
   return <RecipeVideoDialog recipe={recipe} detailHref={href}>
     <article className={cn("showcase-card", !featured && "showcase-card--directory")} data-recipe-slug={recipe.slug} data-recommended={recipe.recommendedOrder !== undefined || undefined}>
-      <RecipeCover recipe={recipe} title={title} href={href} />
+      <RecipeCover recipe={recipe} title={title} href={href} loading={loading} />
       <div className="showcase-card__body">
         <Link prefetch={false} href={href} className="showcase-card__details" aria-label={t("Open {title} recipe", { title })}>
           <h3><span>{title}</span></h3>

@@ -13,3 +13,8 @@
 @media (max-width: 640px) { .ds-columns, .ds-form-grid { grid-template-columns: minmax(0,1fr); } .ds-reference { padding-top: 24px; } }
 
 .ds-bar { margin-block: 12px; flex-wrap: wrap; }
+.ds-shelf { --shelf-visible: 3.4; --shelf-gap: var(--page-column-gap); margin-block: 16px 28px; }
+.ds-shelf h3 { font-size: 18px; font-weight: 400; line-height: 1.35; }
+.ds-shelf .ds-caption { color: var(--muted-foreground); }
+@media (max-width: 900px) { .ds-shelf { --shelf-visible: 2.3; } }
+@media (max-width: 640px) { .ds-shelf { --shelf-visible: 1.3; } }

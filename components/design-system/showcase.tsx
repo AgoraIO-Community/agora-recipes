@@ -30,6 +30,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SelectionIndicator } from "@/components/ui/selection-indicator"
 import { Separator } from "@/components/ui/separator"
+import { Shelf, ShelfActions, ShelfControls, ShelfHeader, ShelfHeading, ShelfItem, ShelfViewport } from "@/components/ui/shelf"
 import { Sheet, SheetBody, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
@@ -63,6 +64,17 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
     <section aria-labelledby="ds-recipe-cards"><h2 id="ds-recipe-cards">Recipe cards and cover actions</h2><p>Actual cards with missing media, video, and live Demo destinations. Video posters open the on-site player; Open demo is a separate action. Demo-only covers open Demo, and titles open details.</p>
       <div className="ds-row"><Badge variant="announcement" shape="ribbon">FEATURED</Badge><Button asChild variant="link" size="sm" edge wrap><Link href="/collections/popular-use-cases">Popular Use Cases</Link></Button></div>
       <div className="showcase-grid" data-reference="recipe-cards">{cardExamples.map(recipe => <RecipeCard key={recipe.slug} recipe={recipe} />)}</div>
+    </section>
+
+    <section aria-labelledby="ds-shelf"><h2 id="ds-shelf">Shelf rows</h2><p>One row that only the visitor scrolls: touch, trackpad, keyboard focus, or the previous/next pair. The pair stays focusable when an end is reached, hides when everything fits, and gives way to swiping on phones and coarse pointers. Reduced motion scrolls instantly.</p>
+      <Shelf className="ds-shelf" data-reference="shelf" aria-labelledby="ds-shelf-scrolling">
+        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-scrolling">Customer service & commerce, with a long translated heading that wraps beside its actions</h3><p className="ds-caption">Heading, optional summary and count at the start; one text action, then the scroll pair, at the end.</p></ShelfHeading><ShelfActions><Button variant="outline" size="sm">See all</Button><ShelfControls previousLabel="Previous in example row" nextLabel="Next in example row" /></ShelfActions></ShelfHeader>
+        <ShelfViewport>{[...cardExamples, ...cardExamples].map((recipe, index) => <ShelfItem key={index}><RecipeCard recipe={recipe} loading="lazy" /></ShelfItem>)}</ShelfViewport>
+      </Shelf>
+      <Shelf className="ds-shelf" data-reference="shelf-fits" aria-labelledby="ds-shelf-fits">
+        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-fits">A row that fits</h3></ShelfHeading><ShelfActions><ShelfControls previousLabel="Previous in short row" nextLabel="Next in short row" /></ShelfActions></ShelfHeader>
+        <ShelfViewport>{cardExamples.slice(0, 2).map(recipe => <ShelfItem key={recipe.slug}><RecipeCard recipe={recipe} loading="lazy" /></ShelfItem>)}</ShelfViewport>
+      </Shelf>
     </section>
 
     <section aria-labelledby="ds-compositions"><h2 id="ds-compositions">One task, one group</h2>

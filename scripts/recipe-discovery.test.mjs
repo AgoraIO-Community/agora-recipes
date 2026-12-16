@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
-import { catalogVisibleCount, defaultFilters, discoverRecipes, readDiscoveryFilters, writeDiscoveryFilters } from '../lib/recipe-discovery.ts'
+import { BROWSE_ROW_LIMIT, browseRows, catalogMode, catalogVisibleCount, defaultFilters, discoverRecipes, readDiscoveryFilters, writeDiscoveryFilters } from '../lib/recipe-discovery.ts'
+import { categories } from '../lib/categories.mjs'
 
 const curated = JSON.parse(readFileSync(new URL('../content/showcase.json', import.meta.url)))
 const recipes = readdirSync(new URL('../content/recipes/', import.meta.url), { withFileTypes: true })
@@ -64,7 +65,7 @@ test('Shopping and Support occupy the third and fourth recommendations in both c
 test('list/card preference survives filtering, sorting, and shared URLs independently', () => {
   for (const sort of ['recommended', 'updated', 'title', 'stars']) {
     for (const view of ['cards', 'list']) {
-      const filters = { ...defaultFilters, view, sort, category: 'rtc', platforms: ['Python'], query: 'voice' }
+      const filters = { ...defaultFilters, view, sort, category: 'sdk-quickstarts', tags: ['rtc'], platforms: ['Python'], query: 'voice' }
       assert.deepEqual(readDiscoveryFilters(writeDiscoveryFilters(filters)), filters)
     }
   }
@@ -88,9 +89,12 @@ test('search spans fields, supports multiple words, and includes Chinese aliases
   assert.ok(search('zicojiao podcasts').some(recipe => recipe.slug === 'agora-podcasts'))
   assert.ok(search('webhooks').some(recipe => recipe.slug === 'webhooks' && recipe.recommendedOrder === undefined))
 })
-test('topic, category, platform, and preview filters combine without hiding valid matches', () => {
-  const results = search('', { topic: 'tools', platforms: ['Python'], category: 'rtc', previewOnly: true })
+test('topic, product area, category, platform, and preview filters combine without hiding valid matches', () => {
+  const results = search('', { topic: 'tools', platforms: ['Python'], tags: ['rtc'], previewOnly: true })
   assert.deepEqual(results.map(recipe => recipe.slug), ['aria-voice-sales-agent'])
+  const category = recipes.find(recipe => recipe.slug === 'aria-voice-sales-agent').category
+  assert.deepEqual(search('', { topic: 'tools', platforms: ['Python'], tags: ['rtc'], category, previewOnly: true }).map(recipe => recipe.slug), ['aria-voice-sales-agent'])
+  assert.equal(search('', { topic: 'tools', platforms: ['Python'], tags: ['rtc'], category: categories.find(item => item.id !== category).id, previewOnly: true }).length, 0)
   assert.equal(search('not-a-real-recipe-zzzz').length, 0)
 })
 test('descriptions, card summaries, natural phrases, and domain aliases are searchable', () => {
@@ -172,4 +176,43 @@ test('materials combine without treating them as exclusive content types', () =>
   assert.deepEqual(discoverRecipes(fixtures, { ...defaultFilters, materials: ['demo', 'recipe'] }).map(r => r.slug), ['all'])
   const filters = { ...defaultFilters, materials: ['video', 'source'] }
   assert.deepEqual(readDiscoveryFilters(writeDiscoveryFilters(filters)), filters)
+})
+
+test('category ids filter the directory and survive shared URLs', () => {
+  for (const { id } of categories) {
+    const results = search('', { category: id })
+    assert.deepEqual(results.map(recipe => recipe.slug).sort(), recipes.filter(recipe => recipe.category === id).map(recipe => recipe.slug).sort())
+    assert.equal(readDiscoveryFilters(new URLSearchParams(`category=${id}`)).category, id)
+    assert.equal(writeDiscoveryFilters({ ...defaultFilters, category: id }).toString(), `category=${id}`)
+  }
+  assert.equal(readDiscoveryFilters(new URLSearchParams('category=unknown')).category, 'all')
+})
+test('product areas use the tag facet, match any selected area, and keep legacy category links working', () => {
+  assert.deepEqual(readDiscoveryFilters(new URLSearchParams('tag=rtc')), { ...defaultFilters, tags: ['rtc'] })
+  assert.deepEqual(readDiscoveryFilters(new URLSearchParams('tag=rtc&tag=voice-ai&tag=rtc&tag=other')).tags, ['voice-ai', 'rtc'])
+  for (const tag of ['voice-ai', 'rtc']) {
+    const legacy = readDiscoveryFilters(new URLSearchParams(`category=${tag}`))
+    assert.deepEqual(legacy, { ...defaultFilters, tags: [tag] }, 'a legacy product-area link is not a category')
+    assert.equal(writeDiscoveryFilters(legacy, new URLSearchParams(`category=${tag}`)).toString(), `tag=${tag}`, 'the next URL update uses the tag facet')
+    assert.deepEqual(discoverRecipes(recipes, legacy).map(recipe => recipe.slug).sort(), recipes.filter(recipe => recipe.tags.includes(tag)).map(recipe => recipe.slug).sort())
+  }
+  assert.equal(search('', { tags: ['voice-ai', 'rtc'] }).length, recipes.length)
+  assert.deepEqual(readDiscoveryFilters(new URLSearchParams('category=healthcare-wellness&tag=voice-ai')), { ...defaultFilters, category: 'healthcare-wellness', tags: ['voice-ai'] })
+})
+test('the homepage browses rows until a query, refinement, sort, view, or loaded count asks for the directory', () => {
+  for (const value of ['', 'utm_source=rte', 'q=', 'q=%20', 'category=unknown', 'topic=unknown', 'sort=recommended', 'view=cards', 'tag=other', 'demo=0', 'all=0']) assert.equal(catalogMode(new URLSearchParams(value)), 'browse', value)
+  for (const value of ['q=voice', 'category=healthcare-wellness', 'category=rtc', 'category=voice-ai', 'tag=rtc', 'topic=voice', 'platform=Python', 'useCase=Meetings', 'capability=STT', 'material=demo', 'demo=1', 'sort=stars', 'view=list', 'loaded=12', 'loaded=36', 'all=1']) assert.equal(catalogMode(new URLSearchParams(value)), 'search', value)
+  assert.equal(catalogMode(writeDiscoveryFilters(defaultFilters, new URLSearchParams('q=voice&category=sdk-quickstarts&tag=rtc&sort=title&view=list&utm_source=rte'))), 'browse', 'clearing every condition returns to the rows')
+})
+test('browse rows lead with the curated order, then every category in its declared order', () => {
+  const rows = browseRows(recipes)
+  assert.deepEqual(rows.featured.map(recipe => recipe.slug), curated.map(entry => entry.slug))
+  assert.deepEqual(rows.categories.map(row => row.id), categories.map(category => category.id))
+  for (const row of rows.categories) {
+    const all = search('', { category: row.id })
+    assert.equal(row.total, all.length)
+    assert.ok(row.entries.length > 0 && row.entries.length <= BROWSE_ROW_LIMIT)
+    assert.deepEqual(row.entries.map(recipe => recipe.slug), all.slice(0, BROWSE_ROW_LIMIT).map(recipe => recipe.slug), 'rows use the default directory order')
+  }
+  assert.deepEqual(browseRows(recipes.filter(recipe => recipe.category !== 'devices-robotics')).categories.map(row => row.id), categories.map(category => category.id).filter(id => id !== 'devices-robotics'), 'an empty category has no row')
 })
