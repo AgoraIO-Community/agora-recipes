@@ -548,7 +548,19 @@
     "Video, audio & streaming": "ビデオ・オーディオ・配信",
     "Video calls, live streaming, spatial audio and custom media.": "ビデオ通話、ライブ配信、空間オーディオ、カスタムメディア。",
     "Devices & robotics": "デバイスとロボティクス",
-    "Voice and video on hardware, IoT devices and robots.": "ハードウェア、IoT デバイス、ロボットでの音声とビデオ。"
+    "Voice and video on hardware, IoT devices and robots.": "ハードウェア、IoT デバイス、ロボットでの音声とビデオ。",
+    "Featured": "注目",
+    "Editor-selected projects to watch and try first.": "編集部が選んだ、まず見て試せるプロジェクト。",
+    "1 project": "1 件のプロジェクト",
+    "{count} projects": "{count} 件のプロジェクト",
+    "See all": "すべて見る",
+    "See all {count} in {title}": "「{title}」の {count} 件をすべて見る",
+    "Previous in {title}": "前へ：{title}",
+    "Next in {title}": "次へ：{title}",
+    "Browse all {count} projects": "{count} 件のプロジェクトをすべて見る",
+    "Browse categories": "カテゴリから探す",
+    "All categories": "すべてのカテゴリ",
+    "Product area": "プロダクト領域"
   },
   "entries": {
     "ag-iot-ios-app": {

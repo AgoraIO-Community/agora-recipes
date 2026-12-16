@@ -548,7 +548,19 @@
     "Video, audio & streaming": "视频、音频与直播",
     "Video calls, live streaming, spatial audio and custom media.": "视频通话、直播、空间音频和自定义媒体。",
     "Devices & robotics": "设备与机器人",
-    "Voice and video on hardware, IoT devices and robots.": "在硬件、物联网设备和机器人上实现语音与视频。"
+    "Voice and video on hardware, IoT devices and robots.": "在硬件、物联网设备和机器人上实现语音与视频。",
+    "Featured": "精选",
+    "Editor-selected projects to watch and try first.": "编辑精选的项目，可以先观看和试用。",
+    "1 project": "1 个项目",
+    "{count} projects": "{count} 个项目",
+    "See all": "查看全部",
+    "See all {count} in {title}": "查看“{title}”的全部 {count} 个项目",
+    "Previous in {title}": "上一组：{title}",
+    "Next in {title}": "下一组：{title}",
+    "Browse all {count} projects": "浏览全部 {count} 个项目",
+    "Browse categories": "按类别浏览",
+    "All categories": "全部类别",
+    "Product area": "产品方向"
   },
   "entries": {
     "ag-iot-ios-app": {

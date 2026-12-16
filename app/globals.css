@@ -173,7 +173,7 @@
 .catalog-bar { position: sticky; top: var(--catalog-header-height); z-index: 30; background: var(--background); }
 .catalog-toolbar { padding-block: 8px; }
 .catalog-toolbar-view { padding-right: 12px; margin-right: 4px; border-right: 1px solid var(--border); }
-.catalog-categories { flex: none; }
+.catalog-toolbar-status { color: var(--muted-foreground); font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; }
 .catalog-sheet-view { display: none; }
 .catalog-sheet-controls { display: none; }
 :root:has(.catalog-search-filter) .catalog-filter-trigger { visibility: hidden; }
@@ -186,8 +186,23 @@
 .page-empty { min-height: min(480px,calc(100dvh - var(--header-height))); }
 .catalog-load-status { min-height: 1px; margin-top: 16px; }
 
+/* Browse rows: the featured row, then one row per category. Rows bleed to the
+   viewport edge so a clipped card shows there is more to scroll. */
+.catalog-browse { display: grid; grid-template-columns: minmax(0,1fr); gap: 40px; padding-top: 12px; }
+.browse-row { --shelf-inset: max(var(--page-gutter),calc((100% - var(--page-max-width)) / 2 + var(--page-gutter))); --shelf-gap: var(--page-column-gap); --shelf-visible: 4.3; }
+.browse-row[data-featured] { --shelf-visible: 2.5; }
+.browse-row__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.browse-row h2 { font-size: 22px; font-weight: 400; line-height: 1.25; letter-spacing: -.02em; }
+.browse-row[data-featured] h2 { font-size: 28px; letter-spacing: -.025em; }
+.browse-row__count { color: var(--muted-foreground); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.browse-row__heading > p { max-width: 68ch; margin-top: 4px; color: var(--muted-foreground); font-size: 14px; line-height: 1.5; }
+.browse-row[data-featured] .recipe-cover { max-height: 300px; }
+.catalog-browse__all { display: flex; justify-content: center; padding-block: 8px 16px; }
+
 /* Framed, bounded filters with the same controls as the catalog. */
 .catalog-filter-sheet [data-slot=sheet-title]:focus-visible { outline: none; }
+/* Headings receive focus only to keep the reading position after a view switch. */
+:is(#recipes-heading, #catalog-results-heading):focus-visible { outline: none; }
 .catalog-category { min-inline-size: 0; padding: 0; margin-top: 16px; }
 .catalog-filter-sheet__body > .catalog-category:first-child { margin-top: 0; }
 .catalog-category legend { margin-bottom: 8px; font-size: 13px; font-weight: 400; }
@@ -396,6 +411,10 @@ a.recipe-author:hover { color: var(--foreground); }
   .site-header__content { grid-template-columns: auto minmax(0,1fr) auto; gap: 16px; }
   .desktop-nav { justify-self: center; }
 }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .browse-row { --shelf-visible: 3.3; }
+  .browse-row[data-featured] { --shelf-visible: 2.2; }
+}
 @media (max-width: 1100px) {
   .header-contribute { display: none; }
 
@@ -413,6 +432,8 @@ a.recipe-author:hover { color: var(--foreground); }
   .footer-invitation > .ag-button { grid-column: 2; }
 .footer-top { grid-column: 3; grid-row: 1; justify-self: end; }
   .footer-legal { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(var(--page-columns),minmax(0,1fr)); column-gap: var(--page-column-gap); padding-right: 0; }
+  .browse-row { --shelf-visible: 2.6; }
+  .browse-row[data-featured] { --shelf-visible: 1.6; }
   .catalog-toolbar-sort { display: none; }
   .catalog-toolbar-view { display: none; }
   .catalog-sheet-controls { display: flex; align-items: center; gap: 8px; }
@@ -444,6 +465,12 @@ a.recipe-author:hover { color: var(--foreground); }
   .catalog-search[data-docked]:has(input:not(:placeholder-shown)) [data-align=inline-start] { display: none; }
   .catalog-search__shortcut { display: none; }
   .catalog-bar { position: static; }
+  .catalog-browse { gap: 32px; padding-top: 4px; }
+  .browse-row { --shelf-visible: 1.6; }
+  .browse-row[data-featured] { --shelf-visible: 1.15; }
+  .browse-row h2 { font-size: 18px; }
+  .browse-row[data-featured] h2 { font-size: 22px; }
+  .browse-row__heading > p { font-size: 13px; }
   .catalog-toolbar { padding-block: 4px 12px; }
 
   .catalog-selected { flex-basis: 100%; }
