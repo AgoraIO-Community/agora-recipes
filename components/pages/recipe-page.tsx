@@ -147,7 +147,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
       <aside className="detail-rail" aria-label={t("Recipe information")}>
         {sections.length > 0 && <RecipeOutline sections={sections} />}
         <Disclosure className="recipe-metadata"><DisclosureTrigger>{t("Use cases & capabilities")}</DisclosureTrigger><DisclosureContent className="recipe-metadata__tags">{[...new Set([...recipe.useCases, ...recipe.capabilities])].map(value => <Badge key={value} variant="outline">{t(value)}</Badge>)}</DisclosureContent></Disclosure>
-        {getEntryTopics(slug).length > 0 && <section className="related-recipes"><h2>{t("In these Topics")}</h2>{getEntryTopics(slug).map(topic => <Link key={topic.slug} href={localePath(`/topics/${topic.slug}`, locale)}>{t(topic.title)}</Link>)}</section>}
+        {getEntryTopics(slug).length > 0 && <section className="related-recipes"><h2>{t("In these Collections")}</h2>{getEntryTopics(slug).map(topic => <Link key={topic.slug} href={localePath(`/collections/${topic.slug}`, locale)}>{t(topic.title)}</Link>)}</section>}
         {related.length > 0 && <section className="related-recipes"><h2>{t("Related projects and recipes")}</h2>{related.map(entry => <RelatedEntryLink key={entry.slug} slug={entry.slug} title={entry.title} />)}</section>}
       </aside>
     </div>

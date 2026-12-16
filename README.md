@@ -24,11 +24,11 @@ English keeps the existing unprefixed URLs. `zh-Hans`, `zh-Hant`, `ja`, `hi`, `e
 
 Catalog detail links carry a validated `returnTo` address with the source locale, search, filters, and loaded count. Local scroll snapshots are scoped to that address. Direct detail links return to the catalog without inheriting an unrelated visit. Query context is excluded from canonical URLs.
 
-## Topics, Sharing, and Measurement
+## Collections, Sharing, and Measurement
 
-`/topics` lists curated collections and activities; `/topics/<slug>` reuses the catalog cards and filters. Maintain explicit membership and optional activity dates/actions/sections/edition awards in `content/topics/`. Topic membership appears on detail and Topic pages, with a compact shared header link. Content cards never show membership, and the homepage gains no large Topic banner. Legacy `?topic=` quick filters remain independent.
+`/collections` lists curated collections and activities; `/collections/<slug>` reuses the catalog cards and filters. Former `/topics` URLs redirect permanently. Maintain explicit membership and optional activity dates/actions/sections/edition awards in `content/topics/` (the data directory keeps its original name). Collection membership appears on detail and Collection pages, with a compact shared header link. Content cards never show membership other than the Popular Use Cases label, and the homepage gains no large Collection banner. Legacy `?topic=` quick filters remain independent.
 
-Detail and Topic pages offer copy-link and suitable native/platform sharing handoffs. Canonical/social metadata uses the chosen website locale, actual media when available, and one statically built PNG fallback. List-return queries are excluded from shared URLs.
+Detail and Collection pages offer copy-link and suitable native/platform sharing handoffs. Canonical/social metadata uses the chosen website locale, actual media when available, and one statically built PNG fallback. List-return queries are excluded from shared URLs.
 
 The seven minimal event families use the existing Vercel SDK and project, only on actual Vercel production deployments. Raw searches, submissions, copied text, and account identity are excluded. Hover previews do not count as deliberate plays, and GitHub handoffs do not count as successful submissions. Actual dashboard ingestion remains a release gate. See [verification and release notes](docs/phase-one-p0.md).
 

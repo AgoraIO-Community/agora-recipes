@@ -8,8 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl(localePath("/", locale)) },
     { url: absoluteUrl(localePath("/contribute", locale)) },
     { url: absoluteUrl(localePath("/recipes", locale)) },
-    { url: absoluteUrl(localePath("/topics", locale)) },
-    ...getAllTopics().map(topic => ({ url: absoluteUrl(localePath(`/topics/${topic.slug}`, locale)) })),
+    { url: absoluteUrl(localePath("/collections", locale)) },
+    ...getAllTopics().map(topic => ({ url: absoluteUrl(localePath(`/collections/${topic.slug}`, locale)) })),
     ...getAllEntries().map(entry => ({ url: absoluteUrl(localePath(`/recipes/${entry.slug}`, locale)), lastModified: getEntryModified(entry) })),
   ])
 }

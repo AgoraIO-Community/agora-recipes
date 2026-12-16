@@ -296,7 +296,7 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
     ...(filters.previewOnly ? [{ key: "demo", label: t("Has a demo"), remove: () => update("previewOnly", false) }] : []),
   ]
 
-  return <section id="recipes" className={embedded ? "catalog catalog--embedded" : "catalog"} aria-label={embedded ? t("Topic entries") : undefined} aria-labelledby={embedded ? undefined : "recipes-heading"} onClickCapture={captureNavigation} onAuxClickCapture={captureNavigation}>
+  return <section id="recipes" className={embedded ? "catalog catalog--embedded" : "catalog"} aria-label={embedded ? t("Collection entries") : undefined} aria-labelledby={embedded ? undefined : "recipes-heading"} onClickCapture={captureNavigation} onAuxClickCapture={captureNavigation}>
     <div className="shell catalog-masthead">
       {!embedded && <h1 id="recipes-heading">{t("Explore projects and recipes.")}</h1>}
       {!embedded && <p>{t("Voice AI and real-time apps, with working code.")}</p>}

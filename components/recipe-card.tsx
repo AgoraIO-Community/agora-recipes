@@ -105,7 +105,7 @@ export function RecipeCard({ recipe, compact = false, returnTo }: { recipe: Reci
     {recipe.demoUrl && <Button asChild variant="link" size="sm" className="recipe-demo-link"><AttributionLink href={recipe.demoUrl} data-material="demo" {...demoLinkProps} aria-label={t("Try {title} demo (opens in a new tab)", { title })}><span className="recipe-demo-link__full">{t("Try demo")}</span><span className="recipe-demo-link__compact">{t("Demo")}</span></AttributionLink></Button>}
   </ButtonGroup>
 
-  const topicLink = recipe.isPopularUseCase && <Button asChild variant="link" size="sm" edge wrap className="recipe-topic-link"><Link prefetch={false} href={localePath("/topics/popular-use-cases", locale)}>Popular Use Cases</Link></Button>
+  const topicLink = recipe.isPopularUseCase && <Button asChild variant="link" size="sm" edge wrap className="recipe-topic-link"><Link prefetch={false} href={localePath("/collections/popular-use-cases", locale)}>Popular Use Cases</Link></Button>
 
   const technology = <div className="recipe-technologies" role="group" aria-label={t("Technology and difficulty")}>{recipe.platforms.slice(0, 2).map(value => <span key={value}>{value}</span>)}{recipe.platforms.length > 2 && <span>+{recipe.platforms.length - 2}</span>}{recipe.difficulty && <span className="recipe-technologies__difficulty">{t(recipe.difficulty)}</span>}{compact && topicLink}</div>
 

@@ -15,22 +15,22 @@ test('Popular Use Cases contributes under its new identity and retired Topic par
   assert.equal(contributionTopic('?topic=top-10', renamed), undefined)
   for (const locale of ['en', 'ja', 'zh-Hans']) {
     const prefix = locale === 'en' ? '' : `/${locale}`
-    const current = new URL(contributionPath(`${prefix}/topics/popular-use-cases`, '', locale, renamed), 'https://catalog.invalid')
+    const current = new URL(contributionPath(`${prefix}/collections/popular-use-cases`, '', locale, renamed), 'https://catalog.invalid')
     assert.equal(current.searchParams.get('topic'), 'popular-use-cases')
-    assert.equal(current.searchParams.get('returnTo'), `${prefix}/topics/popular-use-cases#recipes`)
-    assert.equal(contributionPath(`${prefix}/topics/top-10`, '', locale, renamed), `${prefix}/contribute`)
-    const oldSource = new URLSearchParams({ returnTo: `${prefix}/topics/top-10` })
+    assert.equal(current.searchParams.get('returnTo'), `${prefix}/collections/popular-use-cases#recipes`)
+    assert.equal(contributionPath(`${prefix}/collections/top-10`, '', locale, renamed), `${prefix}/contribute`)
+    const oldSource = new URLSearchParams({ returnTo: `${prefix}/collections/top-10` })
     assert.equal(contributionPath(`${prefix}/recipes/example`, oldSource.toString(), locale, renamed), `${prefix}/contribute`)
   }
   const { prompt } = contributionMaterials('en', 'https://recipes.agora.io', 'popular-use-cases')
-  assert.ok(prompt.includes('Topic reference: https://recipes.agora.io/topics/popular-use-cases'))
+  assert.ok(prompt.includes('Collection reference: https://recipes.agora.io/collections/popular-use-cases'))
 })
 
 test('contribution entries inherit the explicit Topic page or validated detail source', () => {
-  const fromTopic = new URL(contributionPath('/zh-Hans/topics/voice-ai-in-practice', '?q=phone', 'zh-Hans', topics), 'https://catalog.invalid')
+  const fromTopic = new URL(contributionPath('/zh-Hans/collections/voice-ai-in-practice', '?q=phone', 'zh-Hans', topics), 'https://catalog.invalid')
   assert.equal(fromTopic.searchParams.get('topic'), 'voice-ai-in-practice')
-  assert.equal(fromTopic.searchParams.get('returnTo'), '/zh-Hans/topics/voice-ai-in-practice?q=phone#recipes')
-  const source = '/zh-Hans/topics/voice-ai-hackathon-2026?q=Pillion&all=1#recipes'
+  assert.equal(fromTopic.searchParams.get('returnTo'), '/zh-Hans/collections/voice-ai-in-practice?q=phone#recipes')
+  const source = '/zh-Hans/collections/voice-ai-hackathon-2026?q=Pillion&all=1#recipes'
   const fromDetail = new URL(contributionPath('/zh-Hans/recipes/pillion', `?returnTo=${encodeURIComponent(source)}`, 'zh-Hans', topics), 'https://catalog.invalid')
   assert.equal(fromDetail.searchParams.get('topic'), 'voice-ai-hackathon-2026')
   assert.equal(fromDetail.searchParams.get('returnTo'), source)
@@ -41,10 +41,10 @@ test('quick filters, direct details, unknown Topics, and escaping sources do not
   for (const [path, search] of [
     ['/', '?topic=voice'],
     ['/recipes/pillion', '?topic=voice-ai-in-practice'],
-    ['/topics/unknown', ''],
-    ['/recipes/pillion', '?returnTo=https://example.com/topics/voice-ai-in-practice'],
-    ['/recipes/pillion', '?returnTo=//example.com/topics/voice-ai-in-practice'],
-    ['/recipes/pillion', `?returnTo=${encodeURIComponent('/topics/voice-ai-in-practice/../unknown')}`],
+    ['/collections/unknown', ''],
+    ['/recipes/pillion', '?returnTo=https://example.com/collections/voice-ai-in-practice'],
+    ['/recipes/pillion', '?returnTo=//example.com/collections/voice-ai-in-practice'],
+    ['/recipes/pillion', `?returnTo=${encodeURIComponent('/collections/voice-ai-in-practice/../unknown')}`],
     ['/contribute', '?topic=constructor'],
   ]) assert.equal(new URL(contributionPath(path, search, 'en', topics), 'https://catalog.invalid').searchParams.has('topic'), false)
   assert.equal(contributionTopic('?topic=voice-ai-in-practice', topics), 'voice-ai-in-practice')
@@ -52,20 +52,20 @@ test('quick filters, direct details, unknown Topics, and escaping sources do not
 })
 
 test('PR materials carry the selected Topic and target the upstream staging guide', () => {
-  const reference = 'https://recipes.agora.io/zh-Hant/topics/voice-ai-in-practice'
+  const reference = 'https://recipes.agora.io/zh-Hant/collections/voice-ai-in-practice'
   const { guideUrl, prompt } = contributionMaterials('zh-Hant', 'https://recipes.agora.io', 'voice-ai-in-practice')
   const guide = new URL(guideUrl)
   assert.equal(guide.origin, 'https://github.com')
   assert.equal(guide.pathname, '/AgoraIO-Community/agora-recipes/blob/staging/CONTRIBUTING.md')
-  assert.ok(prompt.includes(`Topic reference: ${reference}`))
-  assert.ok(prompt.includes('existing Topic voice-ai-in-practice in the same PR'))
+  assert.ok(prompt.includes(`Collection reference: ${reference}`))
+  assert.ok(prompt.includes('existing Collection voice-ai-in-practice (content/topics/voice-ai-in-practice/topic.json) in the same PR'))
   assert.doesNotMatch(prompt, /\/issues\/new|submission\.yml/)
 })
 
 test('general PR prompts prepare complete metadata without inventing a Topic or editing the implementation', () => {
   const { prompt } = contributionMaterials('en', 'https://recipes.agora.io')
   assert.ok(prompt.includes('None selected. Prepare a general catalog submission.'))
-  assert.ok(prompt.includes('Do not infer or create a Topic'))
+  assert.ok(prompt.includes('Do not infer or create a Collection'))
   assert.ok(prompt.includes('Write catalog metadata and the PR title/body in English'))
   assert.ok(prompt.includes('Keep the original code, README files, author credit, and submitted URLs unchanged'))
   assert.ok(prompt.includes('Do not read credentials or .env files'))
@@ -79,13 +79,13 @@ test('general PR prompts prepare complete metadata without inventing a Topic or 
 
 test('missing GitHub access falls back to ready-to-submit PR files, not a maintainer Issue handoff', () => {
   const { prompt } = contributionMaterials('en', 'https://recipes.agora.io')
-  assert.ok(prompt.includes('exact file path, complete recipe.json, any Topic patch, and the PR title/body'))
+  assert.ok(prompt.includes('exact file path, complete recipe.json, any Collection patch, and the PR title/body'))
   assert.ok(prompt.includes('Do not create a submission Issue'))
   assert.doesNotMatch(prompt, /\/issues\/new|\[Submission\]/)
 })
 
 test('changing or clearing association does not change the source used by the return link', () => {
-  const source = '/zh-Hans/topics/voice-ai-in-practice?q=phone#recipes'
+  const source = '/zh-Hans/collections/voice-ai-in-practice?q=phone#recipes'
   for (const selected of ['voice-ai-hackathon-2026', undefined]) {
     const params = new URLSearchParams({ returnTo: source })
     if (selected) params.set('topic', selected)

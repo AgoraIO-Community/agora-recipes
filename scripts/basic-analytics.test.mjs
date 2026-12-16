@@ -51,7 +51,7 @@ test('basic page context is canonical public content, without queries, return pa
   assert.deepEqual(basicPageCount('/zh-Hans/recipes/meeting-copilot/'), page)
   assert.deepEqual(basicPageCount('/recipes/meeting-copilot/guide/original'), page)
   assert.deepEqual(basicPageCount('/ja/recipes/meeting-copilot/guide/zh-Hans'), page)
-  assert.deepEqual(basicPageCount('/topics/voice-ai'), { metric: 'page_view', page_type: 'topic', topic_slug: 'voice-ai' })
+  assert.deepEqual(basicPageCount('/collections/voice-ai'), { metric: 'page_view', page_type: 'topic', topic_slug: 'voice-ai' })
   assert.deepEqual(basicPageCount('/ja/'), { metric: 'page_view', page_type: 'catalog' })
   for (const path of ['/account/alice', '/recipes/meeting-copilot?email=alice', '/recipes/meeting-copilot/extra', '/private', '/api/v1/recipes']) assert.equal(basicPageCount(path), undefined)
 })

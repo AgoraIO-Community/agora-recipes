@@ -34,7 +34,7 @@ export function ContributionPrompt({ topics, completedTopics, siteOrigin }: { to
     <h2 className="detail-title">{t("Prepare your PR with AI")}</h2>
     <p className="contribute-instructions">{t("Paste the prompt into Codex, Cursor, or Claude Code in your project.")}</p>
     <Field className="contribute-topic">
-      <FieldLabel id="contribution-topic-label" htmlFor="contribution-topic">{t("Topic or activity (optional)")}</FieldLabel>
+      <FieldLabel id="contribution-topic-label" htmlFor="contribution-topic">{t("Collection or activity (optional)")}</FieldLabel>
       <DropdownMenu onOpenChange={open => setShowCompleted(open && selectedCompleted)}>
         <DropdownMenuTrigger asChild><Button id="contribution-topic" variant="field" aria-labelledby="contribution-topic-label contribution-topic-value" aria-describedby={topic ? "contribution-topic-hint" : undefined}><span id="contribution-topic-value" className="contribute-topic-value"><span className="contribute-topic-name">{topic ? topics[topic] : t("General catalog submission")}</span>{selectedCompleted && <span className="contribute-topic-status">{t("Completed")}</span>}</span><ChevronDown data-slot="select-icon" aria-hidden="true" /></Button></DropdownMenuTrigger>
         <DropdownMenuContent className="contribute-topic-menu" align="start" collisionPadding={16}>
@@ -48,7 +48,7 @@ export function ContributionPrompt({ topics, completedTopics, siteOrigin }: { to
           </>}
         </DropdownMenuContent>
       </DropdownMenu>
-      {topic && <FieldDescription id="contribution-topic-hint"><Link href={localePath(`/topics/${topic}`, locale)}>{t("View this Topic")}</Link></FieldDescription>}
+      {topic && <FieldDescription id="contribution-topic-hint"><Link href={localePath(`/collections/${topic}`, locale)}>{t("View this Collection")}</Link></FieldDescription>}
     </Field>
     <div className="contribute-actions">
       <CopyTextButton text={prompt} label="Copy PR prompt" subject="PR prompt" primary />
