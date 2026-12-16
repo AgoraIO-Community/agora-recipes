@@ -1,0 +1,33 @@
+{
+  "title": "Render a Santa Avatar in the Browser with Spatius and Agora",
+  "tagline": "Add Spatius AvatarKit to an Agora Conversational AI call.",
+  "description": "Use the Call Santa Claus app to load a Spatius avatar, attach it to an Agora RTC client, and display it when the first frame arrives. The guide also covers audio routing and WASM checks.",
+  "tags": [
+    "voice-ai",
+    "rtc"
+  ],
+  "platforms": [
+    "Web",
+    "TypeScript"
+  ],
+  "useCases": [
+    "Entertainment",
+    "Voice AI"
+  ],
+  "capabilities": [
+    "Voice Agent",
+    "Avatar",
+    "Agora RTC"
+  ],
+  "mainRepoUrl": "https://github.com/zicojiao/call-santa-claus",
+  "recipeUrl": "https://github.com/zicojiao/call-santa-claus/blob/62c8351535af821727608c12267f1dbf1b69754b/docs/ai/SPATIUS-AVATAR.md",
+  "demoUrl": "https://callsanta.agora.io/",
+  "author": "zicojiao",
+  "updated": "2026-12-16",
+  "difficulty": "Intermediate",
+  "media": {
+    "thumbnail": "https://raw.githubusercontent.com/zicojiao/call-santa-claus/4efe078ee65d1aaae347660cbc6703d42d9c354f/docs/images/spatius-santa-web-avatar-cover.webp",
+    "thumbnailSource": "https://raw.githubusercontent.com/zicojiao/call-santa-claus/4efe078ee65d1aaae347660cbc6703d42d9c354f/docs/images/spatius-santa-web-avatar-cover.webp",
+    "thumbnailAlt": "Video call with a smiling Santa and child beside a snowy window, a green Christmas tree and red gifts"
+  }
+}
