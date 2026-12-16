@@ -100,6 +100,19 @@
   .ag-toolbar { display: flex; align-items: center; min-width: 0; gap: 16px; }
   .ag-toolbar > .ag-tabs-list { flex: none; }
   .ag-toolbar-actions { display: flex; flex: none; align-items: center; gap: 8px; margin-inline-start: auto; }
+  /* Shelf: one visitor-scrolled row. Page CSS sets the inset, gap and visible count. */
+  .ag-shelf { --shelf-gap: 16px; --shelf-inset: 0px; --shelf-visible: 3; display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; min-width: 0; }
+  .ag-shelf-header { display: flex; align-items: flex-end; gap: 8px 16px; min-width: 0; padding-inline: var(--shelf-inset); }
+  .ag-shelf-heading { flex: 1; min-width: 0; }
+  .ag-shelf-actions { display: flex; flex: none; align-items: center; gap: 8px; margin-inline-start: auto; }
+  .ag-shelf-viewport {
+    display: flex; gap: var(--shelf-gap); min-width: 0; margin: -6px 0; padding: 6px var(--shelf-inset); list-style: none;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--shelf-inset); scrollbar-width: none;
+  }
+  .ag-shelf-viewport::-webkit-scrollbar { display: none; }
+  .ag-shelf-item { display: flex; flex: 0 0 calc((100% - var(--shelf-gap) * (var(--shelf-visible) - 1)) / var(--shelf-visible)); min-width: 0; scroll-snap-align: start; }
+  .ag-shelf-item > * { flex: 1; min-width: 0; }
   .ag-button-arrow { --arrow-x: 16px; --arrow-y: 0px; position: relative; display: inline-block; flex: none; width: 16px; height: 16px; overflow: hidden; }
   .ag-button-arrow[data-direction=outbound] { --arrow-y: -16px; }
   .ag-button-arrow > svg { position: absolute; inset: 0; transition: transform var(--motion-control) var(--ease-out); }
@@ -320,6 +333,8 @@
 .ag-select.ag-icon-select[data-size=sm] { width: var(--control-sm); min-width: var(--control-sm); height: var(--control-sm); }
 .ag-icon-select > [data-slot=select-icon] { display: none; }
 .ag-icon-select > [data-slot=select-value] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* A row that fits its viewport has nowhere to scroll. */
+.ag-shelf[data-scrollable=false] .ag-shelf-controls { display: none; }
 @media (max-width: 640px), (pointer: coarse) {
   :root { --field-size: 46px; }
   .ag-button, .ag-toggle, .ag-tab, .ag-select, .ag-button-group-text { min-height: 46px; }
@@ -334,4 +349,6 @@
   .ag-disclosure-trigger { min-height: 46px; }
   .ag-button-field { font-size: 16px; }
   .ag-toolbar { gap: 8px; }
+  /* Touch and narrow layouts swipe the row; its clipped edge shows there is more. */
+  .ag-shelf-controls { display: none; }
 }
