@@ -438,8 +438,9 @@ the pair. Phones and coarse pointers swipe. Keyboard focus on a clipped card
 brings that card to the row's start. Only the first three featured covers load
 eagerly; every other row image is lazy.
 
-Curated collections belong in Topics navigation. Topics and recommendations
-remain editorial selections, not automatically ranked categories. Keep the
+Curated collections belong in Collections navigation. Collections and
+recommendations remain editorial selections; categories come from each entry's
+`category` field. Keep the
 curated order until reviewed.
 
 The toolbar sticks below the measured header on desktop and scrolls normally on
