@@ -2,6 +2,7 @@
   "title": "Android IoT Video Calling App",
   "tagline": "Add Agora video calling to an Android IoT app.",
   "description": "An Android Agora Link reference for adding provisioned devices by NodeId and viewing their media streams. Requires a matching IoT device SDK and service configuration.",
+  "category": "devices-robotics",
   "tags": [
     "rtc"
   ],

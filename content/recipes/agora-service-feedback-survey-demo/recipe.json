@@ -2,6 +2,7 @@
   "title": "Service Feedback Survey",
   "tagline": "Share service feedback by voice or in writing.",
   "description": "Rate your support experience by voice or in writing. Change or skip answers, then confirm submission to save your response and get a receipt. Survey reports show aggregate results and support CSV export.",
+  "category": "customer-service-commerce",
   "tags": [
     "voice-ai"
   ],

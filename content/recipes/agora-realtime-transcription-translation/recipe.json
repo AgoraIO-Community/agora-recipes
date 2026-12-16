@@ -2,6 +2,7 @@
   "title": "Agora Realtime Transcription and Translation",
   "tagline": "Follow a conversation in a shared room with live bilingual captions.",
   "description": "Start a room, choose the languages spoken and the languages to translate into, and share the room with other speakers. Read captions alongside the call or open the mobile viewer to follow from a second device.",
+  "category": "captions-translation",
   "tags": ["rtc"],
   "platforms": ["Web", "TypeScript"],
   "useCases": ["Transcription", "Translation"],

@@ -2,6 +2,7 @@
   "title": "Clinic Appointment Assistant",
   "tagline": "Book, reschedule, or cancel clinic appointments by voice.",
   "description": "Book, reschedule, or cancel visits at a fictional clinic by voice. The demo does not access patient records. Ask about clinic hours, find an open time, and confirm a booking to create a real event on a Cal.com demo calendar. Verify your email to look up or change an existing appointment.",
+  "category": "healthcare-wellness",
   "tags": [
     "voice-ai"
   ],

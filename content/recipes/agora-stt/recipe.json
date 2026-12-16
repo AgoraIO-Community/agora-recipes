@@ -2,6 +2,7 @@
   "title": "Speech-to-Text with Agora RTC",
   "tagline": "Transcribe Agora RTC audio with a speech-to-text workflow.",
   "description": "A speech-to-text sample that captures Agora RTC audio and demonstrates realtime transcription behavior.",
+  "category": "captions-translation",
   "tags": [
     "rtc"
   ],

@@ -2,6 +2,7 @@
   "title": "Agora Health Voice",
   "tagline": "Explore voice access to health and fitness data through reusable provider adapters.",
   "description": "Ask about sleep, heart rate, steps, distance and recent activities through authenticated tool calls. This TypeScript reference implementation pairs Agora Conversational AI Main v2, ARES STT, Agora-managed GPT-4o-mini and Murf Falcon TTS with a shared health-data provider interface: synthetic data is the default and powers the demo, and Garmin Personal API is the first validated live reference integration.",
+  "category": "healthcare-wellness",
   "tags": [
     "voice-ai"
   ],

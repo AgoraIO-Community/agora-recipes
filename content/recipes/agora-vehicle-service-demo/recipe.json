@@ -2,6 +2,7 @@
   "title": "Auto Service Advisor",
   "tagline": "Describe a vehicle issue and draft a service visit request.",
   "description": "Tell the voice agent about your vehicle and the issue, choose a preferred drop-off time and review your draft service request.",
+  "category": "customer-service-commerce",
   "tags": [
     "voice-ai"
   ],

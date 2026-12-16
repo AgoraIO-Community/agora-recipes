@@ -2,6 +2,7 @@
   "title": "IoT CallKit Device Demo",
   "tagline": "Connect an IoT device to an Agora CallKit calling flow.",
   "description": "A Linux device-side Agora Link reference for calling, answering and hanging up with provisioned mobile peers. Requires device activation credentials and the matching IoT SDK.",
+  "category": "devices-robotics",
   "tags": [
     "rtc"
   ],

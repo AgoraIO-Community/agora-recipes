@@ -2,6 +2,7 @@
   "title": "Channel Management Sample",
   "tagline": "Inspect channel users and manage RTC user privileges.",
   "description": "A browser REST API tester for querying channel users and creating, updating or deleting user-privilege rules in a test project.",
+  "category": "video-audio-streaming",
   "tags": [
     "rtc"
   ],

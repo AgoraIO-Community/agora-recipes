@@ -2,6 +2,7 @@
   "title": "Call Santa Claus",
   "tagline": "Build a Santa video call with Agora Conversational AI and LiveAvatar.",
   "description": "Christmas is coming. Build a Santa calling app for your own children with Agora Conversational AI and LiveAvatar, so they can share their Christmas wishes and hear Santa reply. Follow agent creation, real-time media, interruption handling, and session cleanup.",
+  "category": "games-entertainment",
   "tags": [
     "voice-ai",
     "rtc"

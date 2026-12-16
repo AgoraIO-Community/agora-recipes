@@ -2,6 +2,7 @@
   "title": "Humming Service Example",
   "tagline": "Explore the Humming service with native mobile samples.",
   "description": "Android and iOS references for Humming service audio workflows. Requires the compatible service SDK and project configuration.",
+  "category": "video-audio-streaming",
   "tags": [
     "rtc"
   ],

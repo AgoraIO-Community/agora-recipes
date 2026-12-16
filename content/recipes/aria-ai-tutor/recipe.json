@@ -2,6 +2,7 @@
   "title": "Aria AI Tutor",
   "tagline": "A real-time voice AI tutor that sees the student's work and can call a human tutor.",
   "description": "Aria is a voice AI teacher built on Agora Conversational AI (ARES, OpenAI, Murf, Anam avatar). She reads the student's notebook through a camera, teaches on a whiteboard, remembers past lessons, and on request phones a human tutor through the Agora PSTN gateway and briefs them with a spoken summary. The handoff covers the call and briefing only; there is no live tutor session.",
+  "category": "education-coaching",
   "tags": [
     "voice-ai"
   ],

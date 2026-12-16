@@ -121,6 +121,8 @@ Guide-specific fields:
 - `mainRepoUrl` is optional without a guide. For a GitHub guide, the loader can infer it from `recipeUrl`; a guide outside GitHub requires an explicit implementation repository root.
 - `cli` configuration is only valid when `recipeUrl` is present.
 
+`category` is required: exactly one id from `lib/categories.mjs` (`sdk-quickstarts`, `model-starters`, `agent-building-blocks`, `customer-service-commerce`, `healthcare-wellness`, `education-coaching`, `productivity-assistants`, `games-entertainment`, `captions-translation`, `video-audio-streaming`, `devices-robotics`). See the category table in CONTRIBUTING.md.
+
 `tags` must be non-empty and contain only `voice-ai`, `rtc`, or both.
 
 Optional `demoUrl` is an absolute HTTPS link to an existing web demo or native distribution page such as TestFlight. Omit it when no usable demo exists; it does not require homepage recommendation.
@@ -133,6 +135,7 @@ Optional `demoUrl` is an absolute HTTPS link to an existing web demo or native d
 - The title and tagline are concise and user-facing.
 - The description explains the workflow, not just the technologies.
 - `tags` places the recipe in the correct landing-page selection.
+- `category` is the one group a visitor would browse to find it.
 - `platforms`, `useCases`, and `capabilities` use existing labels when appropriate.
 - At least one public material is provided; unavailable optional fields are omitted.
 - When supplied, `mainRepoUrl` points to the implementation repository root.

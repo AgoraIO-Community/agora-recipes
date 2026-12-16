@@ -2,6 +2,7 @@
   "title": "EchoPanel Voice AI",
   "tagline": "Build a conversational voice assistant interface.",
   "description": "Set up EchoPanel, configure credentials, and run a real-time conversational voice workflow.",
+  "category": "sdk-quickstarts",
   "tags": ["voice-ai"],
   "platforms": ["Android"],
   "useCases": ["Voice AI", "Quickstart"],

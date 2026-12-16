@@ -2,6 +2,7 @@
   "title": "Recruitment Screening Assistant",
   "tagline": "Practice a Support Engineer screening interview by voice.",
   "description": "Answer role-specific questions, discuss incident evidence and request a verbal interview recap. This practice conversation does not submit applications or make hiring decisions.",
+  "category": "customer-service-commerce",
   "tags": [
     "voice-ai"
   ],

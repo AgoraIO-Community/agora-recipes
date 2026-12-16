@@ -2,6 +2,7 @@
   "title": "MCC External Service Example",
   "tagline": "Explore music playback and karaoke scoring with MCC.",
   "description": "Native Android and iOS Music Content Center external-service samples for music preload, playback and pitch scoring with RTC. Requires music-provider credentials and entitlement.",
+  "category": "video-audio-streaming",
   "tags": [
     "rtc"
   ],

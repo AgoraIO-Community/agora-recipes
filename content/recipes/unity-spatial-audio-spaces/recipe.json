@@ -2,6 +2,7 @@
   "title": "Unity Spatial Audio Spaces",
   "tagline": "Create spatial audio spaces in Unity with Agora RTC.",
   "description": "A Unity sample for building spatial audio rooms and interactive realtime communication spaces with Agora RTC.",
+  "category": "video-audio-streaming",
   "tags": [
     "rtc"
   ],

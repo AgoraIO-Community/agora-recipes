@@ -2,6 +2,7 @@
   "title": "Web Spatial Audio Demo",
   "tagline": "Build a browser-based spatial audio experience with Agora.",
   "description": "A web spatial audio demo that places realtime participants in an immersive Agora RTC audio scene.",
+  "category": "video-audio-streaming",
   "tags": [
     "rtc"
   ],

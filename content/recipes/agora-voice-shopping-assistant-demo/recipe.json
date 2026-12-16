@@ -2,6 +2,7 @@
   "title": "Voice Shopping Assistant",
   "tagline": "Try an outbound sales call for office headsets.",
   "description": "Play the customer on a simulated call from Jamie, an office headset sales representative. Discuss your team’s purchasing needs, compare live Shopify offers, and try a simulated sales handoff by agreeing to follow-up.",
+  "category": "customer-service-commerce",
   "tags": [
     "voice-ai"
   ],

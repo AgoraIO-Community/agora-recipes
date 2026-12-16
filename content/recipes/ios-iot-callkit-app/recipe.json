@@ -2,6 +2,7 @@
   "title": "iOS IoT CallKit App",
   "tagline": "Connect iOS clients and devices through Agora Link calling.",
   "description": "An Agora Link CallKit library and iOS demo for account/device calls, notifications and live device media. Requires provisioned IoT service configuration.",
+  "category": "devices-robotics",
   "tags": [
     "rtc"
   ],

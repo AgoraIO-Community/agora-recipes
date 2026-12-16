@@ -2,6 +2,7 @@
   "title": "Maya’s — Interactive Virtual Showroom",
   "tagline": "Explore a virtual shop with an AI shopkeeper and human support handoff.",
   "description": "Browse a panoramic showroom, inspect product images from multiple sides, and ask Maya about the selected item. This Next.js demo combines Agora Conversational AI and RTC with an Anam avatar and Murf speech, visible transcripts, English/Hindi conversation, and a demo cart. Human assistance collects the customer's reason and offers video, optional browser-to-phone support through Agora PSTN and Vobiz, or a callback request with date, time, and timezone review. Phone handoffs include a spoken briefing before opening the customer's microphone. Checkout and callback confirmation are demo flows, not real orders or calendar bookings.",
+  "category": "customer-service-commerce",
   "tags": ["voice-ai", "rtc"],
   "platforms": ["TypeScript"],
   "useCases": ["Shopping", "Customer Support", "Voice AI"],

@@ -2,6 +2,7 @@
   "title": "Android Custom Camera Source",
   "tagline": "Capture and preview custom camera video for RTC integration.",
   "description": "An Android MediaIO reference for camera capture, preview and lifecycle handling, with source to inspect when adapting custom frames for RTC publishing.",
+  "category": "video-audio-streaming",
   "tags": [
     "rtc"
   ],

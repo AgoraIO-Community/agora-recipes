@@ -2,6 +2,7 @@
   "title": "iOS IoT Video Calling App",
   "tagline": "Add Agora-powered video calling to an iOS IoT app.",
   "description": "An iOS Agora Link reference for discovering provisioned IoT devices and viewing their audio/video streams. Requires matching device SDKs, IoT libraries and service credentials.",
+  "category": "devices-robotics",
   "tags": [
     "rtc"
   ],

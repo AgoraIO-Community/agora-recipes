@@ -2,6 +2,7 @@
   "title": "Takeout & Delivery Ordering",
   "tagline": "Order by voice or tap the menu, then try a simulated checkout.",
   "description": "Choose from three fictional restaurants and customize a meal for dine-in, pickup, or delivery. Review the total and try a simulated payment to get a demo order number. No money changes hands and no food is ordered.",
+  "category": "customer-service-commerce",
   "tags": [
     "voice-ai"
   ],

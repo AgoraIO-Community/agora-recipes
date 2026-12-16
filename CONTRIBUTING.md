@@ -52,6 +52,7 @@ A minimal Demo entry:
   "title": "My Agora Demo",
   "tagline": "A short description of what visitors can try.",
   "description": "Explain the project and who it helps.",
+  "category": "customer-service-commerce",
   "tags": ["voice-ai"],
   "platforms": ["Web"],
   "useCases": [],
@@ -63,6 +64,22 @@ A minimal Demo entry:
 ```
 
 Required non-empty strings: `title`, `tagline`, `description`, `author`, and `updated`. Write the catalog title, tagline, and description in English, preserving original project names and author credit. The date must be a valid `YYYY-MM-DD` date. Additional languages are welcome but optional; a new entry does not need any files in `content/i18n/`.
+
+Required category: `category` must be exactly one id from the list below. Pick the group a visitor would browse to find the entry, by what it helps them build; the homepage shows one row per category, and the list lives in `lib/categories.mjs`.
+
+| `category` | Who it's for |
+| --- | --- |
+| `sdk-quickstarts` | Your first working voice agent or video call on an SDK or language. |
+| `model-starters` | Voice agents built on a specific model or speech provider. |
+| `agent-building-blocks` | One capability added to an agent: tools, memory, retrieval, handoff, vision. |
+| `customer-service-commerce` | Agents that support customers, sell, book or take orders. |
+| `healthcare-wellness` | Clinic assistants, wellness companions, health practice. |
+| `education-coaching` | Tutors, classroom helpers, language and speaking coaches. |
+| `productivity-assistants` | Meeting copilots, automation, hands-free assistants. |
+| `games-entertainment` | Voice games, characters, companions, entertainment. |
+| `captions-translation` | Live captions, transcription, real-time translation. |
+| `video-audio-streaming` | Video calls, live streaming, spatial audio, custom media. |
+| `devices-robotics` | Voice and video on hardware, IoT devices, robots. |
 
 Required arrays: `tags`, `platforms`, `useCases`, and `capabilities`. Array items must be non-empty strings. Tags must be non-empty and contain only `voice-ai`, `rtc`, or both. Reuse existing platform, use-case, and capability labels where practical.
 

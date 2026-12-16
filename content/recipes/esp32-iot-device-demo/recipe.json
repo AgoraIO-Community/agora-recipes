@@ -2,6 +2,7 @@
   "title": "ESP32 IoT Device Demo",
   "tagline": "Connect an ESP32 device to an Agora IoT calling workflow.",
   "description": "An ESP32 device sample for building IoT calling flows that pair embedded hardware with Agora-powered clients.",
+  "category": "devices-robotics",
   "tags": [
     "rtc"
   ],

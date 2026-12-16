@@ -4,6 +4,7 @@ import path from "node:path"
 import type { DocumentLanguages } from "./documents"
 import type { Showcase } from "./recipe-discovery"
 import { buildRecipePrompt } from "./recipe-prompt.mjs"
+import { categories, categoryIds } from "./categories.mjs"
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "recipes")
 const GENERATED_DIR = path.join(process.cwd(), "content", "generated", "recipes")
@@ -12,6 +13,7 @@ const PLATFORM_ORDER = ["Web", "iOS", "Android"] as const
 
 export type Difficulty = "Beginner" | "Intermediate" | "Advanced"
 export type RecipeTag = "voice-ai" | "rtc"
+export type CategoryId = (typeof categories)[number]["id"]
 
 export type RecipeDocument = {
   rawUrl: string
@@ -39,6 +41,7 @@ export type RecipeMeta = {
   title: string
   tagline: string
   description: string
+  category: CategoryId
   tags: RecipeTag[]
   platforms: string[]
   useCases: string[]
@@ -156,6 +159,10 @@ function assertValidMeta(slug: string, meta: unknown): asserts meta is RecipeMet
         ", ",
       )}`,
     )
+  }
+
+  if (!(categoryIds as readonly unknown[]).includes(m.category)) {
+    throw new Error(`[recipes] ${slug}/recipe.json category must be one of ${categoryIds.join(", ")}`)
   }
 
   if ((m.recipeUrl || m.difficulty !== undefined) && !VALID_DIFFICULTIES.includes(m.difficulty as Difficulty)) {
