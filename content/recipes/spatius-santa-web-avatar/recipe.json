@@ -2,6 +2,7 @@
   "title": "Render a Santa Avatar in the Browser with Spatius and Agora",
   "tagline": "Add Spatius AvatarKit to an Agora Conversational AI call.",
   "description": "Use the Call Santa Claus app to load a Spatius avatar, attach it to an Agora RTC client, and display it when the first frame arrives. The guide also covers audio routing and WASM checks.",
+  "category": "games-entertainment",
   "tags": [
     "voice-ai",
     "rtc"
