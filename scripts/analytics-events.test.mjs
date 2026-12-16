@@ -43,7 +43,7 @@ test('false success and hover-preview events cannot enter the public vocabulary'
 
 
 test('page-view and custom-event URLs remove searches, source-list context, hashes, and credentials', () => {
-  assert.equal(analyticsUrl('https://recipes.agora.io/zh-Hans/topics/example?q=private&returnTo=%2Fsecret#section'), 'https://recipes.agora.io/zh-Hans/topics/example')
+  assert.equal(analyticsUrl('https://recipes.agora.io/zh-Hans/collections/example?q=private&returnTo=%2Fsecret#section'), 'https://recipes.agora.io/zh-Hans/collections/example')
   assert.equal(analyticsUrl('https://user:secret@example.com/path?token=secret'), 'https://example.com/path')
   assert.equal(analyticsUrl('javascript:alert(1)'), undefined)
 })

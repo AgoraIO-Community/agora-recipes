@@ -14,7 +14,7 @@ const withAttribution = source.replace('"./analytics-attribution"', JSON.stringi
 const compiled = ts.transpileModule(withAttribution.replace('"./analytics-context"', JSON.stringify(contextModule)), { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText
 const { sanitizePosthogEvent } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`)
 const topics = ['topic-a', 'topic-b']
-const fromA = `returnTo=${encodeURIComponent('/zh-Hans/topics/topic-a?q=private#recipes')}`
+const fromA = `returnTo=${encodeURIComponent('/zh-Hans/collections/topic-a?q=private#recipes')}`
 
 test('every PostHog event enforces the Recipes app and production dimensions at both boundaries', () => {
   const context = pageContext('/recipes/example', '', topics)
@@ -32,7 +32,7 @@ test('every PostHog event enforces the Recipes app and production dimensions at 
 
 test('Hindi, Spanish and Brazilian Portuguese retain locale and independent Topic context', () => {
   for (const locale of ['hi', 'es', 'pt-BR']) {
-    const source = `returnTo=${encodeURIComponent(`/${locale}/topics/topic-a?loaded=24#recipes`)}`
+    const source = `returnTo=${encodeURIComponent(`/${locale}/collections/topic-a?loaded=24#recipes`)}`
     assert.deepEqual(pageContext(`/${locale}/contribute`, `?topic=topic-b&${source}`, topics), { locale, page_type: 'contribute', topic_slug: 'topic-b', source_topic_slug: 'topic-a' })
     assert.equal(pageContext(`/${locale}/recipes/example`, '', topics).content_slug, 'example')
   }
@@ -42,15 +42,15 @@ test('selected association and source Topic remain independent, including clear 
   assert.deepEqual(pageContext('/zh-Hans/contribute', `?topic=topic-b&${fromA}`, topics), { locale: 'zh-Hans', page_type: 'contribute', topic_slug: 'topic-b', source_topic_slug: 'topic-a' })
   assert.deepEqual(pageContext('/contribute', `?${fromA}`, topics), { locale: 'en', page_type: 'contribute', source_topic_slug: 'topic-a' })
   assert.equal(pageContext('/contribute', '?topic=topic-b', topics).source_topic_slug, undefined)
-  assert.equal(pageContext('/ja/topics/topic-b', '', topics).source_topic_slug, 'topic-b')
+  assert.equal(pageContext('/ja/collections/topic-b', '', topics).source_topic_slug, 'topic-b')
   assert.deepEqual(pageContext('/zh-Hant/recipes/example/guide/ja', `?${fromA}`, topics), { locale: 'zh-Hant', page_type: 'recipe', content_slug: 'example', topic_slug: 'topic-a', source_topic_slug: 'topic-a' })
 })
 
 test('quick filters, unknown Topics and external return destinations do not create attribution', () => {
-  for (const search of ['?topic=topic-a', '?topic=constructor', '?returnTo=//evil.com/topics/topic-a', '?returnTo=https://evil.com/topics/topic-a', '?returnTo=/topics/unknown']) {
+  for (const search of ['?topic=topic-a', '?topic=constructor', '?returnTo=//evil.com/collections/topic-a', '?returnTo=https://evil.com/collections/topic-a', '?returnTo=/collections/unknown']) {
     assert.deepEqual(pageContext('/', search, topics), { locale: 'en', page_type: 'catalog' })
   }
-  assert.equal(pageContext('/recipes/example', '?returnTo=/topics/unknown', topics).topic_slug, undefined)
+  assert.equal(pageContext('/recipes/example', '?returnTo=/collections/unknown', topics).topic_slug, undefined)
 })
 
 test('use requires a content identity and a real material/play or successful copy action', () => {
@@ -66,7 +66,7 @@ test('use requires a content identity and a real material/play or successful cop
   assert.equal(prep.is_recipe_use, false)
   assert.equal(prep.is_topic_engagement, true)
   assert.equal(prep.topic_slug, 'topic-b')
-  assert.equal(analyticsProperties(pageContext('/topics/topic-a', '', topics), 'topic_action_open', { action: 'participate' }).is_topic_engagement, true)
+  assert.equal(analyticsProperties(pageContext('/collections/topic-a', '', topics), 'topic_action_open', { action: 'participate' }).is_topic_engagement, true)
 })
 
 test('SDK boundary preserves required anonymous transport fields and removes profiles, text, queries and unwanted events', () => {
@@ -116,7 +116,7 @@ test('sources allow valid domains while SDK direct and invalid values are omitte
 })
 
 test('shared measurement payload joins campaign, content and search without treating result opens as recipe use', () => {
-  const context = pageContext('/topics/topic-a', '', topics)
+  const context = pageContext('/collections/topic-a', '', topics)
   const properties = analyticsProperties(context, 'catalog_action', { action: 'result_open', search_term: 'voice agent', search_id: '8da56da1-0089-4a52-8a35-837ed2635f04', result_count: 3, result_position: 1, content_slug: 'example' }, { utm_source: 'discord', utm_campaign: 'voice_week' })
   assert.equal(properties.measurement_version, 3)
   assert.equal(properties.measurement_tier, 'behavioral')

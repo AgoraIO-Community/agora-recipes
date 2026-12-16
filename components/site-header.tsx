@@ -56,7 +56,7 @@ export function SiteHeader({ topics }: { topics: Record<string, string> }) {
           <Button asChild variant={inRecipes ? "secondary" : "ghost"}>
             <Link href={`${localePath("/", locale)}#recipes`} aria-current={inRecipes ? sectionPath === "/" ? "page" : "location" : undefined}>{t("Recipes")}</Link>
           </Button>
-          <Button asChild variant={pathname.includes("/topics") ? "secondary" : "ghost"}><Link href={localePath("/topics", locale)} aria-current={pathname.includes("/topics") ? "page" : undefined}>{t("Topics")}</Link></Button>
+          <Button asChild variant={pathname.includes("/collections") ? "secondary" : "ghost"}><Link href={localePath("/collections", locale)} aria-current={pathname.includes("/collections") ? "page" : undefined}>{t("Collections")}</Link></Button>
           {links.map(([label, href]) => (
             <Button asChild variant="ghost" key={label}>
               <a href={href} target="_blank" rel="noreferrer" aria-label={t("{label} (opens in a new tab)", { label: t(label) })}>
@@ -90,7 +90,7 @@ export function SiteHeader({ topics }: { topics: Record<string, string> }) {
                 <Button asChild size="menu" variant={inRecipes ? "secondary" : "ghost"}>
                   <Link href={`${localePath("/", locale)}#recipes`} aria-current={inRecipes ? sectionPath === "/" ? "page" : "location" : undefined} onClick={() => setOpen(false)}>{t("Recipes")}</Link>
                 </Button>
-                <Button asChild size="menu" variant={pathname.includes("/topics") ? "secondary" : "ghost"}><Link href={localePath("/topics", locale)} onClick={() => setOpen(false)}>{t("Topics")}</Link></Button>
+                <Button asChild size="menu" variant={pathname.includes("/collections") ? "secondary" : "ghost"}><Link href={localePath("/collections", locale)} onClick={() => setOpen(false)}>{t("Collections")}</Link></Button>
                 {links.map(([label, href]) => (
                   <Button asChild size="menu" variant="ghost" key={label}>
                     <a href={href} target="_blank" rel="noreferrer" aria-label={t("{label} (opens in a new tab)", { label: t(label) })} onClick={() => setOpen(false)}>

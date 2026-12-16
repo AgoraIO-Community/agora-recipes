@@ -608,7 +608,7 @@ a.recipe-author:hover { color: var(--foreground); }
   .site-brand .agora-wordmark { width: 72px; }
 }
 
-/* Topics reuse the catalog controls and stationary, opaque reading surfaces. */
+/* Collections reuse the catalog controls and stationary, opaque reading surfaces. */
 .topic-directory { padding-block: 0 56px; }
 .topic-directory__filters { display: flex; max-width: 100%; overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; margin-bottom: 16px; scrollbar-width: thin; }
 .topic-directory__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }

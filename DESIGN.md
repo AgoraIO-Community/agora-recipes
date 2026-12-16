@@ -86,7 +86,7 @@ commands, and dismissal stays last on the right. The catalog uses view, sort,
 then filter; the compact sheet keeps view before sort, followed by its close
 button. Text actions precede language and menu utilities in the site header.
 Back arrows lead their label; opt-in CTA direction cues trail it. Copy stays beside
-the content it copies. Recipe and Topic pages share one Share menu, including
+the content it copies. Recipe and Collection pages share one Share menu, including
 Copy link. Material links use Demo, Guide, then Source order when available.
 Do not expose a shortcut beside another visible entry for the same task.
 
@@ -292,7 +292,7 @@ Interface text continues to use MiSans and localized navigation labels. Align
 the visual center of the wordmark's main letter body with the Recipes text,
 excluding the long g descender. The current asset needs a 7.5px optical offset,
 reduced to 7px on phones. Do not align the full SVG box or only its baseline. On desktop, center the
-Recipes / Topics / Docs / GitHub / Discord navigation between the brand and right-hand actions.
+Recipes / Collections / Docs / GitHub / Discord navigation between the brand and right-hand actions.
 Between 901px and 1200px, navigation buttons use 8px horizontal padding to keep
 translated labels clear of the brand and actions. Navigation, header actions,
 and docked search share a center line. Recipes carries the collection context; Contribute is secondary
@@ -482,7 +482,7 @@ selected values. Search, filters, sorting, and loaded count live in the URL
 reset the batch count. Returning from a recipe restores the same conditions,
 loaded entries, and scroll position. Search still covers the entire catalog.
 
-## Topic directory
+## Collection directory
 
 Use two columns of thematic illustrations or organizer artwork, at a steady
 16:9 ratio. A short title, one-line introduction, entry count, and current status
@@ -493,7 +493,7 @@ Titles stay stationary; feedback uses the existing border and underline.
 Collection art can use a clear #Topic identity; it does not act as a technical
 tag. Keep the hackathon organizer poster and the adapted official iRTE2026 art.
 Recipe cards expose only the Popular Use Cases collection label as a link to its localized collection page.
-Other Topic names and memberships stay off content cards. Activities shows
+Other Collection names and memberships stay off content cards. Activities shows
 ongoing and upcoming activities; Past activities shows completed activities only.
 All includes both groups and collections.
 
@@ -547,21 +547,21 @@ author files stay unchanged. Do not offer an Issue submission or Issue-draft
 recovery. Show the small material checklist and one concise PR review status
 line. Keep a separate quiet Issue link for bugs and questions.
 
-Topic association is optional and explicit. Current collections and activities
+Collection association is optional and explicit. Current collections and activities
 are offered first; ended activities stay in a collapsed group within the same menu. An inherited or
 manually selected ended activity remains visible with its ended status, and its
 checked historical choice is visible when the menu opens. Expand history in place
 on phones and desktop; do not require a side menu to reach archived activities. Ordinary
 collections and entries are not hidden merely because they were published earlier.
 
-Topic-page actions, shared header,
-and footer links carry that Topic. A recipe reached from a validated Topic list
+Collection-page actions, shared header,
+and footer links carry that Collection. A recipe reached from a validated Collection list
 retains that source when contributing; a direct detail visit or legacy quick
 filter does not guess an association. The contributor can change or clear the
-Topic. Its URL state drives the PR prompt, reload, and
+Collection. Its URL state drives the PR prompt, reload, and
 website-language changes. Keep the validated returnTo source independent from
-the selected association: changing the Topic must not change where Back returns.
-Technical tags never choose a Topic.
+the selected association: changing the Collection must not change where Back returns.
+Technical tags never choose a Collection.
 
 ## Interaction and accessibility
 
@@ -637,17 +637,17 @@ heading, with full option labels in the menu and the actual source language belo
   selected groups. Native Enter/Space toggles the focused group.
   Material options share a two-column grid; the opaque form body scrolls between
   the fixed sheet heading and result/reset actions.
-- Topic filters use the shared moving surface indicator. Reader modes use
+- Collection directory filters use the shared moving surface indicator. Reader modes use
   connected bordered controls; guide section navigation uses a 2px underline. Retain Radix arrow-key focus and Space/Enter
   activation; reduced motion moves directly to the selected state.
 - Copy actions share idle, copying, copied, and recoverable failure states.
   Reserve label width, retain keyboard focus during the pending operation, block
   duplicates, and confirm only after the clipboard write succeeds. Success
   returns to idle after 2.5 seconds; failures remain available for retry.
-- Topic directory cards have one full-area link with a title-based accessible
+- Collection directory cards have one full-area link with a title-based accessible
   name. Keep every card and icon stationary; color, border, and underline carry
   hover/focus feedback. Content cards show Popular Use Cases membership as a
-  link to its localized collection page; other Topic memberships stay off content cards.
+  link to its localized collection page; other Collection memberships stay off content cards.
 - Contributions pair the AI PR prompt with the PR guide in one action row on
   desktop and one sequence on phones. Keep public-submission guidance visible,
   keep the prompt in a disclosure, and omit the footer's repeated submission
@@ -663,5 +663,5 @@ Show pending and failed guide-index states honestly; keep metadata search usable
 with a retry action. Guide-only matches can use two lines of attributed source
 excerpt within the selected card or result row. A sole compact phone result spans the
 available row and allows four excerpt lines; multiple results keep two columns.
-Topic search terms do not themselves add badges or links to content cards;
+Collection search terms do not themselves add badges or links to content cards;
 the Popular Use Cases label comes from explicit collection membership.

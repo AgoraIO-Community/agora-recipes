@@ -50,7 +50,7 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
     <section aria-labelledby="ds-controls"><h2 id="ds-controls">Controls</h2><p className="ds-caption">32px controls · 13px regular labels · 16px icons · 6px corners · 46px touch targets</p>
       <div className="ds-row" data-reference="controls">
         <Button>Get started<ButtonArrow direction="outbound" /></Button>
-        <Button variant="outline">Recipes</Button><Button variant="ghost">Topics</Button>
+        <Button variant="outline">Recipes</Button><Button variant="ghost">Collections</Button>
         <Button variant="link" asChild><a href="#ds-feedback">Demo</a></Button>
         <IconButton label="Search recipes" variant="outline"><Search aria-hidden="true" /></IconButton>
         <IconButton label="Filters, 2 active" count={2} variant="outline"><SlidersHorizontal aria-hidden="true" /></IconButton>
@@ -61,7 +61,7 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
     </section>
 
     <section aria-labelledby="ds-recipe-cards"><h2 id="ds-recipe-cards">Recipe cards and cover actions</h2><p>Actual cards with missing media, video, and live Demo destinations. Video posters open the on-site player; Open demo is a separate action. Demo-only covers open Demo, and titles open details.</p>
-      <div className="ds-row"><Badge variant="announcement" shape="ribbon">FEATURED</Badge><Button asChild variant="link" size="sm" edge wrap><Link href="/topics/popular-use-cases">Popular Use Cases</Link></Button></div>
+      <div className="ds-row"><Badge variant="announcement" shape="ribbon">FEATURED</Badge><Button asChild variant="link" size="sm" edge wrap><Link href="/collections/popular-use-cases">Popular Use Cases</Link></Button></div>
       <div className="showcase-grid" data-reference="recipe-cards">{cardExamples.map(recipe => <RecipeCard key={recipe.slug} recipe={recipe} />)}</div>
     </section>
 
@@ -92,7 +92,7 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
       <Field data-invalid><FieldLabel htmlFor="ds-url">Repository URL</FieldLabel><Input id="ds-url" defaultValue="github.com/example" aria-invalid="true" aria-describedby="ds-url-error" /><FieldError id="ds-url-error">Enter a complete HTTPS repository URL.</FieldError></Field>
       <Field><FieldLabel htmlFor="ds-platform">Platform</FieldLabel><Select defaultValue="all"><SelectTrigger id="ds-platform"><SelectValue /></SelectTrigger><SelectContent><SelectGroup><SelectItem value="all">All platforms</SelectItem><SelectItem value="typescript">TypeScript</SelectItem><SelectItem value="long">Real-time communication for native mobile applications</SelectItem></SelectGroup></SelectContent></Select></Field>
       <Field><FieldLabel htmlFor="ds-disabled">Unavailable field</FieldLabel><Input id="ds-disabled" disabled value="Read only while preparing" /></Field>
-      <Field><FieldLabel htmlFor="ds-topic">Topic</FieldLabel><DropdownMenu><DropdownMenuTrigger asChild><Button id="ds-topic" variant="field">General catalog submission<ChevronDown data-slot="select-icon" aria-hidden="true" /></Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuGroup><DropdownMenuItem>General catalog submission</DropdownMenuItem><DropdownMenuItem>Community projects</DropdownMenuItem></DropdownMenuGroup></DropdownMenuContent></DropdownMenu></Field>
+      <Field><FieldLabel htmlFor="ds-topic">Collection</FieldLabel><DropdownMenu><DropdownMenuTrigger asChild><Button id="ds-topic" variant="field">General catalog submission<ChevronDown data-slot="select-icon" aria-hidden="true" /></Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuGroup><DropdownMenuItem>General catalog submission</DropdownMenuItem><DropdownMenuItem>Community projects</DropdownMenuItem></DropdownMenuGroup></DropdownMenuContent></DropdownMenu></Field>
       <Field><FieldLabel htmlFor="ds-topic-disabled">Unavailable picker</FieldLabel><Button id="ds-topic-disabled" variant="field" disabled>Preparing topics<ChevronDown data-slot="select-icon" aria-hidden="true" /></Button></Field>
       <Field orientation="horizontal"><Checkbox id="ds-platform-check" defaultChecked /><Label htmlFor="ds-platform-check">Include TypeScript recipes</Label></Field>
       <Field><FieldLabel>Optional preferences</FieldLabel><Label className="facet-option" htmlFor="ds-optional-check"><Checkbox id="ds-optional-check" /><span>Include optional usage analytics</span></Label><Label className="facet-option" htmlFor="ds-optional-disabled" data-disabled="true"><Checkbox id="ds-optional-disabled" disabled /><span>Unavailable optional preference</span></Label></Field>

@@ -37,7 +37,7 @@ test('PR prompt copies remain contribution preparation and source-Topic engageme
   assert.deepEqual(button.events, [], 'preparing the button is not a successful copy')
   button.confirmCopy()
   assert.deepEqual(button.events, [{ name: 'content_copy', properties: { action: 'prompt', placement: 'hero' } }])
-  const context = pageContext('/contribute', `?returnTo=${encodeURIComponent('/topics/voice-ai-in-practice#recipes')}`, ['voice-ai-in-practice'])
+  const context = pageContext('/contribute', `?returnTo=${encodeURIComponent('/collections/voice-ai-in-practice#recipes')}`, ['voice-ai-in-practice'])
   const event = button.events[0]
   const properties = analyticsProperties(context, event.name, event.properties)
   assert.equal(properties.is_topic_engagement, true)
