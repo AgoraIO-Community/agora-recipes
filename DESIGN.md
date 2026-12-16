@@ -55,6 +55,9 @@ component variant when geometry must differ by role.
   the parent's scroller without feature-specific frame or padding overrides.
 - Tooltip composition must preserve the wrapped control's `data-slot`, selected
   state and expanded state, alongside its focus and event handlers.
+- `Shelf` owns a horizontally scrolling row: its header, native snap scroller,
+  item sizing and previous/next pair. Page CSS sets only `--shelf-inset`,
+  `--shelf-gap` and `--shelf-visible`; feature code adds no scroll library.
 
 The reference page mounts the actual recipe reader and prompt actions. Compare
 their computed styles and state behavior with the header and catalog controls,
@@ -72,10 +75,11 @@ Each control has one semantic role and one canonical location in a flow.
 | Run a command or open a picker | `Button`, `IconButton`, `Select` | Group related commands with `ButtonGroup`; join their edges and name the group |
 | Choose one persistent mode | `ToggleGroup` | Keep the selected state explicit; use `SelectionIndicator` beneath stationary labels or icons |
 | Switch reader content | `Tabs` | Use connected controls with a neutral selected fill |
+| Browse one group as a row | `Shelf` with `ShelfHeader`, `ShelfControls`, `ShelfViewport` | Heading first, one text action, then the previous/next pair; the visitor alone moves the row |
 | Refine a collection | `Sheet`, `Checkbox`, disclosures | One entry point, metadata-driven options, visible removable conditions beside the result count |
 | Open a floating surface | `GlassSurface` with the existing dialog, menu, or sheet primitive | Preserve dismissal, focus return, optical layers, and an opaque reading or form body |
 
-Keep domain choices such as All / Voice AI / RTC labeled. Familiar commands such
+Keep domain choices such as category names and Voice AI / RTC labeled. Familiar commands such
 as view, sort, filter, and copy may use icon buttons with localized accessible
 names and tooltips. Full option names belong inside their picker. Metadata is
 content, not a button. Use a small seam or space between controls with different
@@ -95,7 +99,9 @@ opens, a floating surface enters or leaves, and a copy action confirms success.
 Use the shared 200/360/600ms tokens. Labels, icons, cards, and images keep their
 geometry on hover and focus. Transitions must tolerate rapid reversal and
 preserve focus; reduced motion goes directly to the usable state. Keep frequent
-catalog actions quiet and reading content stable.
+catalog actions quiet and reading content stable. A shelf scrolls only when its
+visitor swipes, scrolls, tabs into a clipped item, or presses previous/next. It
+never starts, advances or loops on its own; reduced motion scrolls instantly.
 
 ### Direction cues
 
@@ -223,6 +229,7 @@ interface face.
 | --- | --- | --- |
 | Catalog title | 40px, weight 400, line height 1.1 | 30px |
 | Recipe title | 44px maximum | 30px |
+| Browse row title | 22px; featured row 28px | 18px; featured row 22px |
 | Showcase title | 18px, weight 400 | 15px |
 | Body / guide | 16px, line height 1.7 | 16px |
 | Description / metadata | 12–15px by role | 12–15px |
@@ -365,16 +372,71 @@ concise. Accessible names, useful icon tooltips and live status remain available
 ## Catalog and discovery
 
 Lead with a short centered introduction and a search field up to 610px wide.
-Command/Control K focuses search. One category/action toolbar follows, with
-All / Voice AI / RTC always visible; platforms, use cases, and capabilities
-belong in the refinement sheet with available materials. Do not add an independent
-topic shortcut bar or repeat the category selection inside the sheet. Sorting
-and the explicit card/list view selection move beside the sheet title at 900px.
-Keep the view mode separate from the connected sort/filter commands. Show the
-result count, non-default sort and removable refinements in one compact status area.
-The sort condition resets only sorting; the filter reset retains sorting. Clearing
-refinements keeps category, search, sort, and view. Legacy shortcut URLs remain
-usable and expose their condition as a removable chip.
+Command/Control K focuses search. One action toolbar follows, then one of two
+URL-driven views of the same catalog:
+
+- **Browse rows** are the default, shown while the URL carries no query,
+  refinement, sort, list view or loaded count.
+- **The directory** is the searchable, filterable grid or list. Typing a query,
+  See all, Browse all, or any filter, sort or list-view choice opens it.
+  Clearing every condition returns to the rows.
+
+The toolbar keeps view, sort, then filter at its end in both views. Its start
+shows the catalog's project count above the rows and a Browse categories back
+action above the directory. See all, Browse all and Browse categories add a
+history entry, so Back returns to the previous view and its scroll position;
+typing and refinements replace the current entry. Leaving the rows starts the
+directory at its first result, and focus follows a control that the switch
+removes.
+
+Category, the Voice AI / RTC product area, platforms, use cases, and
+capabilities belong in the refinement sheet with available materials. Category
+is one choice in a Select; product areas are checkboxes. `category` in the URL
+carries a category id from `lib/categories.mjs` and `tag` carries the product
+area. Earlier `category=voice-ai` and `category=rtc` links read as that product
+area. Do not add a category or topic shortcut bar beside the rows and the sheet.
+Sorting and the explicit card/list view selection move beside the sheet title at
+900px. Keep the view mode separate from the connected sort/filter commands. Show
+the result count, non-default sort and removable refinements, including category
+and product area, in one compact status area. The sort condition resets only
+sorting; the filter reset retains sorting. Clearing refinements keeps search,
+sort, and view. Legacy shortcut URLs remain usable and expose their condition as
+a removable chip.
+
+### Browse rows
+
+The featured row comes first: the entries in `content/showcase.json`, in that
+order, with the FEATURED ribbon on `picked` entries. One row per category
+follows in `lib/categories.mjs` order; a category without entries has no row.
+Each category row shows at most 12 entries in the directory's default order and
+its header carries See all, which opens the directory filtered to that category.
+One Browse all action closes the rows and opens the unfiltered directory.
+
+A row header reads from its start: the localized title with the entry count on
+its baseline, a one-line summary beneath, then See all and the previous/next
+pair at the end, aligned to the header's last line. Titles and summaries wrap;
+actions keep their size. Rows are 40px apart, 32px on phones, with 12px between
+a header and its cards.
+
+Rows reuse the catalog card without a row-specific variant, so cover, title,
+Demo and author behavior match the directory. Cards in a row share its height.
+Rows span the viewport: the header and first card align to the page gutter, and
+the last visible card is clipped by the viewport edge to show there is more.
+
+| Width | Category row | Featured row |
+| --- | --- | --- |
+| Above 1200px | 4.3 cards | 2.5 cards |
+| 901–1200px | 3.3 cards | 2.2 cards |
+| 641–900px | 2.6 cards | 1.6 cards |
+| 640px and below | 1.6 cards | 1.15 cards |
+
+Rows use native horizontal scrolling with mandatory start snapping aligned to
+the gutter, and no visible scrollbar. The previous/next pair appears for fine
+pointers above 640px and advances by the cards that fit whole. At either end the
+matching button is `aria-disabled` and stays focusable; a row that fits hides
+the pair. Phones and coarse pointers swipe. Keyboard focus on a clipped card
+brings that card to the row's start. Only the first three featured covers load
+eagerly; every other row image is lazy.
 
 Curated collections belong in Topics navigation. Topics and recommendations
 remain editorial selections, not automatically ranked categories. Keep the
@@ -384,8 +446,7 @@ The toolbar sticks below the measured header on desktop and scrolls normally on
 phones. Single selection uses the shared
 moving underlay; state must also remain explicit in control semantics.
 
-Default catalog browsing starts with the curated media gallery, followed by a
-directory grid. Both grids use three columns on desktop and two at 900px. Phone
+The directory grid uses three columns on desktop and two at 900px. Phone
 cards remain in two columns. Desktop gaps are 20px; phone gaps are 12px across
 and 16px down. A charcoal tile contains an inset real preview, title, concise
 outcome, author, and one meaningful platform or capability label. Gallery crops
@@ -407,7 +468,7 @@ the same image smaller. They are decorative; the card heading and link carry the
 name. Keep real project screenshots and recordings in their original colors
 across themes.
 Keep actual media as a full-width cover on desktop and phones. Cap covers at
-240px high and summaries at two lines; titles use up to two lines on desktop
+240px high, 300px in the featured row, and summaries at two lines; titles use up to two lines on desktop
 and three on phones. All cards in a grid share the same height, derived from bounded content rather
 than a fixed pixel height.
 Keep technology and author/action rows anchored at the bottom. Every card keeps
@@ -463,12 +524,12 @@ Its form scrolls vertically only; horizontal touch panning and overscroll are
 disabled. Options and translated footer actions wrap within the panel at narrow
 phone widths, with no clipped labels or horizontal scrollbar.
 Use a compact title without introductory copy. On phones, sorting and card/list
-selection share one row; omit redundant visible control labels and the category
-group already available in the catalog toolbar. Keep accessible control names,
+selection share one row; omit redundant visible control labels. Category and
+product area lead the form, above available materials. Keep accessible control names,
 46px touch targets, and immediate result counts.
 The Filters action uses a small active-count badge at its upper-right corner,
-including when it docks in search. Keep the square target and the glyph clear;
-the category choices stay visible. Long activity action labels wrap inside their
+including when it docks in search. Keep the square target and the glyph clear.
+Category and product area count toward it. Long activity action labels wrap inside their
 buttons. Centered dialogs retain at least 16px of horizontal viewport clearance
 at every breakpoint, including tablet and landscape widths.
 Use named icon actions for copying, GitHub, sharing, sorting, and reader
@@ -476,8 +537,8 @@ format/language/source controls. Keep related actions in compact button groups
 and keep reader tools on one row on phones. Picker menus contain choices without
 explanatory footers. Use full labels in menus and accessible names/tooltips on every icon;
 retain short text for category choices, result counts, and task-specific links.
-Platforms and use cases match any selected value; capabilities require all
-selected values. Search, filters, sorting, and loaded count live in the URL
+Platforms, use cases and product areas match any selected value; capabilities
+require all selected values; category is a single choice. Search, filters, sorting, and loaded count live in the URL
 (`loaded=24`); old `all=1` links remain supported. New search/filter/sort conditions
 reset the batch count. Returning from a recipe restores the same conditions,
 loaded entries, and scroll position. Search still covers the entire catalog.
