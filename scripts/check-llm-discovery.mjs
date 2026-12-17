@@ -4,9 +4,14 @@ import fs from "node:fs/promises"
 const origin = process.argv[2] ?? "http://localhost:3000"
 const canonical = process.env.SITE_URL ?? "https://recipes.agora.io"
 const entries = await fs.readdir(new URL("../content/recipes/", import.meta.url), { withFileTypes: true })
-const catalogSlugs = entries.filter((entry) => entry.isDirectory() && !entry.name.startsWith(".")).map((entry) => entry.name)
+const catalogSlugs = []
+const hiddenSlugs = []
 const slugs = []
-for (const slug of catalogSlugs) {
+for (const { name: slug } of entries.filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))) {
+  const artifact = await fs.readFile(new URL(`../content/generated/recipes/${slug}.json`, import.meta.url), "utf8").then(JSON.parse, () => ({}))
+  // Entries whose repository went private are hidden by the build.
+  if (artifact.repository?.available === false) { hiddenSlugs.push(slug); continue }
+  catalogSlugs.push(slug)
   const meta = JSON.parse(await fs.readFile(new URL(`../content/recipes/${slug}/recipe.json`, import.meta.url), "utf8"))
   if (meta.recipeUrl) slugs.push(slug)
 }
@@ -28,6 +33,11 @@ for (const slug of catalogSlugs) {
     assert.ok(!index.includes(`${canonical}/recipes/${slug}/index.md`), `${slug}: nonguide excluded from recipe index`)
     assert.equal((await fetch(new URL(`/recipes/${slug}/index.md`, origin))).status, 404)
   }
+}
+for (const slug of hiddenSlugs) {
+  assert.ok(!sitemap.includes(`/recipes/${slug}<`), `${slug}: hidden entry excluded from sitemap`)
+  assert.ok(!index.includes(`/recipes/${slug}/`), `${slug}: hidden entry excluded from recipe index`)
+  assert.equal((await fetch(new URL(`/recipes/${slug}/index.md`, origin))).status, 404)
 }
 const robots = await read("/robots.txt", "text/plain")
 assert.ok(robots.includes("Allow: /"))

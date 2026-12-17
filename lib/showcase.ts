@@ -1,7 +1,7 @@
 import "server-only"
 import recommendations from "@/content/showcase.json"
 import githubStars from "@/content/github-stars.json"
-import { getAllEntries } from "@/lib/recipes"
+import { getAllEntries, getHiddenEntrySlugs } from "@/lib/recipes"
 import { entrySearchTerms, getT, localizeEntry } from "@/lib/i18n"
 import { getAllTopics } from "@/lib/topics"
 import { locales, type Locale } from "@/lib/locales"
@@ -13,8 +13,10 @@ export function getRecipeSummaries(locale: Locale = "en"): RecipeSummary[] {
   const topics = getAllTopics()
   const popularUseCaseMembers = new Set(topics.find(topic => topic.slug === "popular-use-cases")?.members.map(member => member.slug))
   const order = new Map<string, number>()
-  const pickedEntries = new Set(recommendations.filter(entry => entry.picked).map(entry => entry.slug))
-  recommendations.forEach(({ slug }, index) => {
+  const hidden = getHiddenEntrySlugs()
+  const visibleRecommendations = recommendations.filter(entry => !hidden.has(entry.slug))
+  const pickedEntries = new Set(visibleRecommendations.filter(entry => entry.picked).map(entry => entry.slug))
+  visibleRecommendations.forEach(({ slug }, index) => {
     if (!entries.some(entry => entry.slug === slug) || order.has(slug)) throw new Error(`[showcase] Unknown or duplicate entry slug: ${slug}`)
     order.set(slug, index)
   })
