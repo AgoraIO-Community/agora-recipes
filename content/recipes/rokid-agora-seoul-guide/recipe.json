@@ -2,6 +2,7 @@
   "title": "Rokid × Agora Seoul Guide",
   "tagline": "A voice travel guide for Seoul on Rokid Glasses, with live captions on the lens, photo questions and walking directions.",
   "description": "Build a voice travel guide that runs on Rokid Glasses with Agora Conversational AI. The glasses send microphone audio over WHIP and play the reply, and the wearer can interrupt at any time. An Agent Worker on the glasses joins Agora Signaling to show live captions on the lens and to send photos of signs and menus to the agent. A small Node.js backend issues tokens, starts and stops the agent, and serves an optional walking directions demo. The recipe is written in English, Simplified Chinese and Korean.",
+  "category": "devices-robotics",
   "tags": ["voice-ai", "rtc"],
   "platforms": ["Rokid Glasses", "JavaScript"],
   "useCases": ["Travel", "Voice AI", "Hardware"],
