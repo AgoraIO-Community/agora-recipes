@@ -11,6 +11,7 @@ import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { getAllTopics, getTopic, topicStatus } from "@/lib/topics"
 import { getRecipeSummaries } from "@/lib/showcase"
+import { compactSummaries } from "@/lib/recipe-discovery"
 import { getT } from "@/lib/i18n"
 import { localePath, type Locale } from "@/lib/locales"
 import { RecipeExplorer } from "@/components/recipe-explorer"
@@ -50,6 +51,6 @@ export default async function TopicPage({ params }: { params: Promise<Params> })
       {topic.sections?.map(section => <section key={section.title} className="recipe-about"><h2>{t(section.title)}</h2><p lang={section.language}>{section.language ? section.body : t(section.body)}</p>{section.sourceUrl && <a href={section.sourceUrl} target="_blank" rel="noreferrer" data-topic-action="source">{t("Read the original material")}</a>}</section>)}
       {awards.length > 0 && <section className="recipe-about"><h2>{t("Results & awards")}</h2><ul className="topic-awards">{awards.map(member => <li key={member.slug}><TopicEntryLink slug={member.slug} title={entries.find(entry => entry.slug === member.slug)!.title} /><span>{t(member.award!.label)}</span><a href={member.award!.sourceUrl} target="_blank" rel="noreferrer" data-topic-action="source">{t("Award source")}</a></li>)}</ul></section>}
     </div> : null}
-    <RecipeExplorer recipes={entries} embedded topicSlug={slug} />
+    <RecipeExplorer recipes={compactSummaries(entries)} embedded topicSlug={slug} />
   </article>
 }

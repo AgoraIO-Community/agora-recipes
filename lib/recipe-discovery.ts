@@ -34,6 +34,34 @@ export type RecipeSummary = Omit<RecipeMeta, "cli"> & {
   searchExcerpt?: string
 }
 
+/**
+ * What a catalog page ships: a summary without its search vocabulary and
+ * without showcase fields that repeat the entry's own. The vocabulary loads
+ * with the search index; `expandSummaries` restores the rest on the client.
+ */
+export type CompactRecipeSummary = Omit<RecipeSummary, "showcase" | "searchTerms"> & { showcase?: Partial<Showcase> }
+
+export function compactSummaries(recipes: RecipeSummary[]): CompactRecipeSummary[] {
+  return recipes.map(({ searchTerms: _terms, showcase, ...recipe }) => {
+    if (!showcase) return recipe
+    const { slug: _slug, thumbnailSource: _source, title, summary, compactSummary, thumbnail, thumbnailAlt, demoNote, labels, searchTerms, ...media } = showcase
+    return { ...recipe, showcase: {
+      ...media,
+      ...(title !== recipe.title ? { title } : {}), ...(summary !== recipe.description ? { summary } : {}),
+      ...(compactSummary !== undefined && compactSummary !== recipe.tagline ? { compactSummary } : {}),
+      ...(thumbnail ? { thumbnail } : {}), ...(thumbnailAlt !== recipe.title ? { thumbnailAlt } : {}), ...(demoNote ? { demoNote } : {}),
+      ...(labels.length ? { labels } : {}), ...(searchTerms.length ? { searchTerms } : {}),
+    } }
+  })
+}
+
+export function expandSummaries(recipes: CompactRecipeSummary[]): RecipeSummary[] {
+  return recipes.map(({ showcase, ...recipe }) => showcase ? { ...recipe, showcase: {
+    slug: recipe.slug, title: recipe.title, summary: recipe.description, thumbnail: "", thumbnailAlt: recipe.title,
+    thumbnailSource: "", demoNote: "", labels: [], searchTerms: [], ...showcase,
+  } } : recipe)
+}
+
 // Keep shared URLs from the retired shortcut bar working. New refinements use
 // metadata facets; legacy conditions remain visible as removable result chips.
 export const legacyTopics = [

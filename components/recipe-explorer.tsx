@@ -26,7 +26,8 @@ import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { catalogPositionKey, pushCatalogSearch, rememberCatalogPosition, replaceCatalogSearch, useCatalogSearch } from "@/hooks/use-catalog-location"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { useGuideSearch } from "@/hooks/use-guide-search"
-import { CATALOG_BATCH_SIZE, browseRows, catalogMode, catalogVisibleCount, defaultFilters, discoverRecipes, legacyTopics, productAreas, readDiscoveryFilters, writeDiscoveryFilters, type DiscoveryFilters, type RecipeSummary } from "@/lib/recipe-discovery"
+import { CATALOG_BATCH_SIZE, browseRows, catalogMode, catalogVisibleCount, defaultFilters, discoverRecipes, expandSummaries, legacyTopics, productAreas, readDiscoveryFilters, writeDiscoveryFilters, type CompactRecipeSummary, type DiscoveryFilters, type RecipeSummary } from "@/lib/recipe-discovery"
+import { withSearchIndex } from "@/lib/search-documents"
 import { categories } from "@/lib/categories.mjs"
 import { basicSearchTerm, basicSearchVocabulary } from "@/lib/basic-analytics"
 
@@ -104,8 +105,9 @@ function FilterFacet({ label, facet, options, recipes, filters, onChange, initia
   </Disclosure>
 }
 
-export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topicSlug, collections }: { recipes: RecipeSummary[]; embedded?: boolean; topicSlug?: string; collections?: HubCollections }) {
-  const { t, locale } = useI18n()
+export function RecipeExplorer({ recipes: shipped, embedded = false, topicSlug, collections }: { recipes: CompactRecipeSummary[]; embedded?: boolean; topicSlug?: string; collections?: HubCollections }) {
+  const { t } = useI18n()
+  const catalogRecipes = useMemo(() => expandSummaries(shipped), [shipped])
   const capture = useAnalytics()
   const analyticsActive = useAnalyticsActive()
   const captureBasic = useBasicAnalytics()
@@ -128,7 +130,9 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
   const [composing, setComposing] = useState(false)
   const queryTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const guides = useGuideSearch(query)
-  const recipes = useMemo(() => guides.documents ? catalogRecipes.map(recipe => ({ ...recipe, guideSearchText: guides.documents![recipe.slug] })) : catalogRecipes, [catalogRecipes, guides.documents])
+  // Guide text and the multilingual vocabulary arrive with the search index;
+  // until then a query ranks on the fields every summary carries.
+  const recipes = useMemo(() => withSearchIndex(catalogRecipes, guides.index), [catalogRecipes, guides.index])
   const searching = composing || query !== filters.query || Boolean(filters.query.trim()) && guides.status !== "ready" && guides.status !== "error"
   const [advanced, setAdvanced] = useState(false)
   const barRef = useRef<HTMLDivElement>(null)

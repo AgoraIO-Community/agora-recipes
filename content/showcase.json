@@ -1,9 +1,9 @@
 [
   {
-    "slug": "agora-podcasts"
+    "slug": "agora-drawguess"
   },
   {
-    "slug": "agora-meeting-copilot"
+    "slug": "agora-arena"
   },
   {
     "slug": "agora-voice-shopping-assistant-demo",
@@ -14,27 +14,27 @@
     "picked": true
   },
   {
-    "slug": "agora-rotary-dial-phone"
-  },
-  {
-    "slug": "agora-drawguess"
-  },
-  {
-    "slug": "agora-matchcast"
-  },
-  {
-    "slug": "agora-arena"
-  },
-  {
     "slug": "m5-sticks3-voice-agent"
+  },
+  {
+    "slug": "trick-or-take"
+  },
+  {
+    "slug": "agora-rotary-dial-phone"
   },
   {
     "slug": "worldcupvoice"
   },
   {
-    "slug": "live-video-react-app"
+    "slug": "agora-podcasts"
   },
   {
-    "slug": "trick-or-take"
+    "slug": "agora-matchcast"
+  },
+  {
+    "slug": "agora-meeting-copilot"
+  },
+  {
+    "slug": "live-video-react-app"
   }
 ]

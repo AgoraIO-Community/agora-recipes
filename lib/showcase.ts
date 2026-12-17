@@ -5,7 +5,7 @@ import { getAllEntries, getHiddenEntrySlugs } from "@/lib/recipes"
 import { entrySearchTerms, getT, localizeEntry } from "@/lib/i18n"
 import { getAllTopics, type Topic } from "@/lib/topics"
 import { locales, type Locale } from "@/lib/locales"
-import type { RecipeSummary, Showcase } from "@/lib/recipe-discovery"
+import { compactSummaries, type CompactRecipeSummary, type RecipeSummary, type Showcase } from "@/lib/recipe-discovery"
 
 export function getRecipeSummaries(locale: Locale = "en"): RecipeSummary[] {
   const entries = getAllEntries()
@@ -33,11 +33,25 @@ export function getRecipeSummaries(locale: Locale = "en"): RecipeSummary[] {
       showcase.thumbnailAlt = t(showcase.thumbnailAlt)
       showcase.demoNote = t(showcase.demoNote)
     }
-    const searchTerms = [entry.title, entry.tagline, entry.description, ...entrySearchTerms(entry.slug), ...topics.filter(topic => topic.members.some(member => member.slug === entry.slug)).flatMap(topic => [topic.slug, topic.title, topic.summary, ...locales.flatMap(language => [getT(language)(topic.title), getT(language)(topic.summary)])])]
     const repository = entry.mainRepoUrl?.replace(/^https:\/\/github.com\//i, "").replace(/\/$/, "").replace(/\.git$/, "").toLowerCase()
     const stars = repository ? (githubStars.repositories as Record<string, number>)[repository] : undefined
-    return { ...presentation, searchTerms, ...(pickedEntries.has(entry.slug) ? { isPicked: true } : {}), ...(popularUseCaseMembers.has(entry.slug) ? { isPopularUseCase: true, popularOrder: popularUseCaseMembers.get(entry.slug)! } : {}), ...(stars !== undefined ? { githubStars: stars } : {}), ...(showcase ? { showcase } : {}), ...(order.has(entry.slug) ? { recommendedOrder: order.get(entry.slug)! } : {}) }
+    return { ...presentation, ...(pickedEntries.has(entry.slug) ? { isPicked: true } : {}), ...(popularUseCaseMembers.has(entry.slug) ? { isPopularUseCase: true, popularOrder: popularUseCaseMembers.get(entry.slug)! } : {}), ...(stars !== undefined ? { githubStars: stars } : {}), ...(showcase ? { showcase } : {}), ...(order.has(entry.slug) ? { recommendedOrder: order.get(entry.slug)! } : {}) }
   })
+}
+
+/** Catalog summaries as a page ships them: see `compactSummaries`. */
+export function getCatalogSummaries(locale: Locale = "en"): CompactRecipeSummary[] {
+  return compactSummaries(getRecipeSummaries(locale))
+}
+
+/**
+ * Search vocabulary for every entry, in every language: the English
+ * introduction, each translated introduction, and the collections the entry
+ * belongs to. It is the same for every locale and ships in the search index.
+ */
+export function getSearchTerms(): Record<string, string[]> {
+  const topics = getAllTopics()
+  return Object.fromEntries(getAllEntries().map(entry => [entry.slug, [...new Set([entry.title, entry.tagline, entry.description, ...entrySearchTerms(entry.slug), ...topics.filter(topic => topic.members.some(member => member.slug === entry.slug)).flatMap(topic => [topic.slug, topic.title, topic.summary, ...locales.flatMap(language => [getT(language)(topic.title), getT(language)(topic.summary)])])])]]))
 }
 
 export type HubCollection = { slug: string; title: string; summary: string; cover?: { src: string; alt: string }; count: number; activity: boolean }
