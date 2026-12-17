@@ -616,16 +616,16 @@
       "description": "मोबाइल पर Agora RTC सेटअप करें और टेस्ट चैनल में स्थानीय तथा दूर के ऑडियो-वीडियो की जाँच करें।"
     },
     "agora-gemini-mllm-go": {
-      "tagline": "Go और Agora से Gemini 3.8 Live वॉइस एजेंट बनाएँ।",
-      "description": "Go और Gin पर आधारित ब्राउज़र वॉइस ऐप बनाएँ। Gemini 3.8 Live आवाज़ समझता और बनाता है, जबकि Agora रीयल-टाइम RTC और RTM संचार देता है।"
+      "tagline": "Go और Agora से Gemini Live Duplex 1 वॉइस एजेंट बनाएँ।",
+      "description": "Go और Gin पर आधारित ब्राउज़र वॉइस ऐप बनाएँ। Gemini Live Duplex 1 आवाज़ समझता और बनाता है, जबकि Agora रीयल-टाइम RTC और RTM संचार देता है। मॉडल मेनू से Gemini Live 1, Gemini 4 Live और Gemini 3.8 मॉडल भी चुने जा सकते हैं।"
     },
     "agora-gemini-mllm-nextjs": {
-      "tagline": "Next.js और Agora से Gemini 3.8 Live वॉइस एजेंट बनाएँ।",
-      "description": "ब्राउज़र वॉइस ऐप में Gemini 3.8 Live से आवाज़ समझें और बनाएँ। Agora रीयल-टाइम RTC और RTM संचार संभालता है।"
+      "tagline": "Next.js और Agora से Gemini Live Duplex 1 वॉइस एजेंट बनाएँ।",
+      "description": "ब्राउज़र वॉइस ऐप में Gemini Live Duplex 1 से आवाज़ समझें और बनाएँ। Agora रीयल-टाइम RTC और RTM संचार संभालता है। मॉडल मेनू से Gemini Live 1, Gemini 4 Live और Gemini 3.8 मॉडल भी चुने जा सकते हैं।"
     },
     "agora-gemini-mllm-python": {
-      "tagline": "Python और Agora से Gemini 3.8 Live वॉइस एजेंट बनाएँ।",
-      "description": "FastAPI पर आधारित ब्राउज़र वॉइस ऐप में Gemini 3.8 Live से आवाज़ समझें और बनाएँ। Agora रीयल-टाइम RTC और RTM संचार संभालता है।"
+      "tagline": "Python और Agora से Gemini Live Duplex 1 वॉइस एजेंट बनाएँ।",
+      "description": "FastAPI पर आधारित ब्राउज़र वॉइस ऐप में Gemini Live Duplex 1 से आवाज़ समझें और बनाएँ। Agora रीयल-टाइम RTC और RTM संचार संभालता है। मॉडल मेनू से Gemini Live 1, Gemini 4 Live और Gemini 3.8 मॉडल भी चुने जा सकते हैं।"
     },
     "agora-gemma-voice-coach": {
       "tagline": "Agora वॉइस सत्र को स्थानीय Gemma मॉडल से जोड़ें।",

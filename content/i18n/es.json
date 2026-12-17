@@ -616,16 +616,16 @@
       "description": "Configura Agora RTC en móviles y comprueba el audio y vídeo local y remoto dentro de un canal de prueba."
     },
     "agora-gemini-mllm-go": {
-      "tagline": "Crea un agente de voz Gemini 3.8 Live con Go y Agora.",
-      "description": "App web de voz con Go y Gin: Gemini 3.8 Live entiende y genera voz de principio a fin, mientras Agora ofrece comunicación RTC y RTM en tiempo real."
+      "tagline": "Crea un agente de voz Gemini Live Duplex 1 con Go y Agora.",
+      "description": "App web de voz con Go y Gin: Gemini Live Duplex 1 entiende y genera voz de principio a fin, mientras Agora ofrece comunicación RTC y RTM en tiempo real. Un menú permite elegir también Gemini Live 1, Gemini 4 Live y los modelos Gemini 3.8."
     },
     "agora-gemini-mllm-nextjs": {
-      "tagline": "Crea un agente de voz Gemini 3.8 Live con Next.js y Agora.",
-      "description": "App de voz en el navegador donde Gemini 3.8 Live entiende y genera voz de principio a fin y Agora ofrece comunicación RTC y RTM en tiempo real."
+      "tagline": "Crea un agente de voz Gemini Live Duplex 1 con Next.js y Agora.",
+      "description": "App de voz en el navegador donde Gemini Live Duplex 1 entiende y genera voz de principio a fin y Agora ofrece comunicación RTC y RTM en tiempo real. Un menú permite elegir también Gemini Live 1, Gemini 4 Live y los modelos Gemini 3.8."
     },
     "agora-gemini-mllm-python": {
-      "tagline": "Crea un agente de voz Gemini 3.8 Live con Python y Agora.",
-      "description": "App web de voz con FastAPI: Gemini 3.8 Live entiende y genera voz de principio a fin, mientras Agora ofrece comunicación RTC y RTM en tiempo real."
+      "tagline": "Crea un agente de voz Gemini Live Duplex 1 con Python y Agora.",
+      "description": "App web de voz con FastAPI: Gemini Live Duplex 1 entiende y genera voz de principio a fin, mientras Agora ofrece comunicación RTC y RTM en tiempo real. Un menú permite elegir también Gemini Live 1, Gemini 4 Live y los modelos Gemini 3.8."
     },
     "agora-gemma-voice-coach": {
       "tagline": "Combina sesiones de voz Agora con razonamiento Gemma local.",

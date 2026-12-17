@@ -617,15 +617,15 @@
     },
     "agora-gemini-mllm-go": {
       "tagline": "GoとGemini Liveで音声AIを作る。",
-      "description": "GoとGinをバックエンドに使うブラウザー音声アプリです。Gemini 3.8 Liveが音声の理解と生成を一括で担い、Agora RTCとRTMがリアルタイム通信を支えます。"
+      "description": "GoとGinをバックエンドに使うブラウザー音声アプリです。Gemini Live Duplex 1が音声の理解と生成を一括で担い、Agora RTCとRTMがリアルタイム通信を支えます。モデルメニューからGemini Live 1、Gemini 4 Live、Gemini 3.8の各モデルも選べます。"
     },
     "agora-gemini-mllm-nextjs": {
       "tagline": "Next.jsとGemini Liveで音声AIを作る。",
-      "description": "Gemini 3.8 Liveが音声の理解から生成までを担う、ブラウザー音声アプリを作ります。Agora RTCとRTMで音声や状態をリアルタイムにやりとりします。"
+      "description": "Gemini Live Duplex 1が音声の理解から生成までを担う、ブラウザー音声アプリを作ります。Agora RTCとRTMで音声や状態をリアルタイムにやりとりします。モデルメニューからGemini Live 1、Gemini 4 Live、Gemini 3.8の各モデルも選べます。"
     },
     "agora-gemini-mllm-python": {
       "tagline": "PythonとGemini Liveで音声AIを作る。",
-      "description": "FastAPIをバックエンドに使うブラウザー音声アプリです。Gemini 3.8 Liveで音声を理解・生成し、Agora RTCとRTMでリアルタイムに接続します。"
+      "description": "FastAPIをバックエンドに使うブラウザー音声アプリです。Gemini Live Duplex 1で音声を理解・生成し、Agora RTCとRTMでリアルタイムに接続します。モデルメニューからGemini Live 1、Gemini 4 Live、Gemini 3.8の各モデルも選べます。"
     },
     "agora-gemma-voice-coach": {
       "tagline": "ローカルのGemmaと音声で対話する。",

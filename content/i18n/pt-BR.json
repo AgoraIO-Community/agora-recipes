@@ -616,16 +616,16 @@
       "description": "Configure a Agora RTC no celular e confira áudio e vídeo locais e remotos em um canal de teste."
     },
     "agora-gemini-mllm-go": {
-      "tagline": "Crie um agente de voz Gemini 3.8 Live com Go e Agora.",
-      "description": "App web de voz com Go e Gin: o Gemini 3.8 Live entende e gera fala de ponta a ponta, enquanto a Agora oferece comunicação RTC e RTM em tempo real."
+      "tagline": "Crie um agente de voz Gemini Live Duplex 1 com Go e Agora.",
+      "description": "App web de voz com Go e Gin: o Gemini Live Duplex 1 entende e gera fala de ponta a ponta, enquanto a Agora oferece comunicação RTC e RTM em tempo real. Um menu também permite escolher Gemini Live 1, Gemini 4 Live e os modelos Gemini 3.8."
     },
     "agora-gemini-mllm-nextjs": {
-      "tagline": "Crie um agente de voz Gemini 3.8 Live com Next.js e Agora.",
-      "description": "App de voz no navegador em que o Gemini 3.8 Live entende e gera fala de ponta a ponta e a Agora oferece comunicação RTC e RTM em tempo real."
+      "tagline": "Crie um agente de voz Gemini Live Duplex 1 com Next.js e Agora.",
+      "description": "App de voz no navegador em que o Gemini Live Duplex 1 entende e gera fala de ponta a ponta e a Agora oferece comunicação RTC e RTM em tempo real. Um menu também permite escolher Gemini Live 1, Gemini 4 Live e os modelos Gemini 3.8."
     },
     "agora-gemini-mllm-python": {
-      "tagline": "Crie um agente de voz Gemini 3.8 Live com Python e Agora.",
-      "description": "App web de voz com FastAPI: o Gemini 3.8 Live entende e gera fala de ponta a ponta, enquanto a Agora oferece comunicação RTC e RTM em tempo real."
+      "tagline": "Crie um agente de voz Gemini Live Duplex 1 com Python e Agora.",
+      "description": "App web de voz com FastAPI: o Gemini Live Duplex 1 entende e gera fala de ponta a ponta, enquanto a Agora oferece comunicação RTC e RTM em tempo real. Um menu também permite escolher Gemini Live 1, Gemini 4 Live e os modelos Gemini 3.8."
     },
     "agora-gemma-voice-coach": {
       "tagline": "Combine sessões de voz da Agora com raciocínio Gemma local.",
