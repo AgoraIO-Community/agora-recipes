@@ -223,7 +223,7 @@
 .browse-categories__swatch { flex: none; width: 8px; height: 8px; border-radius: 50%; background: oklch(.72 .16 var(--category-hue,235)); }
 
 .catalog-browse { display: grid; grid-template-columns: minmax(0,1fr); gap: 36px; padding-top: 28px; }
-.browse-row { --shelf-inset: max(var(--page-gutter),calc((100% - var(--page-max-width)) / 2 + var(--page-gutter))); --shelf-gap: 16px; --shelf-visible: 5.5; --shelf-caption: 66px; scroll-margin-top: calc(var(--header-height) + 20px); }
+.browse-row { --shelf-inset: max(var(--page-gutter),calc((100% - var(--page-max-width)) / 2 + var(--page-gutter))); --shelf-gap: 16px; --shelf-visible: 5.5; --shelf-caption: 66px; }
 .browse-row__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
 .browse-row h2 { font-size: 22px; font-weight: 400; line-height: 1.25; letter-spacing: -.02em; }
 .browse-row h2:focus-visible { outline: none; }
