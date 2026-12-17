@@ -581,6 +581,18 @@
       "tagline": "Combine sessões de voz da Agora com raciocínio Gemma local.",
       "description": "Demo Next.js que se conecta à Agora Conversational AI, transmite transcrições e estado da chamada e envia o raciocínio a um endpoint Gemma local."
     },
+    "agora-gradium-two-voice-go": {
+      "tagline": "Crie um agente de voz com dois apresentadores usando Gradium TTS, Go e Agora.",
+      "description": "App web com Go e Gin em que dois apresentadores, Harper e Nolan, respondem juntos com duas vozes da Gradium. O ASR integrado da Agora ouve o usuário, um modelo da OpenAI gerenciado pela Agora marca as falas de cada um e a transcrição ao vivo mostra quem está falando."
+    },
+    "agora-gradium-two-voice-nextjs": {
+      "tagline": "Crie um agente de voz com dois apresentadores usando Gradium TTS, Next.js e Agora.",
+      "description": "App de voz no navegador com um servidor Next.js em que dois apresentadores, Harper e Nolan, respondem juntos com duas vozes da Gradium. O ASR integrado da Agora ouve o usuário, um modelo da OpenAI gerenciado pela Agora marca as falas de cada um e a transcrição ao vivo mostra quem está falando."
+    },
+    "agora-gradium-two-voice-python": {
+      "tagline": "Crie um agente de voz com dois apresentadores usando Gradium TTS, Python e Agora.",
+      "description": "App web com FastAPI em que dois apresentadores, Harper e Nolan, respondem juntos com duas vozes da Gradium. O ASR integrado da Agora ouve o usuário, um modelo da OpenAI gerenciado pela Agora marca as falas de cada um e a transcrição ao vivo mostra quem está falando."
+    },
     "agora-humming-service-example": {
       "tagline": "Explore o Humming com exemplos móveis nativos.",
       "description": "Referências de áudio do Humming para Android e iOS. Exigem SDK de serviço e configuração de projeto compatíveis."
@@ -604,6 +616,18 @@
     "agora-python-rtc-quickstart": {
       "tagline": "Conecte Python a um fluxo da Agora RTC.",
       "description": "Início rápido de Python para executar um exemplo simples da Agora RTC e verificar a conexão com canais em tempo real."
+    },
+    "agora-rime-prism-go": {
+      "tagline": "Crie um agente de voz de fala para fala com Rime Prism, Go e Agora.",
+      "description": "App web com Go e Gin para conversar com Emma, uma companhia de conversa no Rime Prism (fala para fala), via Agora RTC e RTM. Inclui transcrições ao vivo e áudio direto, que reduz cerca de 250-300 ms em cada resposta."
+    },
+    "agora-rime-prism-nextjs": {
+      "tagline": "Crie um agente de voz de fala para fala com Rime Prism, Next.js e Agora.",
+      "description": "App de voz no navegador com um servidor Next.js para conversar com Emma, uma companhia de conversa no Rime Prism (fala para fala), via Agora RTC e RTM. Inclui transcrições ao vivo e áudio direto, que reduz cerca de 250-300 ms em cada resposta."
+    },
+    "agora-rime-prism-python": {
+      "tagline": "Crie um agente de voz de fala para fala com Rime Prism, Python e Agora.",
+      "description": "App web com FastAPI para conversar com Emma, uma companhia de conversa no Rime Prism (fala para fala), via Agora RTC e RTM. Inclui transcrições ao vivo e áudio direto, que reduz cerca de 250-300 ms em cada resposta."
     },
     "agora-rn-rtc-quickstart": {
       "tagline": "Crie videochamadas móveis com React Native e Agora RTC.",

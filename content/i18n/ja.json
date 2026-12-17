@@ -581,6 +581,18 @@
       "tagline": "ローカルのGemmaと音声で対話する。",
       "description": "Next.jsのデモからAgora Conversational AIのセッションに接続し、文字起こしと通話状態を表示します。推論処理はローカルのGemmaエンドポイントに送ります。"
     },
+    "agora-gradium-two-voice-go": {
+      "tagline": "GoとGradium TTSで2人の司会者が話す音声エージェントを作る。",
+      "description": "GoとGinをバックエンドに使うブラウザー音声アプリです。2人の司会者HarperとNolanが、Gradiumの2つの声で一緒に答えます。AgoraのビルトインASRが発話を聞き取り、Agoraが管理するOpenAIモデルが話者ごとにせりふをタグ付けし、ライブ文字起こしに話者名を表示します。"
+    },
+    "agora-gradium-two-voice-nextjs": {
+      "tagline": "Next.jsとGradium TTSで2人の司会者が話す音声エージェントを作る。",
+      "description": "Next.jsサーバーを使うブラウザー音声アプリです。2人の司会者HarperとNolanが、Gradiumの2つの声で一緒に答えます。AgoraのビルトインASRが発話を聞き取り、Agoraが管理するOpenAIモデルが話者ごとにせりふをタグ付けし、ライブ文字起こしに話者名を表示します。"
+    },
+    "agora-gradium-two-voice-python": {
+      "tagline": "PythonとGradium TTSで2人の司会者が話す音声エージェントを作る。",
+      "description": "FastAPIをバックエンドに使うブラウザー音声アプリです。2人の司会者HarperとNolanが、Gradiumの2つの声で一緒に答えます。AgoraのビルトインASRが発話を聞き取り、Agoraが管理するOpenAIモデルが話者ごとにせりふをタグ付けし、ライブ文字起こしに話者名を表示します。"
+    },
     "agora-humming-service-example": {
       "tagline": "モバイルアプリでHummingサービスを試す。",
       "description": "Hummingサービスの音声処理を扱うAndroid・iOS向けの実装例です。対応するサービスSDKとプロジェクト設定を用意して使います。"
@@ -604,6 +616,18 @@
     "agora-python-rtc-quickstart": {
       "tagline": "PythonでRTCチャンネルに接続する。",
       "description": "シンプルなAgora RTCサンプルを実行し、リアルタイム通信の接続を確認するPython向けの入門ガイドです。"
+    },
+    "agora-rime-prism-go": {
+      "tagline": "GoとRime Prismで音声対話AIエージェントを作る。",
+      "description": "GoとGinをバックエンドに使うブラウザー音声アプリです。Rime Prismの音声対話モデルで動く会話相手Emmaと、Agora RTCとRTMを通じて話せます。ライブ文字起こしに対応し、ダイレクトオーディオで応答ごとに約250〜300 ms短縮します。"
+    },
+    "agora-rime-prism-nextjs": {
+      "tagline": "Next.jsとRime Prismで音声対話AIエージェントを作る。",
+      "description": "Next.jsサーバーを使うブラウザー音声アプリです。Rime Prismの音声対話モデルで動く会話相手Emmaと、Agora RTCとRTMを通じて話せます。ライブ文字起こしに対応し、ダイレクトオーディオで応答ごとに約250〜300 ms短縮します。"
+    },
+    "agora-rime-prism-python": {
+      "tagline": "PythonとRime Prismで音声対話AIエージェントを作る。",
+      "description": "FastAPIをバックエンドに使うブラウザー音声アプリです。Rime Prismの音声対話モデルで動く会話相手Emmaと、Agora RTCとRTMを通じて話せます。ライブ文字起こしに対応し、ダイレクトオーディオで応答ごとに約250〜300 ms短縮します。"
     },
     "agora-rn-rtc-quickstart": {
       "tagline": "React Nativeでモバイルのビデオ通話を作る。",

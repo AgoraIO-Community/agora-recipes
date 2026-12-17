@@ -581,6 +581,18 @@
       "tagline": "将 Agora 语音会话与本地 Gemma 推理层结合。",
       "description": "将 Agora 语音会话与本地 Gemma 推理层结合。"
     },
+    "agora-gradium-two-voice-go": {
+      "tagline": "使用 Go、Agora 与 Gradium TTS 构建双主持人语音智能体。",
+      "description": "基于 Go 和 Gin 后端的浏览器语音应用，两位主持人 Harper 和 Nolan 用两种 Gradium 音色一起回答。Agora 内置 ASR 识别用户语音，由 Agora 托管的 OpenAI 模型为每位主持人的台词加上标记，实时转写会标出当前说话人。"
+    },
+    "agora-gradium-two-voice-nextjs": {
+      "tagline": "使用 Next.js、Agora 与 Gradium TTS 构建双主持人语音智能体。",
+      "description": "基于 Next.js 服务端的浏览器语音应用，两位主持人 Harper 和 Nolan 用两种 Gradium 音色一起回答。Agora 内置 ASR 识别用户语音，由 Agora 托管的 OpenAI 模型为每位主持人的台词加上标记，实时转写会标出当前说话人。"
+    },
+    "agora-gradium-two-voice-python": {
+      "tagline": "使用 Python、Agora 与 Gradium TTS 构建双主持人语音智能体。",
+      "description": "基于 FastAPI 后端的浏览器语音应用，两位主持人 Harper 和 Nolan 用两种 Gradium 音色一起回答。Agora 内置 ASR 识别用户语音，由 Agora 托管的 OpenAI 模型为每位主持人的台词加上标记，实时转写会标出当前说话人。"
+    },
     "agora-humming-service-example": {
       "tagline": "通过原生移动端示例了解 Humming 服务。",
       "description": "通过原生移动端示例了解 Humming 服务。"
@@ -604,6 +616,18 @@
     "agora-python-rtc-quickstart": {
       "tagline": "使用 Python 接入 Agora RTC 工作流。",
       "description": "使用 Python 接入 Agora RTC 工作流。"
+    },
+    "agora-rime-prism-go": {
+      "tagline": "使用 Go、Agora 与 Rime Prism 构建语音到语音的智能体。",
+      "description": "基于 Go 和 Gin 后端的浏览器语音应用，通过 Agora RTC 与 RTM 与 Emma 对话。Emma 是运行在 Rime Prism 语音到语音模型上的聊天伙伴。支持实时转写，直连音频可让每次回复缩短约 250–300 毫秒。"
+    },
+    "agora-rime-prism-nextjs": {
+      "tagline": "使用 Next.js、Agora 与 Rime Prism 构建语音到语音的智能体。",
+      "description": "基于 Next.js 服务端的浏览器语音应用，通过 Agora RTC 与 RTM 与 Emma 对话。Emma 是运行在 Rime Prism 语音到语音模型上的聊天伙伴。支持实时转写，直连音频可让每次回复缩短约 250–300 毫秒。"
+    },
+    "agora-rime-prism-python": {
+      "tagline": "使用 Python、Agora 与 Rime Prism 构建语音到语音的智能体。",
+      "description": "基于 FastAPI 后端的浏览器语音应用，通过 Agora RTC 与 RTM 与 Emma 对话。Emma 是运行在 Rime Prism 语音到语音模型上的聊天伙伴。支持实时转写，直连音频可让每次回复缩短约 250–300 毫秒。"
     },
     "agora-rn-rtc-quickstart": {
       "tagline": "使用 Agora RTC 构建跨平台移动端视频通话。",
