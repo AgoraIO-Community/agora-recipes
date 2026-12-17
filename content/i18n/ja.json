@@ -568,7 +568,15 @@
     "Previous featured project": "前の注目プロジェクト",
     "Next featured project": "次の注目プロジェクト",
     "Show {title}": "{title} を表示",
-    "Showing {title}, {index} of {count}": "{title} を表示中（{index} / {count}）"
+    "Showing {title}, {index} of {count}": "{title} を表示中（{index} / {count}）",
+    "Start building": "開発を始める",
+    "Pick an SDK or a model and follow a working guide.": "SDK またはモデルを選び、動作するガイドに沿って進めましょう。",
+    "Practical Voice AI demos to try, then build.": "試してから作れる、実用的な Voice AI デモ。",
+    "Projects": "プロジェクト",
+    "Categories": "カテゴリー",
+    "Live demos": "ライブデモ",
+    "Videos": "動画",
+    "More collections": "その他のコレクション"
   },
   "entries": {
     "ag-iot-ios-app": {

@@ -25,6 +25,8 @@ export type RecipeSummary = Omit<RecipeMeta, "cli"> & {
   showcase?: Showcase
   recommendedOrder?: number
   isPopularUseCase?: boolean
+  /** Position in the Popular Use Cases collection, in its curated order. */
+  popularOrder?: number
   isPicked?: boolean
   githubStars?: number
   searchTerms?: string[]
@@ -287,13 +289,23 @@ export function catalogMode(params: URLSearchParams): "browse" | "search" {
 }
 
 export const BROWSE_ROW_LIMIT = 12
+export const BROWSE_RANK_LIMIT = 10
+/** Categories the hub presents as a static index band instead of a scrolling row. */
+export const starterCategories: readonly string[] = ["sdk-quickstarts", "model-starters"]
 export function browseRows(recipes: RecipeSummary[]) {
   return {
     recent: discoverRecipes(recipes, { ...defaultFilters, sort: "updated" }).slice(0, BROWSE_ROW_LIMIT),
     featured: recipes.filter(recipe => recipe.recommendedOrder !== undefined).sort((a, b) => a.recommendedOrder! - b.recommendedOrder!),
+    // The Popular Use Cases collection in its curated order.
+    popular: recipes.filter(recipe => recipe.popularOrder !== undefined).sort((a, b) => a.popularOrder! - b.popularOrder!).slice(0, BROWSE_RANK_LIMIT),
     categories: categories.map(category => {
       const entries = discoverRecipes(recipes, { ...defaultFilters, category: category.id })
       return { ...category, total: entries.length, entries: entries.slice(0, BROWSE_ROW_LIMIT) }
     }).filter(row => row.total),
+    stats: {
+      projects: recipes.length,
+      demos: recipes.filter(recipe => recipe.demoUrl).length,
+      videos: recipes.filter(recipe => recipe.showcase?.videoUrl).length,
+    },
   }
 }

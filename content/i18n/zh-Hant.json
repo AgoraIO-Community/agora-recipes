@@ -568,7 +568,15 @@
     "Previous featured project": "上一個精選專案",
     "Next featured project": "下一個精選專案",
     "Show {title}": "顯示 {title}",
-    "Showing {title}, {index} of {count}": "正在顯示 {title}，第 {index} 個，共 {count} 個"
+    "Showing {title}, {index} of {count}": "正在顯示 {title}，第 {index} 個，共 {count} 個",
+    "Start building": "開始構建",
+    "Pick an SDK or a model and follow a working guide.": "選擇一個 SDK 或模型，跟著可執行的指南上手。",
+    "Practical Voice AI demos to try, then build.": "先體驗、再動手構建的實用 Voice AI 示範。",
+    "Projects": "專案",
+    "Categories": "分類",
+    "Live demos": "線上示範",
+    "Videos": "影片",
+    "More collections": "更多合輯"
   },
   "entries": {
     "ag-iot-ios-app": {

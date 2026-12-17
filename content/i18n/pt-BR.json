@@ -568,7 +568,15 @@
     "Previous featured project": "Projeto em destaque anterior",
     "Next featured project": "Próximo projeto em destaque",
     "Show {title}": "Mostrar {title}",
-    "Showing {title}, {index} of {count}": "Mostrando {title}, {index} de {count}"
+    "Showing {title}, {index} of {count}": "Mostrando {title}, {index} de {count}",
+    "Start building": "Comece a criar",
+    "Pick an SDK or a model and follow a working guide.": "Escolha um SDK ou um modelo e siga um guia que funciona.",
+    "Practical Voice AI demos to try, then build.": "Demos práticas de Voice AI para testar e depois criar.",
+    "Projects": "Projetos",
+    "Categories": "Categorias",
+    "Live demos": "Demos ao vivo",
+    "Videos": "Vídeos",
+    "More collections": "Mais coleções"
   },
   "entries": {
     "ag-iot-ios-app": {

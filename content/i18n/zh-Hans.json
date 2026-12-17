@@ -568,7 +568,15 @@
     "Previous featured project": "上一个精选项目",
     "Next featured project": "下一个精选项目",
     "Show {title}": "显示 {title}",
-    "Showing {title}, {index} of {count}": "正在显示 {title}，第 {index} 个，共 {count} 个"
+    "Showing {title}, {index} of {count}": "正在显示 {title}，第 {index} 个，共 {count} 个",
+    "Start building": "开始构建",
+    "Pick an SDK or a model and follow a working guide.": "选择一个 SDK 或模型，跟着可运行的指南上手。",
+    "Practical Voice AI demos to try, then build.": "先体验、再动手构建的实用 Voice AI 演示。",
+    "Projects": "项目",
+    "Categories": "分类",
+    "Live demos": "在线演示",
+    "Videos": "视频",
+    "More collections": "更多合集"
   },
   "entries": {
     "ag-iot-ios-app": {

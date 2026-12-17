@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
-import { BROWSE_ROW_LIMIT, browseRows, catalogMode, catalogVisibleCount, defaultFilters, discoverRecipes, readDiscoveryFilters, writeDiscoveryFilters } from '../lib/recipe-discovery.ts'
+import { BROWSE_RANK_LIMIT, BROWSE_ROW_LIMIT, browseRows, catalogMode, catalogVisibleCount, defaultFilters, discoverRecipes, readDiscoveryFilters, starterCategories, writeDiscoveryFilters } from '../lib/recipe-discovery.ts'
 import { categories } from '../lib/categories.mjs'
 
 const curated = JSON.parse(readFileSync(new URL('../content/showcase.json', import.meta.url)))
@@ -216,4 +216,13 @@ test('browse rows lead with the curated order, then every category in its declar
     assert.deepEqual(row.entries.map(recipe => recipe.slug), all.slice(0, BROWSE_ROW_LIMIT).map(recipe => recipe.slug), 'rows use the default directory order')
   }
   assert.deepEqual(browseRows(recipes.filter(recipe => recipe.category !== 'devices-robotics')).categories.map(row => row.id), categories.map(category => category.id).filter(id => id !== 'devices-robotics'), 'an empty category has no row')
+})
+test('the numbered row keeps the Popular Use Cases order and the hub counts what the catalog has', () => {
+  const members = JSON.parse(readFileSync(new URL('../content/topics/popular-use-cases/topic.json', import.meta.url))).members.map(member => member.slug)
+  const ranked = recipes.map(recipe => members.includes(recipe.slug) ? { ...recipe, popularOrder: members.indexOf(recipe.slug) } : recipe)
+  const rows = browseRows(ranked)
+  assert.deepEqual(rows.popular.map(recipe => recipe.slug), members.slice(0, BROWSE_RANK_LIMIT), 'the collection order is the row order')
+  assert.deepEqual(browseRows(recipes).popular, [], 'entries outside the collection are never numbered')
+  assert.deepEqual(rows.stats, { projects: recipes.length, demos: recipes.filter(recipe => recipe.demoUrl).length, videos: recipes.filter(recipe => recipe.showcase?.videoUrl).length })
+  for (const id of starterCategories) assert.ok(categories.some(category => category.id === id), `${id} is a declared category`)
 })

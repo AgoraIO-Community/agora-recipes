@@ -568,7 +568,15 @@
     "Previous featured project": "पिछला चुनिंदा प्रोजेक्ट",
     "Next featured project": "अगला चुनिंदा प्रोजेक्ट",
     "Show {title}": "{title} दिखाएँ",
-    "Showing {title}, {index} of {count}": "{title} दिखाया जा रहा है, {count} में से {index}"
+    "Showing {title}, {index} of {count}": "{title} दिखाया जा रहा है, {count} में से {index}",
+    "Start building": "बनाना शुरू करें",
+    "Pick an SDK or a model and follow a working guide.": "कोई SDK या मॉडल चुनें और काम करने वाली गाइड के साथ आगे बढ़ें।",
+    "Practical Voice AI demos to try, then build.": "आज़माने और फिर बनाने के लिए व्यावहारिक वॉइस AI डेमो।",
+    "Projects": "प्रोजेक्ट",
+    "Categories": "श्रेणियाँ",
+    "Live demos": "लाइव डेमो",
+    "Videos": "वीडियो",
+    "More collections": "और संग्रह"
   },
   "entries": {
     "ag-iot-ios-app": {
