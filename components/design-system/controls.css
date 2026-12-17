@@ -70,6 +70,19 @@
   --basic-action-ink: var(--background);
   --control-glass-edge: var(--border);
 }
+/* Fixed dark tokens for media-like surfaces that keep their colours in both
+   appearances: the cinematic hero and the clear header resting over it. */
+.ag-dark-scope, :root:has(.browse-hero) .site-header[data-scrolled=false] {
+  color-scheme: dark;
+  --background: #000000; --foreground: #fcf9f8; --card: #1a1a1a; --card-foreground: var(--foreground); --card-hover: #242424;
+  --popover: #0a0a0a; --popover-foreground: var(--foreground); --signal-text: #00c2ff; --secondary: #0a0a0a; --secondary-foreground: var(--foreground);
+  --muted: #1a1a1a; --muted-foreground: #b3b3b3; --accent: #242424; --accent-foreground: var(--foreground); --border: #383838; --input: #626262; --ring: #a0faff;
+  --basic-fill: var(--secondary); --control-hover-fill: var(--accent); --control-hover-ink: var(--foreground); --control-hover-edge: var(--input);
+  --control-pressed-fill: color-mix(in srgb,var(--foreground) 12%,var(--accent)); --basic-selected: var(--muted); --basic-action: var(--foreground);
+  --basic-action-ink: var(--background); --control-glass-edge: var(--border);
+  color: var(--foreground);
+}
+:root[data-theme=light] .ag-dark-scope .ag-button-primary, :root[data-theme=light]:has(.browse-hero) .site-header[data-scrolled=false] .ag-button-primary { --control-hover-ink: var(--primary-foreground); }
 @layer components {
   .ag-control-sm { --control-size: var(--control-sm); }
   .ag-control-md { --control-size: var(--control-md); }

@@ -78,7 +78,11 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
       <div className="showcase-grid" data-reference="recipe-cards">{cardExamples.map(recipe => <RecipeCard key={recipe.slug} recipe={recipe} />)}</div>
     </section>
 
-    <section aria-labelledby="ds-shelf"><h2 id="ds-shelf">Shelf rows</h2><p>One row that only the visitor scrolls: touch, trackpad, keyboard focus, or the overlaid previous/next actions. Each clipped edge fades. The actions are row-height targets with a Liquid Glass face, shown on fine-pointer hover or keyboard focus; at an end the matching action hides from pointers and stays focusable. A row that fits has neither fade nor actions; phones and coarse pointers swipe. Reduced motion scrolls instantly.</p>
+    <section aria-labelledby="ds-shelf"><h2 id="ds-shelf">Shelf rows</h2><p>One row that only the visitor scrolls: touch, trackpad, keyboard focus, or the overlaid previous/next actions. Each clipped edge fades. The actions are row-height targets with a Liquid Glass face, shown on fine-pointer hover or keyboard focus. With <code>loop</code> the row wraps in both directions: copies of the items sit on either side, hidden from assistive technology and the tab order, and the position recentres while the row rests. A bounded row hides the matching action from pointers at an end and keeps it focusable. A row that fits has neither fade nor actions and does not loop; phones and coarse pointers swipe. Nothing moves on its own, and reduced motion scrolls instantly.</p>
+      <Shelf loop className="ds-shelf" data-reference="shelf-loop" aria-labelledby="ds-shelf-loop">
+        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-loop">A looping row</h3><p className="ds-caption">Previous and next never reach an end; Tab visits each item once.</p></ShelfHeading><ShelfActions><Button variant="outline" size="sm">See all</Button></ShelfActions></ShelfHeader>
+        <ShelfViewport previousLabel="Previous in looping row" nextLabel="Next in looping row">{[...cardExamples, ...cardExamples].map((recipe, index) => <ShelfItem key={index}><RecipeTile recipe={recipe} /></ShelfItem>)}</ShelfViewport>
+      </Shelf>
       <Shelf className="ds-shelf" data-reference="shelf" aria-labelledby="ds-shelf-scrolling">
         <ShelfHeader><ShelfHeading><h3 id="ds-shelf-scrolling">Customer service & commerce, with a long translated heading that wraps beside its action</h3><p className="ds-caption">Heading, optional summary and count at the start; one text action at the end.</p></ShelfHeading><ShelfActions><Button variant="outline" size="sm">See all</Button></ShelfActions></ShelfHeader>
         <ShelfViewport previousLabel="Previous in example row" nextLabel="Next in example row">{[...cardExamples, ...cardExamples, ...cardExamples].map((recipe, index) => <ShelfItem key={index}><RecipeTile recipe={recipe} /></ShelfItem>)}</ShelfViewport>
@@ -89,7 +93,8 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
       </Shelf>
     </section>
 
-    <section aria-labelledby="ds-spotlight"><h2 id="ds-spotlight">Spotlight</h2><p>One featured item at a time. The thumbnail picker and the previous/next pair change the selection; nothing advances on its own and the pair stops at either end while staying focusable. The selected thumbnail is fully opaque with a foreground edge; the others are dimmed until hover or focus.</p>
+    <section aria-labelledby="ds-spotlight"><h2 id="ds-spotlight">Spotlight</h2><p>One featured item at a time. The thumbnail picker and the optional previous/next pair change the selection; nothing advances on its own and the pair stops at either end while staying focusable. The selected thumbnail is fully opaque with a foreground edge; the others are dimmed until hover or focus. The homepage hero uses the picker alone, as a filmstrip, inside <code>ag-dark-scope</code>: fixed dark tokens for media-like surfaces, shown beside it with 44px <code>lg</code> actions.</p>
+      <div className="ag-dark-scope ds-dark-scope" data-reference="dark-scope"><Button size="lg">Watch video</Button><Button size="lg" variant="outline">Try demo</Button><Button size="lg" variant="outline">Read recipe</Button></div>
       <SpotlightReference entries={cardExamples} />
     </section>
 

@@ -70,19 +70,32 @@ names that include the row title; `ShelfItem` sizes each entry. The frame fades
 each clipped edge with a mask and overlays the two row-height actions, whose
 face is a `GlassSurface material="liquid"` floating control. They mount with the
 first measurement, appear on fine-pointer hover or their own keyboard focus, and
-at an end become `aria-disabled`, hidden from pointers yet still focusable. A
-row that fits has neither fade nor actions; phones and coarse pointers swipe.
+at an end of a bounded row become `aria-disabled`, hidden from pointers yet
+still focusable. `<Shelf loop>` wraps the row: as it nears the page, a copy of
+the items mounts on each side, marked `data-clone`, `aria-hidden` and removed
+from the tab order, and the scroll position recentres by one set width while
+the row rests. The copies stay clickable because the seam between the last and
+first item is always on screen somewhere; do not make them `inert`. Their
+images load once the row first moves. A keyboard-focused item is never
+recentred away. A row that fits has neither fade nor actions and does not
+loop; phones and coarse pointers swipe.
 Page CSS sets `--shelf-inset` (the gutter the row bleeds through), `--shelf-gap`,
 `--shelf-visible` (how many items show, fractional to clip the last one) and
 `--shelf-caption` (text height beneath the items' media, so the actions centre
-on the media) on the shelf itself. The row moves only for its visitor. Keyboard
-focus on a clipped item brings it to the start, and reduced motion scrolls
-instantly.
+on the media) on the shelf itself. The row moves only for its visitor: looping
+never starts or advances it. Keyboard focus on a clipped item brings it to the
+start, and reduced motion moves instantly.
 
 Use `Spotlight` to present one item of a short list at a time. The owner holds
-`index` and renders the selected item; `SpotlightControls` is the previous/next
-pair and `SpotlightPicker` with `SpotlightPickerItem` is the thumbnail choice,
-each named for its item and marked `aria-current` when selected. The pair stops
+`index` and renders the selected item; `SpotlightPicker` with
+`SpotlightPickerItem` is the thumbnail choice, each named for its item and
+marked `aria-current` when selected, and `SpotlightControls` is an optional
+previous/next pair. The homepage hero uses the picker alone as a filmstrip.
+
+`ag-dark-scope` re-declares the dark color and control tokens on one element so
+a media-like surface keeps them in the light appearance. Controls inside it
+need no variant. `Button size="lg"` is the 44px action used there and for a
+band's one main action. The pair stops
 at either end and stays focusable; nothing advances on its own. Page CSS lays
 out the stage and may set `--spotlight-columns`; a single-line picker keeps the
 selection in view.
@@ -224,9 +237,10 @@ recommendation list identifies editorial selections without a date-based expiry.
 `RecipeGeneratedCover` fills an existing bounded cover frame when a recipe has no
 usable image, sets `media.generatedCover`, or its image fails. It draws a poster
 from recipe metadata in one of three layouts chosen by a stable hash of the slug.
-`variant="tile"` is the compact poster for browse-row tiles and spotlight
-thumbnails: one layout with the first platform as a small label, the name, and
-a tint from the entry's category.
+`variant="tile"` is the poster for browse-row cards and hero thumbnails: the
+first platform as a small label and a distinguishing capability in place of the
+name, over one of four motifs in one of six hues chosen by a stable hash of the
+slug.
 It is static, decorative and theme-independent like media, and sized in container
 units so it scales with the frame. The card keeps its own title, summary and
 actions. The mixed-card reference demonstrates it alongside real media.
