@@ -18,8 +18,10 @@ test('the builder fetches only configured guides and leaves other materials usab
     }
     const stub = path.join(root, 'fetch.mjs')
     await writeFile(stub, `import fs from 'node:fs/promises';globalThis.fetch=async url=>{await fs.appendFile(${JSON.stringify(trace)},url+'\\n');return new Response('# Original guide\\n[Asset](./image.png)')}`)
-    await exec(process.execPath, ['--import', stub, 'scripts/build-recipes.mjs', `--content-dir=${content}`, `--output-dir=${output}`])
-    assert.deepEqual((await readFile(trace, 'utf8')).trim().split('\n'), ['https://raw.githubusercontent.com/example/project/main/README.md'])
+    const { GITHUB_TOKEN: _token, ...env } = process.env
+    await exec(process.execPath, ['--import', stub, 'scripts/build-recipes.mjs', `--content-dir=${content}`, `--output-dir=${output}`], { env })
+    // One shared repository availability check, then the configured guide.
+    assert.deepEqual((await readFile(trace, 'utf8')).trim().split('\n'), ['https://github.com/example/project', 'https://raw.githubusercontent.com/example/project/main/README.md'])
     for (const slug of ['demo', 'video', 'source']) {
       const result = JSON.parse(await readFile(path.join(output, slug + '.json'), 'utf8'))
       assert.equal(result.recipeDocument.markdown, '')
