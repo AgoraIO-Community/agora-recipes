@@ -99,7 +99,7 @@
     "Original video": "मूल वीडियो",
     "Loading video…": "वीडियो लोड हो रहा है…",
     "Try again": "फिर कोशिश करें",
-    "Read recipe": "Recipe पढ़ें",
+    "View recipe": "Recipe देखें",
     "Back to recipes": "Recipes पर लौटें",
     "Back to results": "नतीजों पर लौटें",
     "Recipe not found": "Recipe नहीं मिली",
@@ -576,7 +576,10 @@
     "Categories": "श्रेणियाँ",
     "Live demos": "लाइव डेमो",
     "Videos": "वीडियो",
-    "More collections": "और संग्रह"
+    "More collections": "और संग्रह",
+    "Pause rotation": "रोटेशन रोकें",
+    "Resume rotation": "रोटेशन फिर शुरू करें",
+    "Up next": "आगे"
   },
   "entries": {
     "ag-iot-ios-app": {

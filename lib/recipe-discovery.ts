@@ -34,6 +34,37 @@ export type RecipeSummary = Omit<RecipeMeta, "cli"> & {
   searchExcerpt?: string
 }
 
+/**
+ * What a catalog page ships: a summary without its description and search
+ * vocabulary, and without showcase fields that repeat the entry's own. Cards
+ * show the tagline; the description is only searched, and it loads with the
+ * rest of the vocabulary in the search index. `expandSummaries` restores the
+ * shape on the client.
+ */
+export type CompactRecipeSummary = Omit<RecipeSummary, "description" | "showcase" | "searchTerms" | "setup"> & { showcase?: Partial<Showcase> }
+
+export function compactSummaries(recipes: RecipeSummary[]): CompactRecipeSummary[] {
+  return recipes.map(({ searchTerms: _terms, description: _description, setup: _setup, showcase, ...summary }) => {
+    const { contentUpdatedAt: _content, ...recipe } = summary as typeof summary & { contentUpdatedAt?: string }
+    if (!showcase) return recipe
+    const { slug: _slug, thumbnailSource: _source, summary: _summary, title, compactSummary, thumbnail, thumbnailAlt, demoNote, labels, searchTerms, ...media } = showcase
+    return { ...recipe, showcase: {
+      ...media,
+      ...(title !== recipe.title ? { title } : {}),
+      ...(compactSummary !== undefined && compactSummary !== recipe.tagline ? { compactSummary } : {}),
+      ...(thumbnail ? { thumbnail } : {}), ...(thumbnailAlt !== recipe.title ? { thumbnailAlt } : {}), ...(demoNote ? { demoNote } : {}),
+      ...(labels.length ? { labels } : {}), ...(searchTerms.length ? { searchTerms } : {}),
+    } }
+  })
+}
+
+export function expandSummaries(recipes: CompactRecipeSummary[]): RecipeSummary[] {
+  return recipes.map(({ showcase, ...recipe }) => ({ ...recipe, description: "", ...(showcase ? { showcase: {
+    slug: recipe.slug, title: recipe.title, summary: "", thumbnail: "", thumbnailAlt: recipe.title,
+    thumbnailSource: "", demoNote: "", labels: [], searchTerms: [], ...showcase,
+  } } : {}) }))
+}
+
 // Keep shared URLs from the retired shortcut bar working. New refinements use
 // metadata facets; legacy conditions remain visible as removable result chips.
 export const legacyTopics = [
@@ -290,10 +321,41 @@ export function catalogMode(params: URLSearchParams): "browse" | "search" {
 
 export const BROWSE_ROW_LIMIT = 12
 export const BROWSE_RANK_LIMIT = 10
-/** Categories the hub presents as a static index band instead of a scrolling row. */
+/** Categories the hub presents as the static Start building strip instead of a scrolling row. */
 export const starterCategories: readonly string[] = ["sdk-quickstarts", "model-starters"]
+// Start building: one tile per SDK platform and per model provider, in this order.
+const starterPlatforms = ["JavaScript", "TypeScript", "iOS", "Android", "Flutter", "React Native", "Python", "Go", "C#", "Rust", "visionOS"]
+const starterProviders = [
+  { label: "OpenAI", capability: "OpenAI GPT Live" },
+  { label: "Gemini", capability: "Gemini" },
+  { label: "Soniox", capability: "Soniox" },
+  { label: "Fish Audio", capability: "Fish Audio" },
+]
+/**
+ * The Start building strip. A platform tile exists for every platform that
+ * leads an SDK quickstart; it counts every quickstart listing that platform,
+ * and names the entry when there is only one. Provider tiles count the model
+ * starters built on that provider and list the languages they come in.
+ */
+export function starterTiles(recipes: RecipeSummary[]) {
+  const sdks = recipes.filter(recipe => recipe.category === "sdk-quickstarts"), models = recipes.filter(recipe => recipe.category === "model-starters")
+  const rank = (platform: string) => (starterPlatforms.indexOf(platform) + 1) || starterPlatforms.length + 1
+  const leading = [...new Set(sdks.flatMap(recipe => recipe.platforms.slice(0, 1)))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
+  return {
+    platforms: leading.map(platform => {
+      const entries = sdks.filter(recipe => recipe.platforms.includes(platform))
+      return { platform, count: entries.length, ...(entries.length === 1 ? { entry: { slug: entries[0].slug, title: entries[0].title } } : {}) }
+    }),
+    providers: starterProviders.map(provider => {
+      const entries = models.filter(recipe => recipe.capabilities.includes(provider.capability))
+      return { ...provider, count: entries.length, platforms: [...new Set(entries.flatMap(recipe => recipe.platforms.slice(0, 1)))] }
+    }).filter(provider => provider.count),
+  }
+}
+
 export function browseRows(recipes: RecipeSummary[]) {
   return {
+    starters: starterTiles(recipes),
     recent: discoverRecipes(recipes, { ...defaultFilters, sort: "updated" }).slice(0, BROWSE_ROW_LIMIT),
     featured: recipes.filter(recipe => recipe.recommendedOrder !== undefined).sort((a, b) => a.recommendedOrder! - b.recommendedOrder!),
     // The Popular Use Cases collection in its curated order.

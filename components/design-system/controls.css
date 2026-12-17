@@ -97,6 +97,8 @@
       color var(--motion-control),border-color var(--motion-control);
   }
   .ag-control-sm { font-size: 13px; }
+  /* Medium: the main actions of a hero or band. */
+  .ag-button.ag-control-md:not(.ag-icon-button) { padding-inline: 16px; }
   .ag-control-menu { --control-size: 46px; width: 100%; justify-content: space-between; }
   .ag-control-resource { --control-size: 36px; }
   .ag-button[data-progress] > .basic-button-content { opacity: 0; }
@@ -133,6 +135,14 @@
   .ag-shelf-viewport::-webkit-scrollbar { display: none; }
   .ag-shelf-item { display: flex; flex: 0 0 calc((100% - var(--shelf-gap) * (var(--shelf-visible) - 1)) / var(--shelf-visible)); min-width: 0; scroll-snap-align: start; }
   .ag-shelf-item > * { flex: 1; min-width: 0; }
+  .ag-shelf-item[data-clone] { transition: opacity var(--motion-control); }
+  /* A looping row opens flush: copies before the first item wait for the visitor. */
+  .ag-shelf[data-looping]:not([data-moved]) .ag-shelf-item[data-clone=before] { opacity: 0; visibility: hidden; }
+  .ag-shelf[data-looping]:not([data-moved]) .ag-shelf-viewport { --shelf-mask-start: #000; }
+  /* Page markers: one short bar per step of whole items. */
+  .ag-shelf-pages { display: flex; align-items: center; gap: 4px; margin-inline-end: var(--shelf-pages-gap,8px); }
+  .ag-shelf-pages > span { width: 14px; height: 2px; border-radius: 999px; background: color-mix(in srgb,var(--foreground) 22%,transparent); transition: background var(--motion-control); }
+  .ag-shelf-pages > span[data-current] { background: var(--foreground); }
   /* Spotlight: one visitor-chosen item. Page CSS lays out the stage and sets
      --spotlight-columns for the thumbnail picker. */
   .ag-spotlight { --spotlight-columns: 6; min-width: 0; }
@@ -146,6 +156,25 @@
   .ag-spotlight-thumb:focus-visible { opacity: 1; }
   .ag-spotlight-thumb:active { opacity: 1; }
   @media (hover:hover) and (pointer:fine) { .ag-spotlight-thumb:hover { opacity: 1; } }
+  /* Progress: one thin segment per item. In a rotating spotlight the selected
+     segment fills over --spotlight-interval and is the rotation's clock. */
+  .ag-spotlight-progress { display: flex; flex: 1; gap: 6px; min-width: 0; list-style: none; }
+  .ag-spotlight-progress > li { display: flex; flex: 1; min-width: 0; }
+  .ag-spotlight-segment { display: flex; flex: 1; align-items: center; min-width: 0; height: var(--control-sm); border-radius: 2px; cursor: pointer; }
+  .ag-spotlight-segment:focus-visible { outline: var(--focus-width) solid var(--ring); outline-offset: 0; }
+  .ag-spotlight-segment__track { position: relative; display: block; width: 100%; height: 3px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb,var(--foreground) 26%,transparent); transition: background var(--motion-control); }
+  .ag-spotlight-segment__fill { position: absolute; inset: 0; border-radius: inherit; background: var(--foreground); }
+  .ag-spotlight[data-rotates] .ag-spotlight-segment__fill { transform-origin: left center; animation: ag-spotlight-fill var(--spotlight-interval,6s) linear both paused; }
+  .ag-spotlight[data-running] .ag-spotlight-segment__fill { animation-play-state: running; }
+  @media (hover:hover) and (pointer:fine) { .ag-spotlight-segment:hover .ag-spotlight-segment__track { background: color-mix(in srgb,var(--foreground) 52%,transparent); } }
+  .ag-spotlight-next { cursor: pointer; }
+  .ag-spotlight-next:focus-visible { outline: var(--focus-width) solid var(--ring); outline-offset: var(--focus-offset); }
+  /* Pointer light: a surface marked data-glow carries the mouse position. */
+  [data-glow] { --glow-x: 50%; --glow-y: 50%; }
+  .ag-glow { position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--motion-surface); background: radial-gradient(var(--glow-size,280px) circle at var(--glow-x) var(--glow-y),color-mix(in srgb,var(--glow-color,var(--signal-text)) 14%,transparent),transparent 70%); }
+  .ag-glow[data-edge] { padding: 1px; background: radial-gradient(var(--glow-size,240px) circle at var(--glow-x) var(--glow-y),var(--glow-color,var(--signal-text)),transparent 72%); -webkit-mask: linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); }
+  .ag-button-primary[data-glow] { --control-hover-fill: radial-gradient(88px circle at var(--glow-x) var(--glow-y),color-mix(in srgb,#fff 34%,var(--signal-text)),var(--signal-text) 100%); }
+  @media (hover:hover) and (pointer:fine) { [data-glow]:hover > .ag-glow { opacity: 1; } }
   /* Overlaid previous/next: a row-height target with a Liquid Glass face centred
      on the items' media (--shelf-caption is the text height beneath it). */
   .ag-shelf-arrow { position: absolute; top: 0; bottom: 0; z-index: 1; display: none; align-items: center; justify-content: center; width: clamp(56px,var(--shelf-inset),88px); padding: 0 0 var(--shelf-caption); border-radius: var(--radius); color: #fcf9f8; cursor: pointer; opacity: 0; }
@@ -370,6 +399,7 @@
   .ag-button-arrow > svg:last-child { visibility: hidden; }
 }
 }
+@keyframes ag-spotlight-fill { from { transform: scaleX(0); } }
 @keyframes ag-check-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 @keyframes ag-content-reveal { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ag-content-exit { to { opacity: 0; } }
@@ -400,4 +430,6 @@
   .ag-toolbar { gap: 8px; }
   /* Touch and narrow layouts swipe the row; its faded edge shows there is more. */
   .ag-shelf-arrow { display: none; }
+  .ag-spotlight-segment { height: 46px; }
 }
+@media (max-width: 640px) { .ag-shelf-pages { display: none; } }

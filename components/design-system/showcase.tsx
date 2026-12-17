@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useState } from "react"
 import { useIsMobile } from "@/hooks/use-mobile"
-import { ArrowDownWideNarrow, ChevronDown, Grid2X2, List, Search, SlidersHorizontal } from "lucide-react"
+import { ArrowDownWideNarrow, BookOpen, ChevronDown, Grid2X2, List, MonitorPlay, Play, Search, SlidersHorizontal } from "lucide-react"
 import { RecipeDocument } from "@/components/recipe-document"
 import { RecipeCard } from "@/components/recipe-card"
 import type { RecipeSummary } from "@/lib/recipe-discovery"
@@ -30,8 +30,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SelectionIndicator } from "@/components/ui/selection-indicator"
 import { Separator } from "@/components/ui/separator"
-import { Shelf, ShelfActions, ShelfHeader, ShelfHeading, ShelfItem, ShelfViewport } from "@/components/ui/shelf"
-import { Spotlight, SpotlightControls, SpotlightPicker, SpotlightPickerItem } from "@/components/ui/spotlight"
+import { Shelf, ShelfActions, ShelfHeader, ShelfHeading, ShelfItem, ShelfPages, ShelfViewport } from "@/components/ui/shelf"
+import { Spotlight, SpotlightControls, SpotlightPicker, SpotlightPickerItem, SpotlightPlayPause, SpotlightProgress } from "@/components/ui/spotlight"
+import { glowPointer } from "@/components/ui/glow"
 import { RecipeTile } from "@/components/recipe-tile"
 import { RecipeGeneratedCover } from "@/components/recipe-generated-cover"
 import { Sheet, SheetBody, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -50,6 +51,15 @@ function SpotlightReference({ entries }: { entries: RecipeSummary[] }) {
   </Spotlight>
 }
 
+function RotatingSpotlightReference({ entries }: { entries: RecipeSummary[] }) {
+  const [index, setIndex] = useState(0)
+  const items = [...entries, ...entries].slice(0, 6)
+  return <Spotlight className="ds-spotlight ag-dark-scope ds-dark-scope" data-reference="spotlight-rotating" index={index} count={items.length} onIndexChange={setIndex} rotate={5500} aria-roledescription="carousel" aria-label="Example rotating spotlight">
+    <span className="ds-caption">{items[index]?.title} · {index + 1} / {items.length}</span>
+    <div className="ds-spotlight__bar"><SpotlightControls previousLabel="Previous example" nextLabel="Next example" /><SpotlightPlayPause pauseLabel="Pause rotation" playLabel="Resume rotation" /><SpotlightProgress aria-label="Example items" label={position => `Show ${items[position].title}`} /></div>
+  </Spotlight>
+}
+
 export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSummary[] }) {
   const mobile = useIsMobile()
   const openPrivacy = usePrivacySettings()
@@ -57,7 +67,7 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
   const [view, setView] = useState("grid")
   const [recovered, setRecovered] = useState(false)
   const [includeVideo, setIncludeVideo] = useState(false)
-  return <div className="shell ds-reference">
+  return <div className="shell ds-reference" onPointerMove={glowPointer}>
     <header><p className="ds-caption">Development reference</p><h1>Recipes design system</h1><p>Shared components, real states, and reusable compositions. Appearance follows your system.</p></header>
 
     <section aria-labelledby="ds-controls"><h2 id="ds-controls">Controls</h2><p className="ds-caption">32px controls · 13px regular labels · 16px icons · 6px corners · 46px touch targets</p>
@@ -78,9 +88,9 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
       <div className="showcase-grid" data-reference="recipe-cards">{cardExamples.map(recipe => <RecipeCard key={recipe.slug} recipe={recipe} />)}</div>
     </section>
 
-    <section aria-labelledby="ds-shelf"><h2 id="ds-shelf">Shelf rows</h2><p>One row that only the visitor scrolls: touch, trackpad, keyboard focus, or the overlaid previous/next actions. Each clipped edge fades. The actions are row-height targets with a Liquid Glass face, shown on fine-pointer hover or keyboard focus. With <code>loop</code> the row wraps in both directions: copies of the items sit on either side, hidden from assistive technology and the tab order, and the position recentres while the row rests. A bounded row hides the matching action from pointers at an end and keeps it focusable. A row that fits has neither fade nor actions and does not loop; phones and coarse pointers swipe. Nothing moves on its own, and reduced motion scrolls instantly.</p>
+    <section aria-labelledby="ds-shelf"><h2 id="ds-shelf">Shelf rows</h2><p>One row that only the visitor scrolls: touch, trackpad, keyboard focus, or the overlaid previous/next actions. Each clipped edge fades. The actions are row-height targets with a Liquid Glass face, shown on fine-pointer hover or keyboard focus. With <code>loop</code> the row wraps in both directions: copies of the items sit on either side, hidden from assistive technology and the tab order, and the position recentres while the row rests. A looping row opens flush with its first item: the copies before it stay invisible until the visitor moves the row. <code>ShelfPages</code> adds decorative page markers to the header, one bar per step of whole items. A bounded row hides the matching action from pointers at an end and keeps it focusable. A row that fits has neither fade nor actions and does not loop; phones and coarse pointers swipe. A row never moves on its own, and reduced motion scrolls instantly. Covers carry the pointer light: a thin ring follows the mouse along the cover edge.</p>
       <Shelf loop className="ds-shelf" data-reference="shelf-loop" aria-labelledby="ds-shelf-loop">
-        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-loop">A looping row</h3><p className="ds-caption">Previous and next never reach an end; Tab visits each item once.</p></ShelfHeading><ShelfActions><Button variant="outline" size="sm">See all</Button></ShelfActions></ShelfHeader>
+        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-loop">A looping row</h3><p className="ds-caption">Previous and next never reach an end; Tab visits each item once.</p></ShelfHeading><ShelfActions><ShelfPages /><Button variant="outline" size="sm">See all</Button></ShelfActions></ShelfHeader>
         <ShelfViewport previousLabel="Previous in looping row" nextLabel="Next in looping row">{[...cardExamples, ...cardExamples].map((recipe, index) => <ShelfItem key={index}><RecipeTile recipe={recipe} /></ShelfItem>)}</ShelfViewport>
       </Shelf>
       <Shelf className="ds-shelf" data-reference="shelf" aria-labelledby="ds-shelf-scrolling">
@@ -93,8 +103,9 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
       </Shelf>
     </section>
 
-    <section aria-labelledby="ds-spotlight"><h2 id="ds-spotlight">Spotlight</h2><p>One featured item at a time. The thumbnail picker and the optional previous/next pair change the selection; nothing advances on its own and the pair stops at either end while staying focusable. The selected thumbnail is fully opaque with a foreground edge; the others are dimmed until hover or focus. The homepage hero uses the picker alone, as a filmstrip, inside <code>ag-dark-scope</code>: fixed dark tokens for media-like surfaces, shown beside it with 44px <code>lg</code> actions.</p>
-      <div className="ag-dark-scope ds-dark-scope" data-reference="dark-scope"><Button size="lg">Watch video</Button><Button size="lg" variant="outline">Try demo</Button><Button size="lg" variant="outline">Read recipe</Button></div>
+    <section aria-labelledby="ds-spotlight"><h2 id="ds-spotlight">Spotlight</h2><p>One featured item at a time. With <code>rotate</code> it is a rotating carousel that wraps: the selected <code>SpotlightProgress</code> segment fills over the interval and the next item follows. The clock holds on mouse hover, on keyboard focus inside, while the page is hidden or the spotlight is mostly off screen, and after <code>SpotlightPlayPause</code> is pressed; with reduced motion nothing rotates and the pause control is absent. Segments, previous/next and a horizontal swipe choose directly. The homepage hero uses it inside <code>ag-dark-scope</code>: fixed dark tokens for media-like surfaces, shown here with 40px <code>md</code> actions; the primary action carries the pointer light. Without <code>rotate</code> the thumbnail picker and the previous/next pair change the selection and stop at either end while staying focusable.</p>
+      <div className="ag-dark-scope ds-dark-scope" data-reference="dark-scope"><Button size="md" data-glow><Play aria-hidden="true" />Watch video</Button><Button size="md" variant="outline"><MonitorPlay aria-hidden="true" />Try demo</Button><Button size="md" variant="outline"><BookOpen aria-hidden="true" />View recipe</Button></div>
+      <RotatingSpotlightReference entries={cardExamples} />
       <SpotlightReference entries={cardExamples} />
     </section>
 

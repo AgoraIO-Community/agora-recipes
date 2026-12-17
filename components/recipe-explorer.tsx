@@ -7,7 +7,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { ArrowDownWideNarrow, ArrowLeft, Grid2X2, List, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react"
 import { CatalogSearch } from "@/components/catalog-search"
 import { RecipeCard } from "@/components/recipe-card"
-import { BrowseHero, BrowseRowList, browseRowId, jumpToBrowseRow, type HubCollections } from "@/components/catalog-browse"
+import { BrowseHero, BrowseRowList, browseRowId, jumpToBrowseRow, type DirectoryTarget, type HubCollections } from "@/components/catalog-browse"
+import { glowPointer } from "@/components/ui/glow"
+import { markCoverTransition, restoreCoverTransition } from "@/hooks/use-cover-transition"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SelectionIndicator } from "@/components/ui/selection-indicator"
@@ -26,7 +28,8 @@ import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { catalogPositionKey, pushCatalogSearch, rememberCatalogPosition, replaceCatalogSearch, useCatalogSearch } from "@/hooks/use-catalog-location"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { useGuideSearch } from "@/hooks/use-guide-search"
-import { CATALOG_BATCH_SIZE, browseRows, catalogMode, catalogVisibleCount, defaultFilters, discoverRecipes, legacyTopics, productAreas, readDiscoveryFilters, writeDiscoveryFilters, type DiscoveryFilters, type RecipeSummary } from "@/lib/recipe-discovery"
+import { CATALOG_BATCH_SIZE, browseRows, catalogMode, catalogVisibleCount, defaultFilters, discoverRecipes, expandSummaries, legacyTopics, productAreas, readDiscoveryFilters, writeDiscoveryFilters, type CompactRecipeSummary, type DiscoveryFilters, type RecipeSummary } from "@/lib/recipe-discovery"
+import { withSearchIndex } from "@/lib/search-documents"
 import { categories } from "@/lib/categories.mjs"
 import { basicSearchTerm, basicSearchVocabulary } from "@/lib/basic-analytics"
 
@@ -104,8 +107,9 @@ function FilterFacet({ label, facet, options, recipes, filters, onChange, initia
   </Disclosure>
 }
 
-export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topicSlug, collections }: { recipes: RecipeSummary[]; embedded?: boolean; topicSlug?: string; collections?: HubCollections }) {
-  const { t, locale } = useI18n()
+export function RecipeExplorer({ recipes: shipped, embedded = false, topicSlug, collections }: { recipes: CompactRecipeSummary[]; embedded?: boolean; topicSlug?: string; collections?: HubCollections }) {
+  const { t } = useI18n()
+  const catalogRecipes = useMemo(() => expandSummaries(shipped), [shipped])
   const capture = useAnalytics()
   const analyticsActive = useAnalyticsActive()
   const captureBasic = useBasicAnalytics()
@@ -128,7 +132,9 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
   const [composing, setComposing] = useState(false)
   const queryTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const guides = useGuideSearch(query)
-  const recipes = useMemo(() => guides.documents ? catalogRecipes.map(recipe => ({ ...recipe, guideSearchText: guides.documents![recipe.slug] })) : catalogRecipes, [catalogRecipes, guides.documents])
+  // Guide text and the multilingual vocabulary arrive with the search index;
+  // until then a query ranks on the fields every summary carries.
+  const recipes = useMemo(() => withSearchIndex(catalogRecipes, guides.index), [catalogRecipes, guides.index])
   const searching = composing || query !== filters.query || Boolean(filters.query.trim()) && guides.status !== "ready" && guides.status !== "error"
   const [advanced, setAdvanced] = useState(false)
   const barRef = useRef<HTMLDivElement>(null)
@@ -202,6 +208,10 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
     observer.observe(target)
     return () => observer.disconnect()
   }, [hasMore, visibleCount, filtered.length, searching, capture, topicSlug])
+
+  // Returning from a recipe: its preview morphs back into the cover it came from.
+  const catalog = useRef<HTMLElement>(null)
+  useLayoutEffect(() => { if (catalog.current) restoreCoverTransition(catalog.current) }, [])
 
   useCatalogMotion(resultsRef, search, filters.query)
   const commitQuery = useCallback((value: string) => {
@@ -290,9 +300,8 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
     replaceCatalogSearch(nextParams)
   }
   // Row and directory links are navigations: Back returns to the previous view.
-  type DirectoryTarget = { category?: string; sort?: "updated" }
-  function directoryParams({ category, sort }: DirectoryTarget = {}) {
-    const next = writeDiscoveryFilters({ ...defaultFilters, category: category ?? "all", sort: sort ?? defaultFilters.sort }, params)
+  function directoryParams({ category, sort, platform, capability }: DirectoryTarget = {}) {
+    const next = writeDiscoveryFilters({ ...defaultFilters, category: category ?? "all", sort: sort ?? defaultFilters.sort, platforms: platform ? [platform] : [], capabilities: capability ? [capability] : [] }, params)
     next.delete("all")
     if (category || sort) next.delete("loaded")
     else next.set("loaded", String(CATALOG_BATCH_SIZE))
@@ -300,7 +309,7 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
   }
   function openDirectory(target: DirectoryTarget = {}) {
     rememberCatalogPosition()
-    if (target.category) capture("catalog_action", { action: "filter", placement: "catalog", result_count: recipes.filter(recipe => recipe.category === target.category).length })
+    if (target.category) capture("catalog_action", { action: "filter", placement: "catalog", result_count: discoverRecipes(recipes, readDiscoveryFilters(directoryParams(target))).length })
     else if (target.sort) capture("catalog_action", { action: "sort", placement: "catalog", result_count: recipes.length })
     transition.current = "focus-results"
     pushCatalogSearch(directoryParams(target))
@@ -340,6 +349,8 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
     const slug = link.closest<HTMLElement>("[data-recipe-slug]")?.dataset.recipeSlug
     if (!slug || url.origin !== window.location.origin || !url.pathname.endsWith(`/recipes/${slug}`)) return
     rememberCatalogPosition()
+    // The opened cover morphs into the recipe page's preview.
+    if (event.type === "click" && plainClick(event)) markCoverTransition(link.closest<HTMLElement>("[data-recipe-slug]")!, slug)
     if (searching || !filters.query.trim()) return
     captureBasicSearch()
     if (!analyticsActive) return
@@ -361,7 +372,7 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
     ...(filters.previewOnly ? [{ key: "demo", label: t("Has a demo"), next: { ...filters, previewOnly: false } }] : []),
   ]
 
-  return <section id="recipes" className={embedded ? "catalog catalog--embedded" : "catalog"} data-mode={browsing ? "browse" : undefined} aria-label={embedded ? t("Collection entries") : undefined} aria-labelledby={embedded ? undefined : "recipes-heading"} onClickCapture={captureNavigation} onAuxClickCapture={captureNavigation}>
+  return <section ref={catalog} id="recipes" onPointerMove={glowPointer} className={embedded ? "catalog catalog--embedded" : "catalog"} data-mode={browsing ? "browse" : undefined} aria-label={embedded ? t("Collection entries") : undefined} aria-labelledby={embedded ? undefined : "recipes-heading"} onClickCapture={captureNavigation} onAuxClickCapture={captureNavigation}>
     <div ref={mastheadRef} className="shell catalog-masthead">
       {!embedded && <h1 id="recipes-heading" ref={mastheadHeading} tabIndex={-1}>{t("Explore projects and recipes.")}</h1>}
       {!embedded && <p>{t("Voice AI and real-time apps, with working code.")}</p>}

@@ -16,7 +16,7 @@ import { IconButton } from "@/components/ui/icon-button"
 import { ButtonGroup } from "@/components/ui/button-group"
 import type { RecipeSummary } from "@/lib/recipe-discovery"
 
-export function RecipeVideoDialog({ recipe, children, detailHref }: { recipe: RecipeSummary; children: ReactNode; detailHref?: string }) {
+export function RecipeVideoDialog({ recipe, children, detailHref, onOpenChange }: { recipe: RecipeSummary; children: ReactNode; detailHref?: string; onOpenChange?: (open: boolean) => void }) {
   const { t, locale } = useI18n()
   const source = new URLSearchParams(useCatalogSearch()).get("returnTo")
   const defaultHref = localePath(`/recipes/${recipe.slug}`, locale) + (source ? `?returnTo=${encodeURIComponent(catalogReturnPath(source, locale))}` : "")
@@ -34,7 +34,7 @@ export function RecipeVideoDialog({ recipe, children, detailHref }: { recipe: Re
   if (!media?.videoUrl) return children
 
   return (
-    <Dialog open={open} onOpenChange={(next) => { setOpen(next); if (next) { setFailed(false); played.current = false } }}>
+    <Dialog open={open} onOpenChange={(next) => { setOpen(next); onOpenChange?.(next); if (next) { setFailed(false); played.current = false } }}>
       {children}
       <DialogContent data-recipe-slug={recipe.slug} className="video-preview sm:max-w-5xl">
         <DialogHeader>
@@ -51,7 +51,7 @@ export function RecipeVideoDialog({ recipe, children, detailHref }: { recipe: Re
         <DialogFooter className="video-preview__footer">
           <ButtonGroup className="video-preview__actions" aria-label={t("Available materials")}>
             {recipe.demoUrl && <IconButton asChild variant="outline" label={t("Try live demo")}><AttributionLink href={recipe.demoUrl} data-material="demo" data-placement="player" {...demoLinkProps}><MonitorPlay aria-hidden="true" /></AttributionLink></IconButton>}
-            <IconButton asChild variant="outline" label={t(recipe.recipeUrl ? "Read recipe" : "View project")}><a href={detailHref ?? defaultHref}><BookOpen aria-hidden="true" /></a></IconButton>
+            <IconButton asChild variant="outline" label={t(recipe.recipeUrl ? "View recipe" : "View project")}><a href={detailHref ?? defaultHref}><BookOpen aria-hidden="true" /></a></IconButton>
             <IconButton asChild variant="outline" label={t("Original video")}><a href={media.videoUrl} data-material="video_original" data-placement="player" target="_blank" rel="noreferrer"><ExternalLink aria-hidden="true" /></a></IconButton>
           </ButtonGroup>
         </DialogFooter>

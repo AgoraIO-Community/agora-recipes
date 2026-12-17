@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
-  experimental: { globalNotFound: true },
+  experimental: { globalNotFound: true, viewTransition: true },
   async redirects() {
     return [
       // Retired Top 10 URLs go straight to Popular Use Cases without a second hop.

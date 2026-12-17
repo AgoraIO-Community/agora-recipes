@@ -99,7 +99,7 @@
     "Original video": "原始視頻",
     "Loading video…": "正在載入影片…",
     "Try again": "重試",
-    "Read recipe": "閱讀 Recipe",
+    "View recipe": "查看 Recipe",
     "Back to recipes": "返回內容列表",
     "Back to results": "返回篩選結果",
     "Recipe not found": "未找到內容",
@@ -576,7 +576,10 @@
     "Categories": "分類",
     "Live demos": "線上示範",
     "Videos": "影片",
-    "More collections": "更多合輯"
+    "More collections": "更多合輯",
+    "Pause rotation": "暫停輪播",
+    "Resume rotation": "繼續輪播",
+    "Up next": "接下來"
   },
   "entries": {
     "ag-iot-ios-app": {

@@ -6,8 +6,12 @@ import { cn } from "@/lib/utils"
 import { GlassSurface } from "@/components/design-system/glass-surface"
 
 type Edges = { start: boolean; end: boolean; measured?: boolean }
-type ShelfState = { viewport: RefObject<HTMLUListElement | null>; edges: Edges; looping: boolean; step: (direction: -1 | 1) => void }
+type Pages = { count: number; current: number }
+type ShelfState = { viewport: RefObject<HTMLUListElement | null>; edges: Edges; looping: boolean; pages: Pages; step: (direction: -1 | 1) => void }
 const ShelfContext = createContext<ShelfState | null>(null)
+// The gutter the row bleeds through. Its padding resolves to pixels; the matching
+// scroll padding may stay a percentage expression.
+const insetOf = (element: HTMLElement) => Number.parseFloat(getComputedStyle(element).paddingInlineStart) || 0
 const motion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" as const : "smooth" as const
 
 function useShelf() {
@@ -22,16 +26,24 @@ function useShelf() {
  *
  * `loop` wraps the row: once it nears the page, a copy of the items is added on
  * each side and the scroll position is recentred by one set width while the row
- * is at rest, so swiping or stepping never reaches an end. The copies are
- * hidden from assistive technology and the tab order; they stay clickable,
- * because the seam between the last and first item is always on screen
- * somewhere. A row whose items fit does not loop.
+ * is at rest, so swiping or stepping never reaches an end. The row opens flush:
+ * the copies before the first item stay invisible until the visitor moves the
+ * row, so nothing peeks in at its start. The copies are hidden from assistive
+ * technology and the tab order; they stay clickable, because the seam between
+ * the last and first item is always on screen somewhere. A row whose items fit
+ * does not loop.
  */
 function Shelf({ className, loop = false, ...props }: ComponentProps<"section"> & { loop?: boolean }) {
   const viewport = useRef<HTMLUListElement>(null)
   const [edges, setEdges] = useState<Edges>({ start: true, end: false })
   const [looping, setLooping] = useState(false)
+  const [moved, setMoved] = useState(false)
+  const [pages, setPages] = useState<Pages>({ count: 1, current: 0 })
   const live = useRef(false)
+  // Where the looping row first rests: its first item at the start.
+  const home = useRef(0)
+  // Scroll position before the copies arrived.
+  const before = useRef(0)
   const pending = useRef<number | null>(null)
 
   // Width of one set of items: the distance between an item and its copy.
@@ -54,11 +66,27 @@ function Shelf({ className, loop = false, ...props }: ComponentProps<"section"> 
     const element = viewport.current
     if (!element) return
     let idle: ReturnType<typeof setTimeout> | undefined, touching = false, engaged = false
+    // Pages: how many steps of whole items the row holds, and which one leads.
+    const paginate = () => {
+      const first = element.querySelector<HTMLElement>(":scope > :not([data-clone])"), second = first?.nextElementSibling as HTMLElement | null
+      const total = element.querySelectorAll(":scope > :not([data-clone])").length
+      if (!first || !total) return
+      const inset = insetOf(element)
+      const width = first.offsetWidth, pitch = second ? Math.abs(second.offsetLeft - first.offsetLeft) || width : width
+      const fit = Math.max(1, Math.floor((element.clientWidth - 2 * inset + pitch - width) / pitch))
+      const count = Math.ceil(total / fit)
+      const lead = Math.round((Math.abs(element.scrollLeft) - (first.offsetLeft - element.offsetLeft - inset)) / pitch)
+      const item = live.current ? (lead % total + total) % total : Math.min(total - 1, Math.max(0, lead))
+      const ended = !live.current && Math.abs(element.scrollLeft) >= element.scrollWidth - element.clientWidth - 1
+      const current = ended ? count - 1 : Math.min(count - 1, Math.floor(item / fit))
+      setPages(value => value.count === count && value.current === current ? value : { count, current })
+    }
     const measure = () => {
+      paginate()
       if (live.current) {
         // Widened until the items fit: the copies would repeat on screen.
         const set = period()
-        if (set && set <= element.clientWidth - 2 * (Number.parseFloat(getComputedStyle(element).scrollPaddingInlineStart) || 0)) setLooping(false)
+        if (set && set <= element.clientWidth - 2 * (insetOf(element))) setLooping(false)
         setEdges(current => current.measured && !current.start && !current.end ? current : { start: false, end: false, measured: true })
         return
       }
@@ -77,7 +105,9 @@ function Shelf({ className, loop = false, ...props }: ComponentProps<"section"> 
     }
     const scrolled = () => {
       measure()
-      if (!live.current) return
+      if (!live.current) { before.current = element.scrollLeft; return }
+      // The copies before the first item appear once the visitor moves the row.
+      if (Math.abs(element.scrollLeft - home.current) > 2) setMoved(true)
       // Copies share their images with the originals; load every copy once the
       // row moves so recentring never lands on an unloaded image.
       if (!engaged) { engaged = true; for (const image of element.querySelectorAll<HTMLImageElement>("img[loading=lazy]")) image.loading = "eager" }
@@ -96,7 +126,7 @@ function Shelf({ className, loop = false, ...props }: ComponentProps<"section"> 
       const target = event.target as HTMLElement
       const item = target.closest<HTMLElement>("[data-slot=shelf-item]")
       if (!item || !target.matches(":focus-visible")) return
-      const inset = Number.parseFloat(getComputedStyle(element).scrollPaddingInlineStart) || 0
+      const inset = insetOf(element)
       const frame = element.getBoundingClientRect(), box = item.getBoundingClientRect()
       if (box.left >= frame.left + inset - 1 && box.right <= frame.right - inset + 1) return
       item.scrollIntoView({ inline: "start", block: "nearest", behavior: motion() })
@@ -111,7 +141,7 @@ function Shelf({ className, loop = false, ...props }: ComponentProps<"section"> 
     // Copies mount as the row nears the page, before a visitor can reach it.
     const near = loop && "IntersectionObserver" in window ? new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting) || live.current) return
-      const inset = Number.parseFloat(getComputedStyle(element).scrollPaddingInlineStart) || 0
+      const inset = insetOf(element)
       if (getComputedStyle(element).direction !== "rtl" && element.scrollWidth - inset > element.clientWidth + 1) setLooping(true)
     }, { rootMargin: "100% 0px" }) : undefined
     near?.observe(element)
@@ -122,21 +152,23 @@ function Shelf({ className, loop = false, ...props }: ComponentProps<"section"> 
     }
   }, [loop, period, recentre])
 
-  // The copies arrive before paint: shift by one set so the same items stay in view.
+  // The copies arrive before paint: move by one set so the same items stay in view.
   useLayoutEffect(() => {
     const element = viewport.current
     if (!element) return
     live.current = looping
     pending.current = null
-    if (looping) element.scrollLeft += period()
+    // Set rather than add: a browser that anchors scrolling has already moved it.
+    if (looping) { home.current = period(); element.scrollLeft = before.current + home.current }
     else element.scrollLeft = 0
+    setMoved(false)
   }, [looping, period])
 
   const step = useCallback((direction: -1 | 1) => {
     const element = viewport.current
     if (!element) return
     const style = getComputedStyle(element)
-    const page = element.clientWidth - 2 * (Number.parseFloat(style.scrollPaddingInlineStart) || 0)
+    const page = element.clientWidth - 2 * insetOf(element)
     // Advance by the items that fit whole, so a clipped item is next to lead the row.
     const first = element.querySelector<HTMLElement>(":scope > :not([data-clone])"), second = first?.nextElementSibling as HTMLElement | null
     const width = first?.offsetWidth || page
@@ -146,6 +178,7 @@ function Shelf({ className, loop = false, ...props }: ComponentProps<"section"> 
       element.scrollBy({ left: distance * (style.direction === "rtl" ? -1 : 1), behavior: motion() })
       return
     }
+    setMoved(true)
     // Finish a step still in flight, then move to the equivalent position that
     // has room for this one.
     const set = period(), end = element.scrollWidth - element.clientWidth
@@ -157,9 +190,9 @@ function Shelf({ className, loop = false, ...props }: ComponentProps<"section"> 
     element.scrollTo({ left: pending.current, behavior: motion() })
   }, [period])
 
-  const state = useMemo(() => ({ viewport, edges, looping, step }), [edges, looping, step])
+  const state = useMemo(() => ({ viewport, edges, looping, pages, step }), [edges, looping, pages, step])
   return <ShelfContext.Provider value={state}>
-    <section data-slot="shelf" data-scrollable={!(edges.start && edges.end)} data-looping={looping || undefined} className={cn("ag-shelf", className)} {...props} />
+    <section data-slot="shelf" data-scrollable={!(edges.start && edges.end)} data-looping={looping || undefined} data-moved={looping && moved || undefined} className={cn("ag-shelf", className)} {...props} />
   </ShelfContext.Provider>
 }
 
@@ -173,6 +206,20 @@ function ShelfHeading({ className, ...props }: ComponentProps<"div">) {
 
 function ShelfActions({ className, ...props }: ComponentProps<"div">) {
   return <div data-slot="shelf-actions" className={cn("ag-shelf-actions", className)} {...props} />
+}
+
+/**
+ * Quiet page markers for the row header: one short bar per step of whole
+ * items, the current one lit. They follow scrolling, swiping and the
+ * previous/next actions, and wrap with a looping row. Decorative: the list
+ * already gives assistive technology its position. Absent when the items fit.
+ */
+function ShelfPages({ className }: { className?: string }) {
+  const { pages, edges } = useShelf()
+  if (!edges.measured || edges.start && edges.end || pages.count < 2) return null
+  return <span data-slot="shelf-pages" className={cn("ag-shelf-pages", className)} aria-hidden="true">
+    {Array.from({ length: pages.count }, (_, page) => <span key={page} data-current={page === pages.current || undefined} />)}
+  </span>
 }
 
 /**
@@ -218,4 +265,4 @@ function ShelfItem({ className, ...props }: ComponentProps<"li">) {
   return <li data-slot="shelf-item" className={cn("ag-shelf-item", className)} {...props} />
 }
 
-export { Shelf, ShelfHeader, ShelfHeading, ShelfActions, ShelfViewport, ShelfItem }
+export { Shelf, ShelfHeader, ShelfHeading, ShelfActions, ShelfPages, ShelfViewport, ShelfItem }

@@ -236,7 +236,9 @@ Review Collection membership in the catalog PR. A Collection contribution link i
 
 The catalog searches public metadata, every presentation language, explicit Collection
 names, and available guide text. The build exports `/search-index.json` as a
-static asset containing the submitted guide and confirmed author-language versions.
+static asset containing the submitted guide, confirmed author-language versions,
+and each entry's description and search vocabulary in every presentation language.
+Catalog pages do not carry that vocabulary themselves.
 The browser loads this asset on search intent; no search service or runtime GitHub
 fetch is involved. Adding metadata or a guide updates search through the normal build.
 
