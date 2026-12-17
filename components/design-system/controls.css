@@ -101,18 +101,54 @@
   .ag-toolbar > .ag-tabs-list { flex: none; }
   .ag-toolbar-actions { display: flex; flex: none; align-items: center; gap: 8px; margin-inline-start: auto; }
   /* Shelf: one visitor-scrolled row. Page CSS sets the inset, gap and visible count. */
-  .ag-shelf { --shelf-gap: 16px; --shelf-inset: 0px; --shelf-visible: 3; display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; min-width: 0; }
+  .ag-shelf { --shelf-gap: 16px; --shelf-inset: 0px; --shelf-visible: 3; --shelf-caption: 0px; --shelf-fade: max(48px,calc(var(--shelf-inset) + 16px)); display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; min-width: 0; }
   .ag-shelf-header { display: flex; align-items: flex-end; gap: 8px 16px; min-width: 0; padding-inline: var(--shelf-inset); }
   .ag-shelf-heading { flex: 1; min-width: 0; }
   .ag-shelf-actions { display: flex; flex: none; align-items: center; gap: 8px; margin-inline-start: auto; }
+  .ag-shelf-frame { position: relative; min-width: 0; }
+  /* Each clipped edge fades out, so a partial item reads as more to scroll. */
   .ag-shelf-viewport {
+    --shelf-mask-start: #000; --shelf-mask-end: #000;
     display: flex; gap: var(--shelf-gap); min-width: 0; margin: -6px 0; padding: 6px var(--shelf-inset); list-style: none;
     overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--shelf-inset); scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right,var(--shelf-mask-start) 0,#000 var(--shelf-fade),#000 calc(100% - var(--shelf-fade)),var(--shelf-mask-end) 100%);
+    mask-image: linear-gradient(to right,var(--shelf-mask-start) 0,#000 var(--shelf-fade),#000 calc(100% - var(--shelf-fade)),var(--shelf-mask-end) 100%);
   }
+  .ag-shelf-frame[data-start=false] > .ag-shelf-viewport { --shelf-mask-start: transparent; }
+  .ag-shelf-frame[data-end=false] > .ag-shelf-viewport { --shelf-mask-end: transparent; }
   .ag-shelf-viewport::-webkit-scrollbar { display: none; }
   .ag-shelf-item { display: flex; flex: 0 0 calc((100% - var(--shelf-gap) * (var(--shelf-visible) - 1)) / var(--shelf-visible)); min-width: 0; scroll-snap-align: start; }
   .ag-shelf-item > * { flex: 1; min-width: 0; }
+  /* Spotlight: one visitor-chosen item. Page CSS lays out the stage and sets
+     --spotlight-columns for the thumbnail picker. */
+  .ag-spotlight { --spotlight-columns: 6; min-width: 0; }
+  .ag-spotlight-picker { display: grid; grid-template-columns: repeat(var(--spotlight-columns),minmax(0,1fr)); gap: 8px; min-width: 0; list-style: none; }
+  .ag-spotlight-picker > li { display: flex; min-width: 0; }
+  .ag-spotlight-thumb { position: relative; display: block; flex: 1; min-width: 0; aspect-ratio: 16/9; overflow: hidden; border-radius: var(--radius); background: var(--muted); cursor: pointer; opacity: .55; transition: opacity var(--motion-control); container-type: inline-size; }
+  .ag-spotlight-thumb::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--control-glass-edge,var(--border)); border-radius: inherit; pointer-events: none; transition: border-color var(--motion-control); }
+  .ag-spotlight-thumb > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ag-spotlight-thumb[aria-current=true] { opacity: 1; }
+  .ag-spotlight-thumb[aria-current=true]::after { border: 2px solid var(--foreground); }
+  .ag-spotlight-thumb:focus-visible { opacity: 1; }
+  .ag-spotlight-thumb:active { opacity: 1; }
+  @media (hover:hover) and (pointer:fine) { .ag-spotlight-thumb:hover { opacity: 1; } }
+  /* Overlaid previous/next: a row-height target with a Liquid Glass face centred
+     on the items' media (--shelf-caption is the text height beneath it). */
+  .ag-shelf-arrow { position: absolute; top: 0; bottom: 0; z-index: 1; display: none; align-items: center; justify-content: center; width: clamp(56px,var(--shelf-inset),88px); padding: 0 0 var(--shelf-caption); border-radius: var(--radius); color: #fcf9f8; cursor: pointer; opacity: 0; }
+  .ag-shelf-arrow[data-direction=previous] { left: 0; }
+  .ag-shelf-arrow[data-direction=next] { right: 0; }
+  .ag-shelf-arrow > .ag-shelf-arrow__glass { width: 40px; min-height: 72px; padding: 0; border-radius: 12px; }
+  .ag-shelf-arrow__glass > svg:not(.ag-filter-defs) { width: 20px; height: 20px; stroke-width: 1.8; }
+  .ag-shelf-arrow:focus-visible { outline: 2px solid var(--ring); outline-offset: -3px; opacity: 1; }
+  .ag-shelf-arrow[aria-disabled=true] { pointer-events: none; cursor: default; }
+  .ag-shelf-arrow[aria-disabled=true] .ag-shelf-arrow__glass > svg:not(.ag-filter-defs) { opacity: .4; }
+  @media (hover:hover) and (pointer:fine) {
+    .ag-shelf-arrow { display: flex; }
+    .ag-shelf-frame:hover > .ag-shelf-arrow:not([aria-disabled=true]) { opacity: 1; }
+    .ag-shelf-arrow:hover .ag-shelf-arrow__glass { --glass-fill: rgb(44 48 54/.72); }
+    .ag-shelf-arrow:active .ag-shelf-arrow__glass { --glass-fill: rgb(64 70 78/.78); }
+  }
   .ag-button-arrow { --arrow-x: 16px; --arrow-y: 0px; position: relative; display: inline-block; flex: none; width: 16px; height: 16px; overflow: hidden; }
   .ag-button-arrow[data-direction=outbound] { --arrow-y: -16px; }
   .ag-button-arrow > svg { position: absolute; inset: 0; transition: transform var(--motion-control) var(--ease-out); }
@@ -334,7 +370,7 @@
 .ag-icon-select > [data-slot=select-icon] { display: none; }
 .ag-icon-select > [data-slot=select-value] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* A row that fits its viewport has nowhere to scroll. */
-.ag-shelf[data-scrollable=false] .ag-shelf-controls { display: none; }
+.ag-shelf[data-scrollable=false] .ag-shelf-arrow { display: none; }
 @media (max-width: 640px), (pointer: coarse) {
   :root { --field-size: 46px; }
   .ag-button, .ag-toggle, .ag-tab, .ag-select, .ag-button-group-text { min-height: 46px; }
@@ -349,6 +385,6 @@
   .ag-disclosure-trigger { min-height: 46px; }
   .ag-button-field { font-size: 16px; }
   .ag-toolbar { gap: 8px; }
-  /* Touch and narrow layouts swipe the row; its clipped edge shows there is more. */
-  .ag-shelf-controls { display: none; }
+  /* Touch and narrow layouts swipe the row; its faded edge shows there is more. */
+  .ag-shelf-arrow { display: none; }
 }

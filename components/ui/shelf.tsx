@@ -3,10 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentProps, type RefObject } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { ButtonGroup } from "./button-group"
-import { IconButton } from "./icon-button"
+import { GlassSurface } from "@/components/design-system/glass-surface"
 
-type Edges = { start: boolean; end: boolean }
+type Edges = { start: boolean; end: boolean; measured?: boolean }
 type ShelfState = { viewport: RefObject<HTMLUListElement | null>; edges: Edges; step: (direction: -1 | 1) => void }
 const ShelfContext = createContext<ShelfState | null>(null)
 
@@ -22,7 +21,7 @@ function useShelf() {
  */
 function Shelf({ className, ...props }: ComponentProps<"section">) {
   const viewport = useRef<HTMLUListElement>(null)
-  const [edges, setEdges] = useState<Edges>({ start: true, end: true })
+  const [edges, setEdges] = useState<Edges>({ start: true, end: false })
 
   useEffect(() => {
     const element = viewport.current
@@ -31,7 +30,7 @@ function Shelf({ className, ...props }: ComponentProps<"section">) {
       const offset = Math.abs(element.scrollLeft)
       const start = offset <= 1
       const end = offset >= element.scrollWidth - element.clientWidth - 1
-      setEdges(current => current.start === start && current.end === end ? current : { start, end })
+      setEdges(current => current.measured && current.start === start && current.end === end ? current : { start, end, measured: true })
     }
     // Observation reports the first measurement; item changes report the next.
     const resize = new ResizeObserver(measure)
@@ -87,22 +86,36 @@ function ShelfActions({ className, ...props }: ComponentProps<"div">) {
   return <div data-slot="shelf-actions" className={cn("ag-shelf-actions", className)} {...props} />
 }
 
-/** Previous/next stay focusable at either end, so keyboard focus is never dropped. */
-function ShelfControls({ previousLabel, nextLabel, className }: { previousLabel: string; nextLabel: string; className?: string }) {
+/**
+ * Row-height previous/next action over one edge of the row. At that end it is
+ * `aria-disabled` and hidden from pointers, yet stays in the tab order so
+ * keyboard focus is never dropped.
+ */
+function ShelfArrow({ direction, label }: { direction: -1 | 1; label: string }) {
   const { edges, step } = useShelf()
-  return <ButtonGroup data-slot="shelf-controls" className={cn("ag-shelf-controls", className)}>
-    <IconButton variant="outline" label={previousLabel} aria-disabled={edges.start || undefined} onClick={() => step(-1)}><ChevronLeft aria-hidden="true" /></IconButton>
-    <IconButton variant="outline" label={nextLabel} aria-disabled={edges.end || undefined} onClick={() => step(1)}><ChevronRight aria-hidden="true" /></IconButton>
-  </ButtonGroup>
+  const ended = direction < 0 ? edges.start : edges.end
+  const Icon = direction < 0 ? ChevronLeft : ChevronRight
+  return <button type="button" data-slot="shelf-arrow" data-direction={direction < 0 ? "previous" : "next"} className="ag-shelf-arrow" aria-label={label} aria-disabled={ended || undefined} onClick={() => { if (!ended) step(direction) }}>
+    <GlassSurface material="liquid" className="ag-floating-control ag-shelf-arrow__glass"><Icon aria-hidden="true" /></GlassSurface>
+  </button>
 }
 
-function ShelfViewport({ className, ...props }: ComponentProps<"ul">) {
-  const { viewport } = useShelf()
-  return <ul ref={viewport} role="list" data-slot="shelf-viewport" className={cn("ag-shelf-viewport", className)} {...props} />
+/**
+ * The native snap scroller inside its frame. The frame fades each clipped edge
+ * and carries the overlaid previous/next actions, named for the row. The
+ * actions need script to scroll, so they mount with the first measurement.
+ */
+function ShelfViewport({ className, previousLabel, nextLabel, children, ...props }: ComponentProps<"ul"> & { previousLabel: string; nextLabel: string }) {
+  const { viewport, edges } = useShelf()
+  return <div data-slot="shelf-frame" className="ag-shelf-frame" data-start={edges.start} data-end={edges.end}>
+    {edges.measured && <ShelfArrow direction={-1} label={previousLabel} />}
+    <ul ref={viewport} role="list" data-slot="shelf-viewport" className={cn("ag-shelf-viewport", className)} {...props}>{children}</ul>
+    {edges.measured && <ShelfArrow direction={1} label={nextLabel} />}
+  </div>
 }
 
 function ShelfItem({ className, ...props }: ComponentProps<"li">) {
   return <li data-slot="shelf-item" className={cn("ag-shelf-item", className)} {...props} />
 }
 
-export { Shelf, ShelfHeader, ShelfHeading, ShelfActions, ShelfControls, ShelfViewport, ShelfItem }
+export { Shelf, ShelfHeader, ShelfHeading, ShelfActions, ShelfViewport, ShelfItem }

@@ -64,15 +64,28 @@ without a separate header or repeated label. A dedicated grid column keeps the
 copy target clear of wrapped commands, including on phones.
 
 Use `Shelf` for a horizontally scrolling row of like items. `ShelfHeader` holds a
-`ShelfHeading` and `ShelfActions`; put one text action before `ShelfControls`,
-which takes localized previous/next names that include the row title.
-`ShelfViewport` is the native snap scroller and `ShelfItem` sizes each entry.
-Page CSS sets `--shelf-inset` (the gutter the row bleeds through),
-`--shelf-gap` and `--shelf-visible` (how many items show, fractional to clip the
-last one) on the shelf itself. The row moves only for its visitor. At an end the
-matching button is `aria-disabled` and keeps focus; a row that fits hides the
-pair; phones and coarse pointers swipe instead. Keyboard focus on a clipped item
-brings it to the start, and reduced motion scrolls instantly.
+`ShelfHeading` and `ShelfActions`, which takes one text action. `ShelfViewport`
+is the native snap scroller inside its frame and takes localized previous/next
+names that include the row title; `ShelfItem` sizes each entry. The frame fades
+each clipped edge with a mask and overlays the two row-height actions, whose
+face is a `GlassSurface material="liquid"` floating control. They mount with the
+first measurement, appear on fine-pointer hover or their own keyboard focus, and
+at an end become `aria-disabled`, hidden from pointers yet still focusable. A
+row that fits has neither fade nor actions; phones and coarse pointers swipe.
+Page CSS sets `--shelf-inset` (the gutter the row bleeds through), `--shelf-gap`,
+`--shelf-visible` (how many items show, fractional to clip the last one) and
+`--shelf-caption` (text height beneath the items' media, so the actions centre
+on the media) on the shelf itself. The row moves only for its visitor. Keyboard
+focus on a clipped item brings it to the start, and reduced motion scrolls
+instantly.
+
+Use `Spotlight` to present one item of a short list at a time. The owner holds
+`index` and renders the selected item; `SpotlightControls` is the previous/next
+pair and `SpotlightPicker` with `SpotlightPickerItem` is the thumbnail choice,
+each named for its item and marked `aria-current` when selected. The pair stops
+at either end and stays focusable; nothing advances on its own. Page CSS lays
+out the stage and may set `--spotlight-columns`; a single-line picker keeps the
+selection in view.
 
 The style check included in `npm run lint` rejects page-level control type,
 material, padding and height overrides. Keep placement in page CSS and extend
@@ -211,6 +224,9 @@ recommendation list identifies editorial selections without a date-based expiry.
 `RecipeGeneratedCover` fills an existing bounded cover frame when a recipe has no
 usable image, sets `media.generatedCover`, or its image fails. It draws a poster
 from recipe metadata in one of three layouts chosen by a stable hash of the slug.
+`variant="tile"` is the compact poster for browse-row tiles and spotlight
+thumbnails: one layout with the first platform as a small label, the name, and
+a tint from the entry's category.
 It is static, decorative and theme-independent like media, and sized in container
 units so it scales with the frame. The card keeps its own title, summary and
 actions. The mixed-card reference demonstrates it alongside real media.

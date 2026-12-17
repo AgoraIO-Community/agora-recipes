@@ -30,7 +30,10 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SelectionIndicator } from "@/components/ui/selection-indicator"
 import { Separator } from "@/components/ui/separator"
-import { Shelf, ShelfActions, ShelfControls, ShelfHeader, ShelfHeading, ShelfItem, ShelfViewport } from "@/components/ui/shelf"
+import { Shelf, ShelfActions, ShelfHeader, ShelfHeading, ShelfItem, ShelfViewport } from "@/components/ui/shelf"
+import { Spotlight, SpotlightControls, SpotlightPicker, SpotlightPickerItem } from "@/components/ui/spotlight"
+import { RecipeTile } from "@/components/recipe-tile"
+import { RecipeGeneratedCover } from "@/components/recipe-generated-cover"
 import { Sheet, SheetBody, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
@@ -38,6 +41,15 @@ import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 /** Live reference for shared primitives; all state is local and disposable. */
+function SpotlightReference({ entries }: { entries: RecipeSummary[] }) {
+  const [index, setIndex] = useState(0)
+  const items = [...entries, ...entries].slice(0, 6)
+  return <Spotlight className="ds-spotlight" data-reference="spotlight" index={index} count={items.length} onIndexChange={setIndex} aria-label="Example spotlight">
+    <div className="ds-spotlight__bar"><span className="ds-caption">{items[index]?.title} · {index + 1} / {items.length}</span><SpotlightControls previousLabel="Previous example" nextLabel="Next example" /></div>
+    <SpotlightPicker aria-label="Example items">{items.map((recipe, position) => <SpotlightPickerItem key={position} index={position} label={`Show ${recipe.title}`}><RecipeGeneratedCover recipe={recipe} title={recipe.title} variant="tile" /></SpotlightPickerItem>)}</SpotlightPicker>
+  </Spotlight>
+}
+
 export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSummary[] }) {
   const mobile = useIsMobile()
   const openPrivacy = usePrivacySettings()
@@ -66,15 +78,19 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
       <div className="showcase-grid" data-reference="recipe-cards">{cardExamples.map(recipe => <RecipeCard key={recipe.slug} recipe={recipe} />)}</div>
     </section>
 
-    <section aria-labelledby="ds-shelf"><h2 id="ds-shelf">Shelf rows</h2><p>One row that only the visitor scrolls: touch, trackpad, keyboard focus, or the previous/next pair. The pair stays focusable when an end is reached, hides when everything fits, and gives way to swiping on phones and coarse pointers. Reduced motion scrolls instantly.</p>
+    <section aria-labelledby="ds-shelf"><h2 id="ds-shelf">Shelf rows</h2><p>One row that only the visitor scrolls: touch, trackpad, keyboard focus, or the overlaid previous/next actions. Each clipped edge fades. The actions are row-height targets with a Liquid Glass face, shown on fine-pointer hover or keyboard focus; at an end the matching action hides from pointers and stays focusable. A row that fits has neither fade nor actions; phones and coarse pointers swipe. Reduced motion scrolls instantly.</p>
       <Shelf className="ds-shelf" data-reference="shelf" aria-labelledby="ds-shelf-scrolling">
-        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-scrolling">Customer service & commerce, with a long translated heading that wraps beside its actions</h3><p className="ds-caption">Heading, optional summary and count at the start; one text action, then the scroll pair, at the end.</p></ShelfHeading><ShelfActions><Button variant="outline" size="sm">See all</Button><ShelfControls previousLabel="Previous in example row" nextLabel="Next in example row" /></ShelfActions></ShelfHeader>
-        <ShelfViewport>{[...cardExamples, ...cardExamples].map((recipe, index) => <ShelfItem key={index}><RecipeCard recipe={recipe} loading="lazy" /></ShelfItem>)}</ShelfViewport>
+        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-scrolling">Customer service & commerce, with a long translated heading that wraps beside its action</h3><p className="ds-caption">Heading, optional summary and count at the start; one text action at the end.</p></ShelfHeading><ShelfActions><Button variant="outline" size="sm">See all</Button></ShelfActions></ShelfHeader>
+        <ShelfViewport previousLabel="Previous in example row" nextLabel="Next in example row">{[...cardExamples, ...cardExamples, ...cardExamples].map((recipe, index) => <ShelfItem key={index}><RecipeTile recipe={recipe} /></ShelfItem>)}</ShelfViewport>
       </Shelf>
       <Shelf className="ds-shelf" data-reference="shelf-fits" aria-labelledby="ds-shelf-fits">
-        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-fits">A row that fits</h3></ShelfHeading><ShelfActions><ShelfControls previousLabel="Previous in short row" nextLabel="Next in short row" /></ShelfActions></ShelfHeader>
-        <ShelfViewport>{cardExamples.slice(0, 2).map(recipe => <ShelfItem key={recipe.slug}><RecipeCard recipe={recipe} loading="lazy" /></ShelfItem>)}</ShelfViewport>
+        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-fits">A row that fits</h3></ShelfHeading></ShelfHeader>
+        <ShelfViewport previousLabel="Previous in short row" nextLabel="Next in short row">{cardExamples.slice(0, 2).map(recipe => <ShelfItem key={recipe.slug}><RecipeTile recipe={recipe} /></ShelfItem>)}</ShelfViewport>
       </Shelf>
+    </section>
+
+    <section aria-labelledby="ds-spotlight"><h2 id="ds-spotlight">Spotlight</h2><p>One featured item at a time. The thumbnail picker and the previous/next pair change the selection; nothing advances on its own and the pair stops at either end while staying focusable. The selected thumbnail is fully opaque with a foreground edge; the others are dimmed until hover or focus.</p>
+      <SpotlightReference entries={cardExamples} />
     </section>
 
     <section aria-labelledby="ds-compositions"><h2 id="ds-compositions">One task, one group</h2>

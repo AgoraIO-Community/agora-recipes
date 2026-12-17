@@ -19,7 +19,13 @@ function styleFor(slug: string, title: string) {
 // Poster drawn from recipe metadata for entries without a usable project image.
 // It behaves like media: fixed colors in both themes and scaled with the frame.
 // It is decorative; the surrounding link and the card heading carry the name.
-export function RecipeGeneratedCover({ recipe, title }: { recipe: RecipeSummary; title: string }) {
+// `tile` is the compact poster for browse rows and thumbnails: one layout,
+// tinted by the entry's category, legible at a fraction of a card's width.
+export function RecipeGeneratedCover({ recipe, title, variant = "poster" }: { recipe: RecipeSummary; title: string; variant?: "poster" | "tile" }) {
+  if (variant === "tile") return <span className="recipe-generated-cover" data-style="tile" data-category={recipe.category} aria-hidden="true">
+    {recipe.platforms[0] && <span className="recipe-generated-cover__label">{recipe.platforms[0]}</span>}
+    <span className="recipe-generated-cover__name" data-length={title.length <= 14 ? "short" : title.length <= 24 ? "medium" : "long"}>{title}</span>
+  </span>
   const style = styleFor(recipe.slug, title)
   const features = recipe.capabilities.filter(value => !categoryTerms.has(value) && value.toLowerCase() !== title.toLowerCase()).slice(0, 2)
   const name = <span className="recipe-generated-cover__name" data-length={title.length <= 14 ? "short" : title.length <= 24 ? "medium" : "long"}>{title}</span>

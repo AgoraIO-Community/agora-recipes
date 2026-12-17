@@ -26,7 +26,7 @@ function prefersExplicitPlayback() {
   return connection?.saveData === true || window.matchMedia("(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)").matches
 }
 
-function RecipeCover({ recipe, title, href, loading }: { recipe: RecipeSummary; title: string; href: string; loading?: "eager" | "lazy" }) {
+export function RecipeCover({ recipe, title, href, loading, poster = "poster" }: { recipe: RecipeSummary; title: string; href: string; loading?: "eager" | "lazy"; poster?: "poster" | "tile" }) {
   const { t } = useI18n()
   const [imageFailed, setImageFailed] = useState(false)
   const [preview, setPreview] = useState(false)
@@ -79,8 +79,8 @@ function RecipeCover({ recipe, title, href, loading }: { recipe: RecipeSummary; 
       void player.play().catch(() => { if (hovered.current && video.current === player) stopPreview() })
     }, 2000)
   }
-  const cover = <div className="recipe-cover" data-preview={playing ? "playing" : preview ? "loading" : undefined} style={{ "--thumbnail-scale": media?.thumbnailScale ?? 1, "--thumbnail-origin": media?.thumbnailOrigin ?? "50% 50%" } as CSSProperties}>
-    {imageFailed || !media?.thumbnail || media.generatedCover ? <RecipeGeneratedCover recipe={recipe} title={title} /> : <Image src={media.thumbnail} alt={media.thumbnailAlt} width={1600} height={840} loading={loading ?? (recipe.recommendedOrder !== undefined ? "eager" : "lazy")} className="recipe-cover__image" onError={() => setImageFailed(true)} />}
+  const cover = <div className="recipe-cover" data-preview={playing ? "playing" : preview ? "loading" : undefined} style={media?.thumbnailScale || media?.thumbnailOrigin ? { "--thumbnail-scale": media.thumbnailScale ?? 1, "--thumbnail-origin": media.thumbnailOrigin ?? "50% 50%" } as CSSProperties : undefined}>
+    {imageFailed || !media?.thumbnail || media.generatedCover ? <RecipeGeneratedCover recipe={recipe} title={title} variant={poster} /> : <Image src={media.thumbnail} alt={media.thumbnailAlt} width={1600} height={840} loading={loading ?? (recipe.recommendedOrder !== undefined ? "eager" : "lazy")} className="recipe-cover__image" onError={() => setImageFailed(true)} />}
     {preview && videoUrl && <video ref={video} src={videoUrl} className="recipe-cover__video" muted loop playsInline preload="metadata" aria-hidden="true" onPlaying={() => { if (hovered.current) setPlaying(true) }} onError={stopPreview} />}
     {media?.videoUrl && <Badge className="recipe-cover__label recipe-cover__duration ag-overlay">{media.videoDuration || t("Video")}</Badge>}
     {recipe.demoUrl && !media?.videoUrl && <Badge className="recipe-cover__label recipe-cover__demo ag-overlay" aria-hidden="true">{t("Open demo")}</Badge>}
