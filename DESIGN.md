@@ -56,11 +56,16 @@ component variant when geometry must differ by role.
 - Tooltip composition must preserve the wrapped control's `data-slot`, selected
   state and expanded state, alongside its focus and event handlers.
 - `Shelf` owns a horizontally scrolling row: its header, native snap scroller,
-  item sizing, edge fades and overlaid previous/next actions. Page CSS sets only
-  `--shelf-inset`, `--shelf-gap`, `--shelf-visible` and `--shelf-caption`;
-  feature code adds no scroll library.
-- `Spotlight` owns the one-at-a-time featured selection: its previous/next pair
-  and thumbnail picker. Page CSS lays out the stage around them.
+  item sizing, edge fades, overlaid previous/next actions and, with `loop`, the
+  wrap-around. Page CSS sets only `--shelf-inset`, `--shelf-gap`,
+  `--shelf-visible` and `--shelf-caption`; feature code adds no scroll library.
+- `Spotlight` owns the one-at-a-time featured selection: its thumbnail picker
+  and optional previous/next pair. Page CSS lays out the stage around them.
+- `ag-dark-scope` fixes the dark tokens on a media-like surface in both
+  appearances. The cinematic hero, the header resting over it and the header
+  search field while it is over the hero use it; ordinary surfaces do not.
+- `Button size="lg"` is the 44px action for the hero and a band's one main
+  action. Other buttons keep the 32px rhythm.
 
 The reference page mounts the actual recipe reader and prompt actions. Compare
 their computed styles and state behavior with the header and catalog controls,
@@ -78,8 +83,8 @@ Each control has one semantic role and one canonical location in a flow.
 | Run a command or open a picker | `Button`, `IconButton`, `Select` | Group related commands with `ButtonGroup`; join their edges and name the group |
 | Choose one persistent mode | `ToggleGroup` | Keep the selected state explicit; use `SelectionIndicator` beneath stationary labels or icons |
 | Switch reader content | `Tabs` | Use connected controls with a neutral selected fill |
-| Browse one group as a row | `Shelf` with `ShelfHeader`, `ShelfViewport` | Heading first, one text action; faded clipped edges and overlaid previous/next; the visitor alone moves the row |
-| Feature one item of a short list | `Spotlight` with `SpotlightControls`, `SpotlightPicker` | The owner renders the selected item; the pair and thumbnails change it; nothing advances on its own |
+| Browse one group as a row | `Shelf` with `ShelfHeader`, `ShelfViewport` | Heading first, one text action; faded clipped edges and overlaid previous/next; `loop` wraps it; the visitor alone moves the row |
+| Feature one item of a short list | `Spotlight` with `SpotlightPicker`, optionally `SpotlightControls` | The owner renders the selected item; the thumbnails change it; nothing advances on its own |
 | Refine a collection | `Sheet`, `Checkbox`, disclosures | One entry point, metadata-driven options, visible removable conditions beside the result count |
 | Open a floating surface | `GlassSurface` with the existing dialog, menu, or sheet primitive | Preserve dismissal, focus return, optical layers, and an opaque reading or form body |
 
@@ -104,10 +109,10 @@ Use the shared 200/360/600ms tokens. Labels, icons, cards, and images keep their
 geometry on hover and focus. Transitions must tolerate rapid reversal and
 preserve focus; reduced motion goes directly to the usable state. Keep frequent
 catalog actions quiet and reading content stable. A shelf scrolls only when its
-visitor swipes, scrolls, tabs into a clipped item, or presses previous/next. It
-never starts, advances or loops on its own; reduced motion scrolls instantly.
-The spotlight changes only when its visitor picks a thumbnail or presses
-previous/next, and stops at either end.
+visitor swipes, scrolls, tabs into a clipped item, or presses previous/next.
+Rows loop only in response to visitor input; nothing auto-advances, and reduced
+motion moves instantly. The hero changes only when its visitor picks a
+thumbnail; its new backdrop fades in once.
 
 ### Direction cues
 
@@ -169,7 +174,7 @@ Use the two materials by role:
 | Buttons, inputs, search, filter items, toggles, copy | Solid controls | Solid fills, clear edges, independent text |
 | Guide / Markdown and source actions | Connected solid controls | Neutral selected view; explicit Copy Markdown split action |
 | Cards, reading, code, filter form body | Solid | Opaque, stable reading contrast |
-| Sticky header and topic toolbar | Solid | Theme canvas with a structural seam |
+| Sticky header and topic toolbar | Solid | Theme canvas with a structural seam; clear with fixed dark tokens while resting over the hero |
 | Video play control, demo action over media, row previous/next | Liquid Glass | Full refraction over the actual image |
 | Navigation, select menu, modal, bounded filter sheet | Liquid Glass | Full refraction with solid controls inside |
 
@@ -233,18 +238,23 @@ interface face.
 
 | Element | Desktop | Phone |
 | --- | --- | --- |
-| Catalog title | 40px, weight 400, line height 1.1 | 30px |
+| Catalog title, directory | 40px, weight 400, line height 1.1 | 30px |
+| Catalog title, hub introduction | 34–54px with the viewport, line height 1.04 | 34px |
 | Recipe title | 44px maximum | 30px |
-| Spotlight title | 34px; 28px at 901–1200px | 24px |
-| Browse row and category heading | 22px | 18px |
-| Row tile title | 14px | 13px |
+| Hero title | 44–84px with the viewport, line height 1.02, tracking -0.045em | 34–44px |
+| Band heading | 30–46px with the viewport | 30px |
+| Browse row heading; starting panel title | 30px; 28px | 24px |
+| Row card title | 17px | 16px |
+| Hub figures | 40–76px with the viewport | 40px |
+| Eyebrow and figure labels | 12px uppercase, tracking 0.14em | 12px |
 | Showcase title | 18px, weight 400 | 15px |
 | Body / guide | 16px, line height 1.7 | 16px |
 | Description / metadata | 12–15px by role | 12–15px |
 | Footer invitation | 28px, weight 400 | 24px |
 
 Use the 4px spacing rhythm: 8–12px inside small groups, 16–24px between related
-parts, and 28–40px between sections. Compactness comes from grouping and
+parts, and 28–40px between sections. The browse hub is the generous exception:
+its sections sit 96px apart on desktop. Compactness comes from grouping and
 progressive disclosure. Preserve readable text and distinct section spacing.
 
 Ordinary buttons, toggles, single-line fields, selects, and reader tabs use the header navigation
@@ -312,7 +322,12 @@ Between 901px and 1200px, navigation buttons use 8px horizontal padding to keep
 translated labels clear of the brand and actions. Navigation, header actions,
 and docked search share a center line. Recipes carries the collection context; Contribute is secondary
 to Get started.
-The header gains its seam after scrolling and retains an opaque theme canvas. Keep the
+The header gains its seam after scrolling and retains an opaque theme canvas;
+on the hub it rests over the hero without a fill until the page scrolls. On the
+homepage at 901px and above the catalog search lives in the header from the
+start: beside the navigation from 1200px, where Contribute yields to it below
+1400px, and in place of the navigation from 901px to 1199px, where the menu
+button keeps the links reachable. Elsewhere, and on phones, keep the
 search available after its original position scrolls away: move the same input
 into the header slot and replace desktop navigation with it. Preserve the draft,
 focus, composition, debounce, and keyboard shortcut. Keep one visible filter
@@ -379,21 +394,23 @@ concise. Accessible names, useful icon tooltips and live status remain available
 
 ## Catalog and discovery
 
-Lead with a short centered introduction and a search field up to 610px wide.
+The directory leads with a short centered introduction; the hub leads with the
+hero. On desktop the homepage search is in the header; on phones and embedded
+catalogs a search field up to 610px wide follows the introduction.
 Command/Control K focuses search. One of two URL-driven views of the same
 catalog follows:
 
 - **The browse hub** is the default, shown while the URL carries no query,
-  refinement, sort, list view or loaded count: spotlight, category overview,
-  then rows.
+  refinement, sort, list view or loaded count: cinematic hero, introduction
+  and category index, then static bands between looping rows.
 - **The directory** is the searchable, filterable grid or list. Typing a query,
   See all, Browse all, or any filter, sort or list-view choice opens it.
   Clearing every condition returns to the hub.
 
 The directory toolbar keeps view, sort, then filter at its end and a Browse
 categories back action at its start. The hub has no view or sort controls: its
-category heading row carries Browse all with the catalog count and the one
-filter entry. See all, Browse all and Browse categories add a history entry, so
+category label row carries the one filter entry, and Browse all with the
+catalog count closes the category index. See all, Browse all and Browse categories add a history entry, so
 Back returns to the previous view and its scroll position; typing and
 refinements replace the current entry. Leaving the hub starts the directory at
 its first result, and focus follows a control that the switch removes.
@@ -403,8 +420,8 @@ capabilities belong in the refinement sheet with available materials. Category
 is one choice in a Select; product areas are checkboxes. `category` in the URL
 carries a category id from `lib/categories.mjs` and `tag` carries the product
 area. Earlier `category=voice-ai` and `category=rtc` links read as that product
-area. The hub's category overview is the one category shortcut: it jumps to
-rows and never filters. Do not add another category or topic bar to the
+area. The hub's category index is the one category shortcut: it jumps to
+rows and panels and never filters. Do not add another category or topic bar to the
 directory.
 Sorting and the explicit card/list view selection move beside the sheet title at
 900px. Keep the view mode separate from the connected sort/filter commands. Show
@@ -416,71 +433,130 @@ a removable chip.
 
 ### Browse hub
 
-**Spotlight.** One panel on the card surface shows one entry from
-`content/showcase.json` at a time, starting with the first. Its copy column
-reads: a Featured label with the position (`3 / 12`) and the previous/next pair,
-the title linking to details, a summary of up to three lines, author and
-technology, then the actions in Watch video, Try demo, Read recipe / View
-project order; the first available action is primary. The 16:9 cover beside it
-follows the card rule: video, then Demo, then details, with the FEATURED ribbon
-on `picked` entries. Beneath the copy, a thumbnail picker shows every featured
-entry in a six-column grid; the selected thumbnail is opaque with a 2px
-foreground edge and the rest sit at 55% opacity until hover or focus. At 900px
-the panel stacks label, cover, copy, picker; on phones the picker becomes one
-swiped line of 96px thumbnails with a faded end and keeps the selection in
-view. Nothing changes the selection but the visitor; previous/next stop at
-either end and stay focusable. A polite live region announces the new title.
+The hub reads as one story: what is featured, how the catalog is organised,
+where to start, what is new and popular, then each group. Static bands and
+scrolling rows alternate so no two neighbouring sections look alike.
 
-**Category overview.** The Browse by category heading row carries Browse all
-and the filter entry. Under it, every category that has entries appears in
-`lib/categories.mjs` order as an outline button with its hue swatch, title and
-count. A button scrolls its row under the header and moves focus to the row
-heading; it never filters. Buttons wrap on desktop and tablet; on phones they
-form one swiped line with a faded end.
+| Order | Section | Kind |
+| --- | --- | --- |
+| 1 | Cinematic hero | Static stage, visitor-chosen |
+| 2 | Introduction and category index | Static |
+| 3 | Start building: SDK quickstarts and model starters | Static |
+| 4 | Recently updated | Looping row |
+| 5 | Popular Use Cases, numbered | Looping row |
+| 6 | The first two remaining categories | Looping rows |
+| 7 | Collection band | Static |
+| 8 | Every other category, in `lib/categories.mjs` order | Looping rows |
+| 9 | The catalog in numbers, with Browse all | Static |
 
-**Rows.** Recently updated comes first: the 12 most recently updated entries,
-with See all opening the directory sorted by Recently updated. One row per
-category follows in `lib/categories.mjs` order; a category without entries has
-no row. Each category row shows at most 12 entries in the directory's default
-order and its See all opens the directory filtered to that category. One Browse
-all action closes the rows.
+**Cinematic hero.** One entry from `content/showcase.json` at a time, starting
+with the first, across the full viewport width and 86svh (580–880px) on
+desktop. The hero is media-like: it uses the fixed dark tokens of
+`ag-dark-scope` in both appearances, like a poster. Its backdrop is the entry's
+own cover: a blurred, darkened wash of it fills the stage, and the sharp cover
+sits at the upper right, below the header line, in its 16:9 shape, masked to
+nothing toward the header, the copy and the page, so navigation never rests on
+a bright cover. Three scrims keep text legible: under the header, behind
+the copy, and into the canvas. The backdrop is decorative; the actions carry
+the materials. The copy sits at the lower left of the page shell: a Featured
+eyebrow with the position (`03 / 12`), the title linking to details, a summary
+of up to three lines, author and technology, then 44px actions in Watch video,
+Try demo, Read recipe / View project order; the first available action is
+primary. A filmstrip of every featured entry spans the shell beneath: twelve
+columns on desktop, one swiped line of 112px thumbnails with a faded end at
+1100px and below (96px on phones), keeping the selection in view. The selected
+thumbnail is opaque with a 2px foreground edge; the rest sit at 55% opacity
+until hover or focus. Only the visitor changes the selection; a new backdrop
+fades in over 600ms, or appears at once with reduced motion, and a polite live
+region announces the new title. On phones the cover leads below the header at
+16:10 and the copy rises out of its fade.
+
+The site header rests over the hero without a fill and with the same dark
+tokens, and takes its opaque theme canvas and seam once the page scrolls.
+
+**Introduction and category index.** The page title sits at the left of the
+shell with its one-line description at the right; on phones they stack and the
+search field follows. Under a small Browse by category label, with the one
+filter entry at its end, every category that has entries appears in
+`lib/categories.mjs` order as an index row: the name, its count, and a
+hairline. Browse all with the catalog count closes the index. Four columns on
+desktop, three at 1200px, two at 900px and on phones. An index row scrolls its
+row or panel under the header and moves focus to its heading; it never filters.
+The same index row is used for the Start building entries and the collection
+links.
+
+**Start building.** A band heading with its description at the right, then two
+panels on the card surface, each softly tinted by its category hue: SDK
+quickstarts and Model & provider starters. A panel shows the category title,
+its summary, the first six entries in the directory's default order as index
+rows with their platforms, and See all with the total, which opens the
+directory filtered to that category. These two categories have no scrolling
+row. The panels stack at 900px.
+
+**Rows.** Recently updated shows the 12 most recently updated entries, with See
+all opening the directory sorted by Recently updated. Popular Use Cases shows
+the first ten members of that collection in its curated order; each card is
+led by a large outline numeral for its position, and See all opens the
+collection page. One row per remaining category follows in
+`lib/categories.mjs` order; a category without entries has no row. Each
+category row shows at most 12 entries in the directory's default order and its
+See all opens the directory filtered to that category. Games & companions uses
+wider cards.
 
 A row header reads from its start: the localized title with the entry count on
-its baseline, a one-line summary beneath (hidden on phones), then See all at
-the end. Rows are 36px apart, 28px on phones, with 12px between a header and
-its tiles.
+its baseline, a one-line summary beneath, then See all at the end. Sections are
+96px apart on desktop, 72px at 900px and 56px on phones, with 24px between a
+header and its cards.
 
-Rows use the compact poster tile, not the directory card: a 16:9 cover with
-10px corners, a title of up to two lines and one line of technology and
+Rows use the large poster card, not the directory card: a 16:9 cover with 12px
+corners, a 17px title of up to two lines and one 13px line of technology and
 difficulty. The cover keeps the card behavior (video, then Demo, then details,
 with the hover Demo action and duration badge) and the title opens details. On
-touch, a tile with video and Demo keeps Demo as a visible, separate cover
-action. Tiles stay stationary; hover and focus change the cover edge and title
-color. A tile without a usable image shows the tile poster: a fixed-color panel
-tinted with its category hue, the first platform as a small uppercase label and
-the name in Jokker Bold. An image that has not loaded yet sits on the muted
-surface, never an empty canvas-colored box.
+touch, a card with video and Demo keeps Demo as a visible, separate cover
+action. Cards stay stationary; hover and focus change the cover edge and title
+color. A card without a usable image shows the tile poster described below.
+An image that has not loaded yet sits on the muted surface, never an empty
+canvas-colored box.
 
-Rows span the viewport: the header and first tile align to the page gutter.
+Rows span the viewport: the header and first card align to the page gutter.
 
-| Width | Tiles within the page shell |
-| --- | --- |
-| Above 1200px | 5.5 |
-| 901–1200px | 4.4 |
-| 641–900px | 3.4 |
-| 640px and below | 2.2 |
+| Width | Cards within the page shell | Numbered | Wide |
+| --- | --- | --- | --- |
+| Above 1500px | 4.25 | 3.6 | 3.2 |
+| 1201–1500px | 3.6 | 3.1 | 2.6 |
+| 901–1200px | 2.8 | 2.5 | 2.2 |
+| 641–900px | 2.3 | 2.05 | 1.7 |
+| 640px and below | 1.22 | 1.16 | 1.1 |
 
 Rows use native horizontal scrolling with mandatory start snapping aligned to
-the gutter, and no visible scrollbar. Each clipped side fades to transparent
-over the gutter, so a partial tile reads as more to scroll; the start fades
-only once the row has moved. For fine pointers above 640px, row-height
-previous/next actions overlay the two edges with a 40 by 72px Liquid Glass face
-centred on the covers. They appear while the pointer is over the row or when
-they take keyboard focus, and advance by the tiles that fit whole. At an end
-the matching action is `aria-disabled`, hidden from pointers and still
-focusable; a row that fits has neither fades nor actions. Phones and coarse
-pointers swipe. Keyboard focus on a clipped tile brings it to the row's start.
-Only the first spotlight cover loads eagerly; every row image is lazy.
+the gutter, and no visible scrollbar. Rows loop: a row that overflows gains a
+copy of its cards on each side as it nears the page, so swiping, scrolling or
+stepping past the last card arrives at the first, in either direction. While
+the row rests, its scroll position recentres by one set width, which is not
+visible. The copies are `aria-hidden` and out of the tab order, so Tab visits
+each card once and assistive technology reads one list; they remain clickable,
+because the seam between the last and first card is always on screen
+somewhere. Nothing moves until the visitor swipes, scrolls, tabs into a
+clipped card, or presses previous/next. Both clipped sides fade to transparent
+over the gutter. For fine pointers above 640px, row-height previous/next
+actions overlay the two edges with a 40 by 72px Liquid Glass face centred on
+the covers. They appear while the pointer is over the row or when they take
+keyboard focus, and advance by the cards that fit whole. A row whose cards fit
+has neither fades nor actions and does not loop. Phones and coarse pointers
+swipe. Keyboard focus on a clipped card brings it to the row's start. Only the
+first hero cover loads eagerly; every row image is lazy until its row moves.
+
+**Collection band.** A full-width band on the secondary surface between
+hairlines. The community collection's artwork sits at the left at 16:9 with
+16px corners; at the right, a Collection eyebrow, the title, its summary, one
+primary View this Collection action with the entry count, then index rows for
+the other collections and All Collections. Popular Use Cases is not repeated
+here. The band stacks at 900px.
+
+**Catalog in numbers.** Four figures divided by hairlines close the hub:
+projects, categories, live demos and videos, each counted from the catalog, in
+the signal color above a small uppercase label. Browse all sits at the end as
+the band's one directional action. Two columns on phones.
 
 Curated collections belong in Collections navigation. Collections and
 recommendations remain editorial selections; categories come from each entry's
@@ -488,7 +564,7 @@ recommendations remain editorial selections; categories come from each entry's
 curated order until reviewed.
 
 The directory toolbar sticks below the measured header on desktop and scrolls
-normally on phones; the hub's category heading row scrolls with the page. Single selection uses the shared
+normally on phones; the hub's category label row scrolls with the page. Single selection uses the shared
 moving underlay; state must also remain explicit in control semantics.
 
 The directory grid uses three columns on desktop and two at 900px. Phone
@@ -507,8 +583,12 @@ When source media is unavailable or shows a near-empty interface, set
 generated poster built from recipe metadata: the name in Jokker Bold, up to two
 distinguishing capability tags, and one of three layouts chosen by a stable hash
 of the slug: the Agora mark on black, a name panel beside the recipe's own
-metadata as code, or a sticker on yellow. Browse-row tiles and spotlight
-thumbnails use the single category-tinted tile poster instead. Posters behave like media: colors stay
+metadata as code, or a sticker on yellow. Browse-row cards and hero thumbnails
+use the tile poster instead: on a dark ground, the first platform as a small
+uppercase label and, in Jokker Bold, the capability that sets the entry apart
+rather than its name, which the card beneath already carries. One of four
+motifs (rings, bars, dots, beam) and one of six hues come from a stable hash of
+the slug, so neighbouring posters differ. Posters behave like media: colors stay
 fixed across themes and every dimension scales with the frame, so phones show
 the same image smaller. They are decorative; the card heading and link carry the
 name. Keep real project screenshots and recordings in their original colors
