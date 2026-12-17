@@ -566,16 +566,16 @@
       "description": "使用 Agora RTC 構建跨平臺 Flutter 視頻通話。"
     },
     "agora-gemini-mllm-go": {
-      "tagline": "使用 Go、Agora 與 Gemini 3.8 Live MLLM 構建端到端語音智能體。",
-      "description": "使用 Go、Agora 與 Gemini 3.8 Live MLLM 構建端到端語音智能體。"
+      "tagline": "使用 Go、Agora 與 Gemini Live Duplex 1 MLLM 構建端到端語音智能體。",
+      "description": "使用 Go、Agora 與 Gemini Live Duplex 1 MLLM 構建端到端語音智能體。也可以透過模型選單選擇 Gemini Live 1、Gemini 4 Live 與 Gemini 3.8 系列模型。"
     },
     "agora-gemini-mllm-nextjs": {
-      "tagline": "使用 Next.js、Agora 與 Gemini 3.8 Live MLLM 構建端到端語音智能體。",
-      "description": "使用 Next.js、Agora 與 Gemini 3.8 Live MLLM 構建端到端語音智能體。"
+      "tagline": "使用 Next.js、Agora 與 Gemini Live Duplex 1 MLLM 構建端到端語音智能體。",
+      "description": "使用 Next.js、Agora 與 Gemini Live Duplex 1 MLLM 構建端到端語音智能體。也可以透過模型選單選擇 Gemini Live 1、Gemini 4 Live 與 Gemini 3.8 系列模型。"
     },
     "agora-gemini-mllm-python": {
-      "tagline": "使用 Python、Agora 與 Gemini 3.8 Live MLLM 構建端到端語音智能體。",
-      "description": "使用 Python、Agora 與 Gemini 3.8 Live MLLM 構建端到端語音智能體。"
+      "tagline": "使用 Python、Agora 與 Gemini Live Duplex 1 MLLM 構建端到端語音智能體。",
+      "description": "使用 Python、Agora 與 Gemini Live Duplex 1 MLLM 構建端到端語音智能體。也可以透過模型選單選擇 Gemini Live 1、Gemini 4 Live 與 Gemini 3.8 系列模型。"
     },
     "agora-gemma-voice-coach": {
       "tagline": "將 Agora 語音會話與本地 Gemma 推理層結合。",
