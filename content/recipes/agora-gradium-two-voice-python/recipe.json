@@ -1,7 +1,7 @@
 {
   "title": "Gradium Two-Voice Agent for Python",
-  "tagline": "Build a two-voice planning and brainstorming agent with Gradium TTS, Python and Agora.",
-  "description": "Create a browser app backed by FastAPI where Sydney, the planner, and John, the ideas person, help you plan and brainstorm in two Gradium voices. Agora's built-in ASR hears the caller, an Agora-managed OpenAI model tags each speaker's lines, and the live transcript labels who is speaking.",
+  "tagline": "Build a two-voice agent that helps you plan a voice AI agent, with Gradium TTS, Python and Agora.",
+  "description": "Create a browser app backed by FastAPI where Sydney and John, two AI assistants from Agora, help you plan and brainstorm your own voice AI agent in two Gradium voices, from use case and persona to vendors, latency, turn-taking and testing. Agora's built-in ASR hears the caller and an Agora-managed OpenAI model writes the conversation, tagging each host's lines so Gradium speaks them in the right voice.",
   "tags": [
     "voice-ai"
   ],

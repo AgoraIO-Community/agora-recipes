@@ -582,16 +582,16 @@
       "description": "Demo Next.js que se conecta a Agora Conversational AI, transmite transcripciones y estado de llamada, y envía el razonamiento a un endpoint Gemma local."
     },
     "agora-gradium-two-voice-go": {
-      "tagline": "Crea un agente de voz de planificación y lluvia de ideas con dos voces usando Gradium TTS, Go y Agora.",
-      "description": "App web con Go y Gin donde Sydney, la planificadora, y John, el de las ideas, te ayudan a planificar y generar ideas con dos voces de Gradium. El ASR integrado de Agora escucha al usuario, un modelo de OpenAI gestionado por Agora marca las frases de cada uno y la transcripción en vivo indica quién habla."
+      "tagline": "Crea un agente de dos voces que te ayuda a planificar un agente de voz con IA, con Gradium TTS, Go y Agora.",
+      "description": "App web con Go y Gin donde Sydney y John, dos asistentes de IA de Agora, te ayudan a planificar y generar ideas para tu propio agente de voz con IA con dos voces de Gradium, desde el caso de uso y la personalidad hasta los proveedores, la latencia, los turnos de palabra y las pruebas. El ASR integrado de Agora escucha al usuario y un modelo de OpenAI gestionado por Agora escribe la conversación y marca las frases de cada uno para que Gradium las diga con la voz correcta."
     },
     "agora-gradium-two-voice-nextjs": {
-      "tagline": "Crea un agente de voz de planificación y lluvia de ideas con dos voces usando Gradium TTS, Next.js y Agora.",
-      "description": "App de voz en el navegador con un servidor Next.js donde Sydney, la planificadora, y John, el de las ideas, te ayudan a planificar y generar ideas con dos voces de Gradium. El ASR integrado de Agora escucha al usuario, un modelo de OpenAI gestionado por Agora marca las frases de cada uno y la transcripción en vivo indica quién habla."
+      "tagline": "Crea un agente de dos voces que te ayuda a planificar un agente de voz con IA, con Gradium TTS, Next.js y Agora.",
+      "description": "App de voz en el navegador con un servidor Next.js donde Sydney y John, dos asistentes de IA de Agora, te ayudan a planificar y generar ideas para tu propio agente de voz con IA con dos voces de Gradium, desde el caso de uso y la personalidad hasta los proveedores, la latencia, los turnos de palabra y las pruebas. El ASR integrado de Agora escucha al usuario y un modelo de OpenAI gestionado por Agora escribe la conversación y marca las frases de cada uno para que Gradium las diga con la voz correcta."
     },
     "agora-gradium-two-voice-python": {
-      "tagline": "Crea un agente de voz de planificación y lluvia de ideas con dos voces usando Gradium TTS, Python y Agora.",
-      "description": "App web con FastAPI donde Sydney, la planificadora, y John, el de las ideas, te ayudan a planificar y generar ideas con dos voces de Gradium. El ASR integrado de Agora escucha al usuario, un modelo de OpenAI gestionado por Agora marca las frases de cada uno y la transcripción en vivo indica quién habla."
+      "tagline": "Crea un agente de dos voces que te ayuda a planificar un agente de voz con IA, con Gradium TTS, Python y Agora.",
+      "description": "App web con FastAPI donde Sydney y John, dos asistentes de IA de Agora, te ayudan a planificar y generar ideas para tu propio agente de voz con IA con dos voces de Gradium, desde el caso de uso y la personalidad hasta los proveedores, la latencia, los turnos de palabra y las pruebas. El ASR integrado de Agora escucha al usuario y un modelo de OpenAI gestionado por Agora escribe la conversación y marca las frases de cada uno para que Gradium las diga con la voz correcta."
     },
     "agora-humming-service-example": {
       "tagline": "Explora Humming con ejemplos móviles nativos.",
