@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "slug": "tourbuddy-ai",
+  "generatedAt": "2026-12-17T03:39:23.631Z",
+  "source": {
+    "mainRepoUrl": "https://github.com/sowmyapuranik1-bot/TourBuddyAI",
+    "recipeRawUrl": ""
+  },
+  "recipeDocument": {
+    "rawUrl": "",
+    "viewUrl": "",
+    "markdown": ""
+  },
+  "primaryPrompt": "",
+  "contentUpdatedAt": "2026-12-16"
+}
