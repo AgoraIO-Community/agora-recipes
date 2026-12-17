@@ -4,7 +4,10 @@ import { locales, localePath } from "../lib/locales.ts"
 
 const origin = process.argv[2] ?? "http://localhost:3000"
 const canonical = process.env.SITE_URL ?? "https://recipes.agora.io"
-const slugs = (await fs.readdir("content/recipes", { withFileTypes: true })).filter(entry => entry.isDirectory() && !entry.name.startsWith(".")).map(entry => entry.name)
+const allSlugs = (await fs.readdir("content/recipes", { withFileTypes: true })).filter(entry => entry.isDirectory() && !entry.name.startsWith(".")).map(entry => entry.name)
+// Entries whose repository went private are hidden by the build.
+const hiddenSlugs = (await Promise.all(allSlugs.map(async slug => JSON.parse(await fs.readFile(`content/generated/recipes/${slug}.json`, "utf8").catch(() => "{}")).repository?.available === false ? slug : null))).filter(Boolean)
+const slugs = allSlugs.filter(slug => !hiddenSlugs.includes(slug))
 const metadata = new Map(await Promise.all(slugs.map(async slug => [slug, JSON.parse(await fs.readFile(`content/recipes/${slug}/recipe.json`, "utf8"))])))
 const schemas = html => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]))
 async function read(path, type = "text/html") {
@@ -59,4 +62,8 @@ const markdown = await response.text()
 assert.ok(markdown.includes("- Guide language: en") && markdown.includes("- Guide status: available"))
 assert.ok(markdown.includes("Author guide: zh-Hans"))
 assert.equal((await fetch(new URL("/recipes/nonexistent-search-test", origin))).status, 404)
+for (const slug of hiddenSlugs) {
+  assert.equal((await fetch(new URL(`/recipes/${slug}`, origin))).status, 404, `${slug}: hidden entry route`)
+  assert.ok(!sitemap.includes(`/recipes/${slug}<`), `${slug}: hidden entry sitemap`)
+}
 console.log(`Search and agent checks passed: ${slugs.length} initial-HTML directory links in each of ${locales.length} locales, ${slugs.length} detail schemas, ${guides.length} unique guide links.`)

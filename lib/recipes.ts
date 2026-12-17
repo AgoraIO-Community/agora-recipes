@@ -32,6 +32,7 @@ type GeneratedRecipeArtifact = {
     recipeUrl: string
     recipeRawUrl: string
   }
+  repository?: { url: string; available: boolean }
   recipeDocument: RecipeDocument
   documentLanguages?: DocumentLanguages
   primaryPrompt: string
@@ -293,6 +294,7 @@ function loadGeneratedArtifact(slug: string): GeneratedRecipeArtifact | null {
 }
 
 let _cache: CatalogEntry[] | null = null
+let _hidden: Set<string> | null = null
 
 function loadRecipesFromDisk(): CatalogEntry[] {
   if (!fs.existsSync(CONTENT_DIR)) {
@@ -307,7 +309,8 @@ function loadRecipesFromDisk(): CatalogEntry[] {
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
     .map((entry) => entry.name)
 
-  const recipes: CatalogEntry[] = slugs.map((slug) => {
+  const hidden = new Set<string>()
+  const recipes: CatalogEntry[] = slugs.flatMap((slug) => {
     const metaPath = path.join(CONTENT_DIR, slug, "recipe.json")
 
     if (!fs.existsSync(metaPath)) {
@@ -324,7 +327,13 @@ function loadRecipesFromDisk(): CatalogEntry[] {
     }
     assertValidMeta(slug, meta)
 
-    const generated = meta.recipeUrl ? loadGeneratedArtifact(slug) : null
+    // The build hides entries whose repository is private, deleted, or missing.
+    const artifact = loadGeneratedArtifact(slug)
+    if (artifact?.repository?.available === false) {
+      hidden.add(slug)
+      return []
+    }
+    const generated = meta.recipeUrl ? artifact : null
     const fallbackDocument = {
       rawUrl: githubViewUrlToRawUrl(meta.recipeUrl ?? ""),
       viewUrl: rawGithubUrlToViewUrl(githubViewUrlToRawUrl(meta.recipeUrl ?? "")),
@@ -333,7 +342,7 @@ function loadRecipesFromDisk(): CatalogEntry[] {
     }
     const recipeDocument = generated?.recipeDocument ?? fallbackDocument
 
-    return {
+    return [{
       slug,
       generatedAt: generated?.generatedAt,
       contentUpdatedAt: generated?.contentUpdatedAt,
@@ -341,9 +350,10 @@ function loadRecipesFromDisk(): CatalogEntry[] {
       ...(generated?.documentLanguages ? { documentLanguages: generated.documentLanguages } : {}),
       primaryPrompt: buildPrimaryPrompt(meta, recipeDocument, slug),
       ...meta,
-    }
+    }]
   })
 
+  _hidden = hidden
   recipes.sort((a, b) => (a.updated < b.updated ? 1 : -1))
   return recipes
 }
@@ -355,6 +365,12 @@ export function getEntryModified(entry: CatalogEntry): string {
 export function getAllEntries(): CatalogEntry[] {
   if (!_cache) _cache = loadRecipesFromDisk()
   return _cache
+}
+
+/** Entries kept out of every public surface because their repository is no longer public. */
+export function getHiddenEntrySlugs(): ReadonlySet<string> {
+  getAllEntries()
+  return _hidden!
 }
 
 export function getAllRecipes(): Recipe[] {
