@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "slug": "propertyops",
+  "generatedAt": "2026-12-17T09:32:39.974Z",
+  "source": {
+    "mainRepoUrl": "https://github.com/m-prabhu/PropertyOps",
+    "recipeRawUrl": ""
+  },
+  "repository": {
+    "url": "https://github.com/m-prabhu/PropertyOps",
+    "available": true
+  },
+  "recipeDocument": {
+    "rawUrl": "",
+    "viewUrl": "",
+    "markdown": ""
+  },
+  "primaryPrompt": "",
+  "contentUpdatedAt": "2026-12-17"
+}
