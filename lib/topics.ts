@@ -1,7 +1,7 @@
 import "server-only"
 import fs from "node:fs"
 import path from "node:path"
-import { getAllEntries } from "./recipes"
+import { getAllEntries, getHiddenEntrySlugs } from "./recipes"
 import { getT } from "./i18n"
 import type { Locale } from "./locales"
 
@@ -32,6 +32,7 @@ export function getAllTopics(): Topic[] {
   if (cached) return cached
   const directory = path.join(process.cwd(), "content/topics")
   const entries = new Set(getAllEntries().map(entry => entry.slug))
+  const hidden = getHiddenEntrySlugs()
   cached = fs.readdirSync(directory, { withFileTypes: true }).filter(file => file.isDirectory() && !file.name.startsWith(".")).map(file => {
     const topic = { ...JSON.parse(fs.readFileSync(path.join(directory, file.name, "topic.json"), "utf8")), slug: file.name } as Topic
     const fail = (field: string): never => { throw new Error(`[topics] ${file.name}: invalid ${field}`) }
@@ -48,6 +49,7 @@ export function getAllTopics(): Topic[] {
     if (topic.starts && topic.ends && topic.starts > topic.ends) fail("date order")
     if (topic.sourceUrl && !https(topic.sourceUrl)) fail("sourceUrl")
     if (!Array.isArray(topic.members)) fail("members")
+    topic.members = topic.members.filter(member => !hidden.has(member?.slug))
     const seen = new Set<string>()
     for (const member of topic.members) {
       if (!member || !entries.has(member.slug) || seen.has(member.slug)) fail("member reference")

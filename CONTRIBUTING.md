@@ -23,7 +23,7 @@ Review and publication are tracked in the submitted PR. Maintainers review the m
 
 Before approving, the maintainer checks:
 
-1. At least one supplied material is public and usable. List real device/account requirements; omit unavailable materials instead of inventing them.
+1. At least one supplied material is public and usable. Repositories must stay public; the build hides entries whose repository is private or deleted. List real device/account requirements; omit unavailable materials instead of inventing them.
 2. Author credit is correct. Reuse an existing entry when updating a published project; do not create a second identity just for its guide or translation.
 3. Any Topic association is explicit and uses an existing Topic. Current Topics appear first in the site selector; ended activities are grouped separately. Historical work may reference an ended activity without claiming new registration or an award. Technical tags do not create membership.
 4. Metadata and generated guide artifacts pass the checks below. Content changes require `npm run build`; code changes also require lint and independent types.
@@ -259,7 +259,9 @@ Do not add local guide Markdown for a new entry or hand-edit `content/generated/
 npm run build
 ```
 
-The build runs `npm run recipes:build`. It fetches only configured guides, expands relative Markdown links from their actual source location, and writes generated artifacts. Demo-, video-, and source-only entries do not fetch a guide or produce a missing-guide error. A private or unavailable guide records a fetch error while leaving the entry metadata usable. No runtime GitHub fetch is needed for reading.
+The build runs `npm run recipes:build`. It fetches only configured guides, expands relative Markdown links from their actual source location, and writes generated artifacts. Demo-, video-, and source-only entries do not fetch a guide or produce a missing-guide error. A guide that cannot be fetched records a fetch error while leaving the entry metadata usable. No runtime GitHub fetch is needed for reading.
+
+Repositories must stay public; the build hides entries whose repository is private or deleted. For each GitHub repository (`mainRepoUrl`, or the repository of a GitHub `recipeUrl`), the build makes one anonymous check of the repository page, or a REST API check when `GITHUB_TOKEN` is set (a token-visible private repository still counts as private). Only a 404 hides an entry: it disappears from the homepage, directory, search, detail routes, related entries, Topics, recommendations, sitemap, LLM indexes, and `/api/v1/recipes`, and its generated artifact keeps no guide copy. The build log names each hidden slug and repository. Renamed repositories that redirect stay visible. Rate limits, server errors, and network failures keep the last recorded state with a warning. Entries without a GitHub URL are unaffected. Keep the `recipe.json`; the entry returns on the next build once the repository is public again.
 
 Commit the generated artifact for a new or changed guide with its metadata. Avoid unrelated generated refreshes in a focused PR.
 
@@ -277,6 +279,7 @@ After building, start the site and run `node scripts/check-llm-discovery.mjs htt
 
 - Metadata is valid JSON; the slug is stable and kebab-case.
 - Each supplied material opens a real public destination.
+- The implementation repository is public; the build hides entries whose repository is private or deleted.
 - Guide-relative links resolve from that guide's folder.
 - Original author credit and submissions remain intact.
 - Unavailable materials are omitted; content cards link only Popular Use Cases membership to the localized collection page.

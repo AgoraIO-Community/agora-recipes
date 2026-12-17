@@ -91,7 +91,9 @@ Generated artifacts include:
 - `recipeDocument.markdown` — fetched markdown with relative links expanded.
 - `primaryPrompt` — the full recipe prompt copied from the recipe page.
 
-If the recipe repository is private or the configured file path is wrong, unauthenticated raw GitHub fetches may fail. The build records the fetch error in the generated artifact so the catalog can still render the recipe metadata, but the markdown section will show that the recipe document is unavailable.
+If the configured file path is wrong, the raw GitHub fetch fails. The build records the fetch error in the generated artifact so the catalog can still render the recipe metadata, but the markdown section will show that the recipe document is unavailable.
+
+Repositories must stay public; the build hides entries whose repository is private or deleted. The build checks each GitHub repository once (anonymously, or through the REST API when `GITHUB_TOKEN` is set) and records `repository.available` in the artifact. Only a 404 (or a private repository seen through the token) hides the entry from every public surface and clears its guide copy; redirects for renamed repositories stay visible, and rate limits, server errors, or network failures keep the last recorded state. Do not delete the `recipe.json` of a hidden entry.
 
 ## `recipe.json` Contract
 
@@ -136,6 +138,7 @@ Optional `demoUrl` is an absolute HTTPS link to an existing web demo or native d
 - `platforms`, `useCases`, and `capabilities` use existing labels when appropriate.
 - At least one public material is provided; unavailable optional fields are omitted.
 - When supplied, `mainRepoUrl` points to the implementation repository root.
+- The implementation repository is public. Repositories must stay public; the build hides entries whose repository is private or deleted.
 - When supplied, `recipeUrl` points to public Markdown, preferably a GitHub `blob` URL, with a valid `difficulty`.
 - Relative links inside a guide make sense when resolved from its source folder.
 - Images come from the project's GitHub repo as a commit-pinned `raw.githubusercontent.com` URL, or from S3. Do not add images to `public/` or link them from a deployed demo (for example a Vercel public folder). See [Image hosting in CONTRIBUTING.md](CONTRIBUTING.md#image-hosting).

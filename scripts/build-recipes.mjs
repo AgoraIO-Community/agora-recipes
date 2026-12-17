@@ -1,6 +1,7 @@
 import { contentModifiedAt } from "../lib/recipe-freshness.mjs"
 import { discoverDocumentLanguages } from "../lib/document-languages.mjs"
 import { buildRecipePrompt } from "../lib/recipe-prompt.mjs"
+import { checkRepositories, githubRepositoryUrl, resolveRepository } from "../lib/repository-availability.mjs"
 import fs from "node:fs/promises"
 import path from "node:path"
 
@@ -22,9 +23,25 @@ async function main() {
   await fs.mkdir(outputDir, { recursive: true })
   await fs.writeFile(path.join(outputDir, ".gitkeep"), "", "utf8")
 
+  const repositoryUrls = new Map()
+  for (const slug of slugs) {
+    const url = githubRepositoryUrl(JSON.parse(await fs.readFile(path.join(contentDir, slug, "recipe.json"), "utf8")))
+    if (url) repositoryUrls.set(slug, url)
+  }
+  const checks = await checkRepositories(repositoryUrls.values(), { token: process.env.GITHUB_TOKEN || undefined })
+  console.log(`[recipes] checked ${checks.size} GitHub repositor${checks.size === 1 ? "y" : "ies"}${process.env.GITHUB_TOKEN ? " with GITHUB_TOKEN" : " anonymously"}`)
+
   const results = []
   for (const slug of slugs) {
-    const artifact = await buildRecipeArtifact({ slug, contentDir, previous: previous.get(slug) })
+    const url = repositoryUrls.get(slug)
+    let repository
+    if (url) {
+      const check = checks.get(url)
+      repository = resolveRepository(url, check, previous.get(slug)?.repository)
+      if (check.status === "unknown") console.warn(`[recipes] ${slug}: could not verify ${url} (${check.reason}); keeping ${repository.available ? "visible" : "hidden"}`)
+      if (!repository.available) console.warn(`[recipes] ${slug}: hidden because ${url} is private, deleted, or missing${check.status === "unknown" ? " (last known state)" : ` (${check.reason})`}`)
+    }
+    const artifact = await buildRecipeArtifact({ slug, contentDir, previous: previous.get(slug), repository })
     await writeJson(path.join(outputDir, `${slug}.json`), artifact)
     results.push(artifact)
   }
@@ -33,7 +50,7 @@ async function main() {
     `[recipes] generated ${results.length} artifact${results.length === 1 ? "" : "s"} in ${path.relative(ROOT_DIR, outputDir)}`,
   )
   for (const artifact of results) {
-    if (artifact.recipeDocument.fetchError) {
+    if (artifact.recipeDocument.fetchError && artifact.repository?.available !== false) {
       console.warn(
         `[recipes] ${artifact.slug}: ${artifact.recipeDocument.fetchError}`,
       )
@@ -64,17 +81,19 @@ async function getRecipeSlugs(contentDir) {
     .sort((a, b) => a.localeCompare(b))
 }
 
-async function buildRecipeArtifact({ slug, contentDir, previous }) {
+async function buildRecipeArtifact({ slug, contentDir, previous, repository }) {
   const metaPath = path.join(contentDir, slug, "recipe.json")
   const meta = JSON.parse(await fs.readFile(metaPath, "utf8"))
   if (meta.recipeUrl && !meta.mainRepoUrl) {
     const match = meta.recipeUrl.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\//)
     if (match) meta.mainRepoUrl = `https://github.com/${match[1]}`
   }
+  const hidden = repository?.available === false
   const recipeRawUrl = githubViewUrlToRawUrl(meta.recipeUrl ?? "")
   const recipeViewUrl = rawGithubUrlToViewUrl(recipeRawUrl)
-  const { markdown, fetchError } = recipeRawUrl ? await fetchRecipeMarkdown(recipeRawUrl) : { markdown: "", fetchError: null }
-  const languageInfo = recipeRawUrl ? await discoverDocumentLanguages({ sourceUrl: recipeViewUrl, markdown, mapping: languageMappings[slug], fetchDocument: fetchDocumentVersion }) : undefined
+  // A hidden entry keeps no copy of its former guide.
+  const { markdown, fetchError } = hidden ? { markdown: "", fetchError: recipeRawUrl ? "Repository is private or unavailable." : null } : recipeRawUrl ? await fetchRecipeMarkdown(recipeRawUrl) : { markdown: "", fetchError: null }
+  const languageInfo = recipeRawUrl && !hidden ? await discoverDocumentLanguages({ sourceUrl: recipeViewUrl, markdown, mapping: languageMappings[slug], fetchDocument: fetchDocumentVersion }) : undefined
   const documentLanguages = languageInfo && (languageInfo.originalLanguage || Object.keys(languageInfo.versions).length) ? languageInfo : undefined
   const normalizedMarkdown = markdown
     ? expandMarkdownLinks(markdown, recipeViewUrl)
@@ -95,6 +114,7 @@ async function buildRecipeArtifact({ slug, contentDir, previous }) {
       recipeUrl: meta.recipeUrl,
       recipeRawUrl,
     },
+    ...(repository ? { repository } : {}),
     recipeDocument,
     ...(documentLanguages ? { documentLanguages } : {}),
     primaryPrompt: buildRecipePrompt(meta, recipeDocument, slug),

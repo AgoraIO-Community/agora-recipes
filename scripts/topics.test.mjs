@@ -5,7 +5,7 @@ import path from 'node:path'
 import test from 'node:test'
 import ts from 'typescript'
 
-const source = (await readFile(new URL('../lib/topics.ts', import.meta.url), 'utf8')).replace('import "server-only"', '').replace('import { getAllEntries } from "./recipes"', 'const getAllEntries = () => [{ slug: "shared-entry" }]') .replace('import { getT } from "./i18n"', 'const getT = () => value => value')
+const source = (await readFile(new URL('../lib/topics.ts', import.meta.url), 'utf8')).replace('import "server-only"', '').replace('import { getAllEntries, getHiddenEntrySlugs } from "./recipes"', 'const getAllEntries = () => [{ slug: "shared-entry" }]; const getHiddenEntrySlugs = () => new Set(["hidden-entry"])') .replace('import { getT } from "./i18n"', 'const getT = () => value => value')
 async function load(topics, assets = []) {
   const root = await mkdtemp(path.join(tmpdir(), 'recipes-topics-'))
   try {
@@ -50,4 +50,8 @@ test('only ended activities are archived; ordinary collections remain current', 
     ongoing: { ...base, kind: 'activity', status: 'active' },
   })
   assert.deepEqual(result.completed.sort(), ['completed', 'ended'])
+})
+test('members hidden by a private repository drop out instead of failing validation', async () => {
+  const result = await load({ example: { ...base, members: [{ slug: 'hidden-entry' }, ...base.members] } })
+  assert.deepEqual(result.topics[0].members.map(member => member.slug), ['shared-entry'])
 })
