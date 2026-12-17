@@ -99,7 +99,7 @@
     "Original video": "Vídeo original",
     "Loading video…": "Carregando vídeo…",
     "Try again": "Tentar novamente",
-    "Read recipe": "Ler receita",
+    "View recipe": "Ver receita",
     "Back to recipes": "Voltar para receitas",
     "Back to results": "Voltar aos resultados",
     "Recipe not found": "Receita não encontrada",
@@ -576,7 +576,10 @@
     "Categories": "Categorias",
     "Live demos": "Demos ao vivo",
     "Videos": "Vídeos",
-    "More collections": "Mais coleções"
+    "More collections": "Mais coleções",
+    "Pause rotation": "Pausar rotação",
+    "Resume rotation": "Retomar rotação",
+    "Up next": "A seguir"
   },
   "entries": {
     "ag-iot-ios-app": {

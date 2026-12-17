@@ -99,7 +99,7 @@
     "Original video": "元の動画",
     "Loading video…": "動画を読み込んでいます…",
     "Try again": "再試行",
-    "Read recipe": "実装ガイドを読む",
+    "View recipe": "実装ガイドを見る",
     "Back to recipes": "一覧に戻る",
     "Back to results": "検索結果に戻る",
     "Recipe not found": "プロジェクトが見つかりません",
@@ -576,7 +576,10 @@
     "Categories": "カテゴリー",
     "Live demos": "ライブデモ",
     "Videos": "動画",
-    "More collections": "その他のコレクション"
+    "More collections": "その他のコレクション",
+    "Pause rotation": "自動切り替えを一時停止",
+    "Resume rotation": "自動切り替えを再開",
+    "Up next": "次の作品"
   },
   "entries": {
     "ag-iot-ios-app": {

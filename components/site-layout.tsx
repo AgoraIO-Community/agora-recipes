@@ -12,6 +12,7 @@ import { siteUrl } from "@/lib/site"
 import { themeInitScript } from "@/lib/theme"
 import { topicNames } from "@/lib/topics"
 import { PrivacyProvider } from "@/components/privacy-provider"
+import { PageTransition } from "@/components/page-transition"
 
 const shouldLoadAnalytics =
   analyticsEnabled(process.env.NODE_ENV, process.env.VERCEL, process.env.VERCEL_ENV)
@@ -107,7 +108,7 @@ export default function RootLayout({
         <AnalyticsProvider enabled={shouldLoadAnalytics} productionOrigin={siteUrl.origin} topics={Object.keys(topics)}>
         <SiteHeader topics={topics} />
         <main id="main-content" className="flex-1">
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
         <SiteFooter topics={topics} />
         </AnalyticsProvider>

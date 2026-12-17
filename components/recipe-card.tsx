@@ -14,6 +14,7 @@ import { RecipeGeneratedCover } from "@/components/recipe-generated-cover"
 import { GlassSurface } from "@/components/design-system/glass-surface"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Glow } from "@/components/ui/glow"
 import { IconButton } from "@/components/ui/icon-button"
 import { ButtonGroup } from "@/components/ui/button-group"
 import type { RecipeSummary } from "@/lib/recipe-discovery"
@@ -86,9 +87,10 @@ export function RecipeCover({ recipe, title, href, loading, poster = "poster" }:
     {recipe.demoUrl && !media?.videoUrl && <Badge className="recipe-cover__label recipe-cover__demo ag-overlay" aria-hidden="true">{t("Open demo")}</Badge>}
     {media?.videoUrl && <span className="recipe-cover__play" aria-hidden="true"><span className="recipe-cover__play-control"><GlassSurface material="liquid" className="ag-floating-control recipe-cover__play-material" /><Play fill="currentColor" className="recipe-cover__play-icon" /><span className="recipe-cover__play-caption"><Play fill="currentColor" /><span>{t("Watch video")}</span></span></span></span>}
   </div>
-  return <div className="recipe-cover-frame" data-has-demo={Boolean(recipe.demoUrl) || undefined} onPointerEnter={startPreview} onPointerLeave={stopPreview} onPointerDown={stopPreview} onClick={stopPreview}>
+  return <div className="recipe-cover-frame" data-glow data-has-demo={Boolean(recipe.demoUrl) || undefined} onPointerEnter={startPreview} onPointerLeave={stopPreview} onPointerDown={stopPreview} onClick={stopPreview}>
     {recipe.isPicked && <Badge variant="announcement" shape="ribbon" className="recipe-cover__pick">FEATURED</Badge>}
     {media?.videoUrl ? <DialogTrigger asChild><button type="button" className="recipe-cover-link" data-cover-action="video" aria-label={t("Watch {title} video", { title })}>{cover}</button></DialogTrigger> : recipe.demoUrl ? <AttributionLink href={recipe.demoUrl} className="recipe-cover-link" data-material="demo" {...demoLinkProps} aria-label={t("Try {title} demo (opens in a new tab)", { title })}>{cover}</AttributionLink> : <Link prefetch={false} href={href} className="recipe-cover-link" aria-label={t("Open {title} recipe", { title })}>{cover}</Link>}
+    <Glow edge />
     {media?.videoUrl && recipe.demoUrl && <AttributionLink href={recipe.demoUrl} className="recipe-cover__demo-action" data-material="demo" {...demoLinkProps} aria-label={t("Try {title} demo (opens in a new tab)", { title })}><Badge className="ag-overlay">{t("Open demo")}</Badge></AttributionLink>}
   </div>
 }

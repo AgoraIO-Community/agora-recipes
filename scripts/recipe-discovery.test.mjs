@@ -226,3 +226,24 @@ test('the numbered row keeps the Popular Use Cases order and the hub counts what
   assert.deepEqual(rows.stats, { projects: recipes.length, demos: recipes.filter(recipe => recipe.demoUrl).length, videos: recipes.filter(recipe => recipe.showcase?.videoUrl).length })
   for (const id of starterCategories) assert.ok(categories.some(category => category.id === id), `${id} is a declared category`)
 })
+
+test('the Start building strip links every SDK quickstart platform and model provider to matching entries', async () => {
+  const { starterTiles } = await import('../lib/recipe-discovery.ts')
+  const { platforms, providers } = starterTiles(recipes)
+  const sdks = recipes.filter(recipe => recipe.category === 'sdk-quickstarts'), models = recipes.filter(recipe => recipe.category === 'model-starters')
+  assert.deepEqual([...new Set(platforms.map(tile => tile.platform))].sort(), [...new Set(sdks.map(recipe => recipe.platforms[0]))].sort(), 'one tile per leading platform')
+  for (const tile of platforms) {
+    const matches = discoverRecipes(recipes, { ...defaultFilters, category: 'sdk-quickstarts', platforms: [tile.platform] })
+    assert.equal(tile.count, matches.length, `${tile.platform}: the count is what its directory link shows`)
+    assert.equal(tile.entry?.slug, matches.length === 1 ? matches[0].slug : undefined, `${tile.platform}: a single quickstart opens directly`)
+  }
+  assert.ok(sdks.every(recipe => platforms.some(tile => recipe.platforms.includes(tile.platform))), 'every quickstart is reachable from a tile')
+  assert.ok(providers.length >= 3)
+  for (const tile of providers) {
+    const matches = discoverRecipes(recipes, { ...defaultFilters, category: 'model-starters', capabilities: [tile.capability] })
+    assert.equal(tile.count, matches.length, tile.label)
+    assert.ok(tile.count > 0 && tile.platforms.length > 0, tile.label)
+  }
+  assert.ok(models.every(recipe => providers.some(tile => recipe.capabilities.includes(tile.capability))), 'every model starter is reachable from a provider tile')
+  assert.deepEqual(starterTiles([]), { platforms: [], providers: [] })
+})

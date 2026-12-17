@@ -22,6 +22,7 @@ const buttonVariants = cva("ag-button", {
     size: {
       default: "ag-control-sm",
       sm: "ag-control-sm",
+      md: "ag-control-md",
       lg: "ag-control-lg",
       xs: "ag-control-sm",
       icon: "ag-control-sm ag-icon-button",
