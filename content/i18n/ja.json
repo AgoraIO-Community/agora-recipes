@@ -559,7 +559,16 @@
     "Browse all {count} projects": "{count} 件のプロジェクトをすべて見る",
     "Browse categories": "カテゴリから探す",
     "All categories": "すべてのカテゴリ",
-    "Product area": "プロダクト領域"
+    "Product area": "プロダクト領域",
+    "Browse by category": "カテゴリから探す",
+    "Browse all": "すべて表示",
+    "Jump to {title}, {count} projects": "{title}へ移動、{count} 件のプロジェクト",
+    "New and freshly updated projects across every category.": "すべてのカテゴリの新着・更新プロジェクト。",
+    "Featured projects": "注目のプロジェクト",
+    "Previous featured project": "前の注目プロジェクト",
+    "Next featured project": "次の注目プロジェクト",
+    "Show {title}": "{title} を表示",
+    "Showing {title}, {index} of {count}": "{title} を表示中（{index} / {count}）"
   },
   "entries": {
     "ag-iot-ios-app": {

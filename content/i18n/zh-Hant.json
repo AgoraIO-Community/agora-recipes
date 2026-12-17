@@ -559,7 +559,16 @@
     "Browse all {count} projects": "瀏覽全部 {count} 個專案",
     "Browse categories": "依類別瀏覽",
     "All categories": "全部類別",
-    "Product area": "產品方向"
+    "Product area": "產品方向",
+    "Browse by category": "依分類瀏覽",
+    "Browse all": "瀏覽全部",
+    "Jump to {title}, {count} projects": "跳至{title}，{count} 個專案",
+    "New and freshly updated projects across every category.": "各分類中新增和最近更新的專案。",
+    "Featured projects": "精選專案",
+    "Previous featured project": "上一個精選專案",
+    "Next featured project": "下一個精選專案",
+    "Show {title}": "顯示 {title}",
+    "Showing {title}, {index} of {count}": "正在顯示 {title}，第 {index} 個，共 {count} 個"
   },
   "entries": {
     "ag-iot-ios-app": {

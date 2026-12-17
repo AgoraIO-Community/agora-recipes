@@ -277,7 +277,7 @@ export function catalogVisibleCount(params: URLSearchParams, total: number) {
   return Math.min(total, Number.isSafeInteger(requested) && requested >= CATALOG_BATCH_SIZE ? requested : CATALOG_BATCH_SIZE)
 }
 
-// The homepage opens on browse rows. Any query, refinement, sort, list view or
+// The homepage opens on the browse hub. Any query, refinement, sort, list view or
 // loaded-count link shows the search-and-filter directory instead.
 export function catalogMode(params: URLSearchParams): "browse" | "search" {
   const { query, ...filters } = readDiscoveryFilters(params)
@@ -289,6 +289,7 @@ export function catalogMode(params: URLSearchParams): "browse" | "search" {
 export const BROWSE_ROW_LIMIT = 12
 export function browseRows(recipes: RecipeSummary[]) {
   return {
+    recent: discoverRecipes(recipes, { ...defaultFilters, sort: "updated" }).slice(0, BROWSE_ROW_LIMIT),
     featured: recipes.filter(recipe => recipe.recommendedOrder !== undefined).sort((a, b) => a.recommendedOrder! - b.recommendedOrder!),
     categories: categories.map(category => {
       const entries = discoverRecipes(recipes, { ...defaultFilters, category: category.id })

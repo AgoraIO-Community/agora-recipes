@@ -208,6 +208,7 @@ test('browse rows lead with the curated order, then every category in its declar
   const rows = browseRows(recipes)
   assert.deepEqual(rows.featured.map(recipe => recipe.slug), curated.map(entry => entry.slug))
   assert.deepEqual(rows.categories.map(row => row.id), categories.map(category => category.id))
+  assert.deepEqual(rows.recent.map(recipe => recipe.slug), search('', { sort: 'updated' }).slice(0, BROWSE_ROW_LIMIT).map(recipe => recipe.slug), 'the recent row uses the Recently updated sort')
   for (const row of rows.categories) {
     const all = search('', { category: row.id })
     assert.equal(row.total, all.length)

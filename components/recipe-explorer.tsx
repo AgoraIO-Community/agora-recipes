@@ -7,7 +7,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { ArrowDownWideNarrow, ArrowLeft, Grid2X2, List, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react"
 import { CatalogSearch } from "@/components/catalog-search"
 import { RecipeCard } from "@/components/recipe-card"
-import { CatalogBrowse } from "@/components/catalog-browse"
+import { BrowseRowList, BrowseSpotlight, browseRowId, jumpToBrowseRow } from "@/components/catalog-browse"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SelectionIndicator } from "@/components/ui/selection-indicator"
@@ -26,7 +26,7 @@ import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { catalogPositionKey, pushCatalogSearch, rememberCatalogPosition, replaceCatalogSearch, useCatalogSearch } from "@/hooks/use-catalog-location"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { useGuideSearch } from "@/hooks/use-guide-search"
-import { CATALOG_BATCH_SIZE, catalogMode, catalogVisibleCount, defaultFilters, discoverRecipes, legacyTopics, productAreas, readDiscoveryFilters, writeDiscoveryFilters, type DiscoveryFilters, type RecipeSummary } from "@/lib/recipe-discovery"
+import { CATALOG_BATCH_SIZE, browseRows, catalogMode, catalogVisibleCount, defaultFilters, discoverRecipes, legacyTopics, productAreas, readDiscoveryFilters, writeDiscoveryFilters, type DiscoveryFilters, type RecipeSummary } from "@/lib/recipe-discovery"
 import { categories } from "@/lib/categories.mjs"
 import { basicSearchTerm, basicSearchVocabulary } from "@/lib/basic-analytics"
 
@@ -154,8 +154,10 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
   const visible = filtered.slice(0, visibleCount)
   // A draft query leaves the browse rows before its debounced URL update.
   const browsing = !embedded && !query.trim() && catalogMode(params) === "browse"
+  const rows = useMemo(() => browsing ? browseRows(catalogRecipes) : undefined, [browsing, catalogRecipes])
   const transition = useRef<"results" | "focus-results" | "focus-browse" | null>(null)
   const mastheadHeading = useRef<HTMLHeadingElement>(null)
+  const mastheadRef = useRef<HTMLDivElement>(null)
   const resultsHeading = useRef<HTMLHeadingElement>(null)
   // A visitor-initiated switch starts the new view at its top; focus follows a
   // control that the switch removes.
@@ -169,7 +171,7 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
       return
     }
     // The toolbar may be stuck; the masthead above it keeps its place in the flow.
-    const masthead = barRef.current?.previousElementSibling
+    const masthead = mastheadRef.current
     if (masthead) {
       const top = masthead.getBoundingClientRect().bottom + window.scrollY - (document.querySelector(".site-header")?.getBoundingClientRect().height ?? 0)
       if (window.scrollY > top) window.scrollTo({ top, behavior: "instant" })
@@ -288,18 +290,20 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
     replaceCatalogSearch(nextParams)
   }
   // Row and directory links are navigations: Back returns to the previous view.
-  function directoryParams(category?: string) {
-    const next = writeDiscoveryFilters({ ...defaultFilters, category: category ?? "all" }, params)
+  type DirectoryTarget = { category?: string; sort?: "updated" }
+  function directoryParams({ category, sort }: DirectoryTarget = {}) {
+    const next = writeDiscoveryFilters({ ...defaultFilters, category: category ?? "all", sort: sort ?? defaultFilters.sort }, params)
     next.delete("all")
-    if (category) next.delete("loaded")
+    if (category || sort) next.delete("loaded")
     else next.set("loaded", String(CATALOG_BATCH_SIZE))
     return next
   }
-  function openDirectory(category?: string) {
+  function openDirectory(target: DirectoryTarget = {}) {
     rememberCatalogPosition()
-    if (category) capture("catalog_action", { action: "filter", placement: "catalog", result_count: recipes.filter(recipe => recipe.category === category).length })
+    if (target.category) capture("catalog_action", { action: "filter", placement: "catalog", result_count: recipes.filter(recipe => recipe.category === target.category).length })
+    else if (target.sort) capture("catalog_action", { action: "sort", placement: "catalog", result_count: recipes.length })
     transition.current = "focus-results"
-    pushCatalogSearch(directoryParams(category))
+    pushCatalogSearch(directoryParams(target))
   }
   function browseParams() {
     const next = writeDiscoveryFilters(defaultFilters, params)
@@ -358,20 +362,23 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
   ]
 
   return <section id="recipes" className={embedded ? "catalog catalog--embedded" : "catalog"} aria-label={embedded ? t("Collection entries") : undefined} aria-labelledby={embedded ? undefined : "recipes-heading"} onClickCapture={captureNavigation} onAuxClickCapture={captureNavigation}>
-    <div className="shell catalog-masthead">
+    <div ref={mastheadRef} className="shell catalog-masthead">
       {!embedded && <h1 id="recipes-heading" ref={mastheadHeading} tabIndex={-1}>{t("Explore projects and recipes.")}</h1>}
       {!embedded && <p>{t("Voice AI and real-time apps, with working code.")}</p>}
       <CatalogSearch value={query} composing={composing} inputRef={searchRef} onChange={updateQuery} onComposition={setComposing} onSubmit={() => commitQuery(query)} onFocus={guides.preload} filterCount={selectedCount} onFilter={button => { filterInvoker.current = button; setAdvanced(true) }} />
     </div>
-    <div ref={barRef} className="catalog-bar">
+    {rows && <BrowseSpotlight entries={rows.featured} returnTo={returnTo} />}
+    <div ref={barRef} className="catalog-bar" data-mode={browsing ? "browse" : undefined}>
       <Toolbar className="shell catalog-toolbar" aria-label={t("Browse recipes")}>
         {!embedded && (browsing
-          ? <p className="catalog-toolbar-status">{t("{count} projects", { count: catalogRecipes.length })}</p>
+          ? <h2 id="browse-categories" className="catalog-toolbar-title">{t("Browse by category")}</h2>
           : <Button asChild variant="ghost" size="sm" wrap><a href={hrefWith(browseParams())} onClick={event => { if (plainClick(event)) { event.preventDefault(); openBrowse() } }}><ArrowLeft aria-hidden="true" />{t("Browse categories")}</a></Button>)}
         <ToolbarActions className="catalog-toolbar-actions">
-        <div className="catalog-toolbar-view"><CatalogView value={filters.view} onChange={value => update("view", value)} /></div>
-        <ButtonGroup aria-label={`${t("Sort recipes")}, ${t("Filters")}`}>
-        {!mobile && <CatalogSort className="catalog-toolbar-sort" value={filters.sort} query={filters.query} onChange={value => update("sort", value)} />}
+        {browsing
+          ? <Button asChild variant="outline" size="sm"><a href={hrefWith(directoryParams())} aria-label={t("Browse all {count} projects", { count: catalogRecipes.length })} onClick={event => { if (plainClick(event)) { event.preventDefault(); openDirectory() } }}>{t("Browse all")}<span className="catalog-toolbar-count">{catalogRecipes.length}</span></a></Button>
+          : <div className="catalog-toolbar-view"><CatalogView value={filters.view} onChange={value => update("view", value)} /></div>}
+        <ButtonGroup aria-label={browsing ? t("Filters") : `${t("Sort recipes")}, ${t("Filters")}`}>
+        {!browsing && !mobile && <CatalogSort className="catalog-toolbar-sort" value={filters.sort} query={filters.query} onChange={value => update("sort", value)} />}
         <Sheet open={advanced} onOpenChange={setAdvanced}>
           <SheetTrigger asChild><IconButton variant="outline" count={selectedCount} className="catalog-filter-trigger" onClick={() => { filterInvoker.current = null }} label={selectedCount ? t("Filters, {count} active", { count: selectedCount }) : t("Filters")}><SlidersHorizontal aria-hidden="true" /></IconButton></SheetTrigger>
           <SheetContent closeLabel={t("Close filters")} side={mobile ? "bottom" : "right"} className="catalog-filter-sheet" aria-describedby={undefined} onOpenAutoFocus={event => { event.preventDefault(); filterTitle.current?.focus({ preventScroll: true }) }} onCloseAutoFocus={event => { if (filterInvoker.current?.isConnected) { event.preventDefault(); filterInvoker.current.focus() } }}>
@@ -401,8 +408,13 @@ export function RecipeExplorer({ recipes: catalogRecipes, embedded = false, topi
         </ButtonGroup>
         </ToolbarActions>
       </Toolbar>
+      {rows && <nav className="shell browse-categories" aria-labelledby="browse-categories">
+        <ul role="list">{rows.categories.map(row => <li key={row.id} data-category={row.id}>
+          <Button asChild variant="outline" size="sm"><a href={`#${browseRowId(row.id)}`} aria-label={t("Jump to {title}, {count} projects", { title: t(row.title), count: row.total })} onClick={event => { if (plainClick(event)) { event.preventDefault(); jumpToBrowseRow(row.id) } }}><span className="browse-categories__swatch" aria-hidden="true" />{t(row.title)}<span className="catalog-toolbar-count">{row.total}</span></a></Button>
+        </li>)}</ul>
+      </nav>}
     </div>
-    {browsing ? <CatalogBrowse recipes={catalogRecipes} returnTo={returnTo} hrefFor={category => hrefWith(directoryParams(category))} onCategory={openDirectory} onAll={() => openDirectory()} /> : <div className="shell">
+    {rows ? <BrowseRowList rows={rows} total={catalogRecipes.length} returnTo={returnTo} hrefFor={target => hrefWith(directoryParams(target))} onDirectory={openDirectory} /> : <div className="shell">
       <div className="catalog-results-meta" data-compact={compact}>
         <h2 id="catalog-results-heading" ref={resultsHeading} tabIndex={-1} aria-live="polite" aria-atomic="true">{searching ? t("Searching…") : filtered.length === 1 ? t("1 result") : t("{count} results", { count: filtered.length })}</h2>
         {(chips.length > 0 || filters.sort !== defaultFilters.sort) && <div className="catalog-selected" role="group" aria-label={t("Active conditions")}>

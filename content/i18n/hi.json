@@ -559,7 +559,16 @@
     "Browse all {count} projects": "सभी {count} प्रोजेक्ट देखें",
     "Browse categories": "श्रेणियाँ देखें",
     "All categories": "सभी श्रेणियाँ",
-    "Product area": "प्रोडक्ट क्षेत्र"
+    "Product area": "प्रोडक्ट क्षेत्र",
+    "Browse by category": "श्रेणी के अनुसार ब्राउज़ करें",
+    "Browse all": "सभी देखें",
+    "Jump to {title}, {count} projects": "{title} पर जाएँ, {count} प्रोजेक्ट",
+    "New and freshly updated projects across every category.": "हर श्रेणी के नए और हाल ही में अपडेट किए गए प्रोजेक्ट।",
+    "Featured projects": "चुनिंदा प्रोजेक्ट",
+    "Previous featured project": "पिछला चुनिंदा प्रोजेक्ट",
+    "Next featured project": "अगला चुनिंदा प्रोजेक्ट",
+    "Show {title}": "{title} दिखाएँ",
+    "Showing {title}, {index} of {count}": "{title} दिखाया जा रहा है, {count} में से {index}"
   },
   "entries": {
     "ag-iot-ios-app": {

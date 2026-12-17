@@ -559,7 +559,16 @@
     "Browse all {count} projects": "Explorar todos os {count} projetos",
     "Browse categories": "Explorar categorias",
     "All categories": "Todas as categorias",
-    "Product area": "Área de produto"
+    "Product area": "Área de produto",
+    "Browse by category": "Explorar por categoria",
+    "Browse all": "Ver tudo",
+    "Jump to {title}, {count} projects": "Ir para {title}, {count} projetos",
+    "New and freshly updated projects across every category.": "Projetos novos e recém-atualizados de todas as categorias.",
+    "Featured projects": "Projetos em destaque",
+    "Previous featured project": "Projeto em destaque anterior",
+    "Next featured project": "Próximo projeto em destaque",
+    "Show {title}": "Mostrar {title}",
+    "Showing {title}, {index} of {count}": "Mostrando {title}, {index} de {count}"
   },
   "entries": {
     "ag-iot-ios-app": {
