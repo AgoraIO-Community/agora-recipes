@@ -1,0 +1,41 @@
+{
+  "title": "Rime Prism for Python",
+  "tagline": "Build a speech-to-speech voice agent with Rime Prism, Python and Agora.",
+  "description": "Create a browser app backed by FastAPI that talks with Ada, an agentic developer advocate from Agora who answers questions about building voice agents, running on Rime Prism speech-to-speech over Agora RTC and RTM, with live transcripts and direct audio that cuts about 250 to 300 ms from each reply.",
+  "tags": [
+    "voice-ai"
+  ],
+  "platforms": [
+    "Python",
+    "TypeScript"
+  ],
+  "useCases": [
+    "Quickstart",
+    "Voice AI",
+    "Multimodal"
+  ],
+  "capabilities": [
+    "Conversational AI",
+    "Voice Agent",
+    "Speech-to-Speech",
+    "Rime",
+    "Multimodal",
+    "FastAPI"
+  ],
+  "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-rime-prism-python",
+  "recipeUrl": "https://github.com/AgoraIO-Community/agora-rime-prism-python/blob/main/docs/ai/RECIPE.md",
+  "author": "Agora",
+  "updated": "2026-12-17",
+  "difficulty": "Intermediate",
+  "cli": {
+    "projectType": "python",
+    "env": {
+      "examplePath": "server/.env.example",
+      "targetPath": "server/.env",
+      "appIdKey": "AGORA_APP_ID",
+      "appCertificateKey": "AGORA_APP_CERTIFICATE"
+    },
+    "installCommand": "bun run setup",
+    "runCommand": "bun run dev"
+  }
+}

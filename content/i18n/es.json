@@ -581,6 +581,18 @@
       "tagline": "Combina sesiones de voz Agora con razonamiento Gemma local.",
       "description": "Demo Next.js que se conecta a Agora Conversational AI, transmite transcripciones y estado de llamada, y envía el razonamiento a un endpoint Gemma local."
     },
+    "agora-gradium-full-duplex-tts-go": {
+      "tagline": "Crea un agente de voz con dos presentadores que te ayudan a planificar un agente de voz con IA, con Gradium Full-Duplex TTS, Go y Agora.",
+      "description": "App web con Go y Gin donde Sydney y John, dos asistentes de IA de Agora, te ayudan a planificar y generar ideas para tu propio agente de voz con IA con dos voces distintas, desde el caso de uso y la personalidad hasta los proveedores, la latencia, los turnos de palabra y las pruebas. El ASR integrado de Agora escucha al usuario y un modelo de OpenAI gestionado por Agora escribe la conversación y marca las frases de cada uno para que Gradium Full-Duplex TTS las diga con la voz correcta."
+    },
+    "agora-gradium-full-duplex-tts-nextjs": {
+      "tagline": "Crea un agente de voz con dos presentadores que te ayudan a planificar un agente de voz con IA, con Gradium Full-Duplex TTS, Next.js y Agora.",
+      "description": "App de voz en el navegador con un servidor Next.js donde Sydney y John, dos asistentes de IA de Agora, te ayudan a planificar y generar ideas para tu propio agente de voz con IA con dos voces distintas, desde el caso de uso y la personalidad hasta los proveedores, la latencia, los turnos de palabra y las pruebas. El ASR integrado de Agora escucha al usuario y un modelo de OpenAI gestionado por Agora escribe la conversación y marca las frases de cada uno para que Gradium Full-Duplex TTS las diga con la voz correcta."
+    },
+    "agora-gradium-full-duplex-tts-python": {
+      "tagline": "Crea un agente de voz con dos presentadores que te ayudan a planificar un agente de voz con IA, con Gradium Full-Duplex TTS, Python y Agora.",
+      "description": "App web con FastAPI donde Sydney y John, dos asistentes de IA de Agora, te ayudan a planificar y generar ideas para tu propio agente de voz con IA con dos voces distintas, desde el caso de uso y la personalidad hasta los proveedores, la latencia, los turnos de palabra y las pruebas. El ASR integrado de Agora escucha al usuario y un modelo de OpenAI gestionado por Agora escribe la conversación y marca las frases de cada uno para que Gradium Full-Duplex TTS las diga con la voz correcta."
+    },
     "agora-humming-service-example": {
       "tagline": "Explora Humming con ejemplos móviles nativos.",
       "description": "Referencias de audio de Humming para Android e iOS. Necesitan el SDK de servicio y la configuración de proyecto compatibles."
@@ -604,6 +616,18 @@
     "agora-python-rtc-quickstart": {
       "tagline": "Conecta Python con un flujo de Agora RTC.",
       "description": "Inicio rápido de Python para ejecutar un ejemplo sencillo de Agora RTC y comprobar la conexión con canales en tiempo real."
+    },
+    "agora-rime-prism-go": {
+      "tagline": "Crea un agente de voz de voz a voz con Rime Prism, Go y Agora.",
+      "description": "App web con Go y Gin para hablar con Ada, una developer advocate agéntica de Agora que responde preguntas sobre cómo crear agentes de voz, sobre Rime Prism (voz a voz) mediante Agora RTC y RTM. Incluye transcripciones en vivo y audio directo, que recorta unos 250-300 ms en cada respuesta."
+    },
+    "agora-rime-prism-nextjs": {
+      "tagline": "Crea un agente de voz de voz a voz con Rime Prism, Next.js y Agora.",
+      "description": "App de voz en el navegador con un servidor Next.js para hablar con Ada, una developer advocate agéntica de Agora que responde preguntas sobre cómo crear agentes de voz, sobre Rime Prism (voz a voz) mediante Agora RTC y RTM. Incluye transcripciones en vivo y audio directo, que recorta unos 250-300 ms en cada respuesta."
+    },
+    "agora-rime-prism-python": {
+      "tagline": "Crea un agente de voz de voz a voz con Rime Prism, Python y Agora.",
+      "description": "App web con FastAPI para hablar con Ada, una developer advocate agéntica de Agora que responde preguntas sobre cómo crear agentes de voz, sobre Rime Prism (voz a voz) mediante Agora RTC y RTM. Incluye transcripciones en vivo y audio directo, que recorta unos 250-300 ms en cada respuesta."
     },
     "agora-rn-rtc-quickstart": {
       "tagline": "Crea videollamadas móviles con React Native y Agora RTC.",
