@@ -1,7 +1,7 @@
 {
   "title": "Voice Shopping Assistant",
-  "tagline": "Try an outbound sales call for office headsets.",
-  "description": "Play the customer on a simulated call from Jamie, an office headset sales representative. Discuss your team’s purchasing needs, compare live Shopify offers, and try a simulated sales handoff by agreeing to follow-up.",
+  "tagline": "Shop the Northline sample storefront by voice.",
+  "description": "Ask Jamie to compare products, show colors and update your cart. Review a simulated checkout without placing an order or making a payment. The recipe includes an optional read-only Shopify catalog.",
   "tags": [
     "voice-ai"
   ],
@@ -9,8 +9,8 @@
     "TypeScript"
   ],
   "useCases": [
-    "Shopping",
-    "Sales",
+    "Voice Shopping",
+    "E-commerce",
     "Voice AI"
   ],
   "capabilities": [
@@ -19,13 +19,15 @@
     "Agora RTC",
     "Next.js",
     "Tool Calling",
-    "MCP"
+    "Product Search",
+    "Product Comparison",
+    "Cart Management"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-voice-shopping-assistant-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-voice-shopping-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-voice-shopping-assistant-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-17",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-voice-shopping-assistant-demo/main/docs/recipe-cover.webp",
@@ -45,10 +47,11 @@
   },
   "setup": {
     "packageName": "agora-voice-shopping-assistant-demo",
-    "packageVersion": "0.1.7",
+    "packageVersion": "0.1.13",
     "npmAvailable": true,
     "directory": "my-shopping-app",
-    "testRequest": "We need 20 wired headsets for our support team next month. What can we get for under $100 each?",
-    "configurationNote": "Optional Shopify settings can remain empty for a limited anonymous trial."
-  }
+    "testRequest": "Compare two headphones under $100 and show their colors.",
+    "configurationNote": "Set SHOPPING_TOOL_ORIGIN for voice tools. Use the sample catalog or configure Shopify Storefront. Multiple instances require Redis."
+  },
+  "embeddable": false
 }

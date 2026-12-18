@@ -1,7 +1,7 @@
 {
   "title": "Recruitment Screening Assistant",
-  "tagline": "Practice a Support Engineer screening interview by voice.",
-  "description": "Answer role-specific questions, discuss incident evidence and request a verbal interview recap. This practice conversation does not submit applications or make hiring decisions.",
+  "tagline": "Practice a first-round interview for an open Agora role.",
+  "description": "Choose an Agora job from Rippling, review the sample profile or your résumé details and practice role-specific questions. Review and download interview notes. No application is submitted or hiring decision made.",
   "tags": [
     "voice-ai"
   ],
@@ -16,13 +16,17 @@
     "Conversational AI",
     "Voice Agent",
     "Agora RTC",
-    "Next.js"
+    "Next.js",
+    "Tool Calling",
+    "Job Search",
+    "Résumé Review",
+    "Interview Notes"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-recruitment-screening-assistant-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-recruitment-screening-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-recruitment-screening-assista.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-17",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-recruitment-screening-assistant-demo/main/docs/recipe-cover.webp",
@@ -42,9 +46,11 @@
   },
   "setup": {
     "packageName": "agora-recruitment-screening-assistant-demo",
-    "packageVersion": "0.1.0",
+    "packageVersion": "0.1.13",
     "npmAvailable": true,
     "directory": "my-recruitment-app",
-    "testRequest": "Start a practice screening interview and ask about my experience."
-  }
+    "testRequest": "Ask me about a project relevant to this role.",
+    "configurationNote": "Use the sample résumé for testing. Set INTERVIEW_TOOL_ORIGIN and Agora REST credentials for interview tools."
+  },
+  "embeddable": true
 }

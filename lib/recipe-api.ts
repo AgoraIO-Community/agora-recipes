@@ -1,6 +1,7 @@
 import "server-only"
+import { absoluteUrl } from "@/lib/site"
 
-import type { Recipe, RecipeCLIConfig } from "@/lib/recipes"
+import type { CatalogEntry, Recipe, RecipeCLIConfig } from "@/lib/recipes"
 
 export const RECIPE_API_SCHEMA_VERSION = 1
 
@@ -21,6 +22,13 @@ export type RecipeApiSummary = {
   difficulty: Recipe["difficulty"]
   type: RecipeCatalogType
   official: boolean
+  demoUrl?: string
+  embeddable: boolean
+  embedUrl?: string
+  recipePageUrl: string
+  docsUrl: string
+  cliAvailable: boolean
+  cliCommand?: string
 }
 
 export type RecipeApiDetail = RecipeApiSummary & {
@@ -29,7 +37,7 @@ export type RecipeApiDetail = RecipeApiSummary & {
   cli?: RecipeCLIConfig
 }
 
-export function isOfficialAgoraRecipe(recipe: Recipe): boolean {
+export function isOfficialAgoraRecipe(recipe: CatalogEntry): boolean {
   return recipe.author === "Agora"
 }
 
@@ -38,6 +46,11 @@ export function getRecipeCatalogType(recipe: Recipe): RecipeCatalogType {
 }
 
 export function toRecipeApiSummary(recipe: Recipe): RecipeApiSummary {
+  const type = getRecipeCatalogType(recipe)
+  const cliCommand = recipeInitCommand(recipe)
+  const embed = recipe.embeddable && recipe.demoUrl && isOfficialAgoraRecipe(recipe)
+    ? new URL(recipe.demoUrl) : undefined
+  embed?.searchParams.set("embed", "true")
   return {
     slug: recipe.slug,
     title: recipe.title,
@@ -51,7 +64,16 @@ export function toRecipeApiSummary(recipe: Recipe): RecipeApiSummary {
     author: recipe.author,
     updated: recipe.updated,
     difficulty: recipe.difficulty,
-    type: getRecipeCatalogType(recipe),
+    type,
+    demoUrl: recipe.demoUrl,
+    embeddable: Boolean(embed),
+    embedUrl: embed?.href,
+    recipePageUrl: absoluteUrl(`/recipes/${recipe.slug}`),
+    docsUrl: type === "rtc"
+      ? "https://docs.agora.io/en/realtime-media/rtc/get-started-sdk"
+      : "https://docs.agora.io/en/ai/get-started/quickstart",
+    cliAvailable: Boolean(cliCommand),
+    cliCommand,
     official: isOfficialAgoraRecipe(recipe),
   }
 }
@@ -65,6 +87,12 @@ export function toRecipeApiDetail(recipe: Recipe): RecipeApiDetail {
   }
 }
 
-export function isCliInitializableRecipe(recipe: Recipe): boolean {
-  return isOfficialAgoraRecipe(recipe) && recipe.cli !== undefined
+export function isCliInitializableRecipe(recipe: CatalogEntry): boolean {
+  return isOfficialAgoraRecipe(recipe) && Boolean(recipe.recipeUrl && recipe.cli)
+    && /^[a-z0-9][a-z0-9_-]*$/.test(recipe.slug)
+}
+
+export function recipeInitCommand(recipe: CatalogEntry): string | undefined {
+  if (!isCliInitializableRecipe(recipe)) return undefined
+  return `agora init my-app --recipe ${recipe.slug}`
 }

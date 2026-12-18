@@ -1,7 +1,7 @@
 {
-  "title": "Takeout & Delivery Ordering",
-  "tagline": "Order by voice or tap the menu, then try a simulated checkout.",
-  "description": "Choose from three fictional restaurants and customize a meal for dine-in, pickup, or delivery. Review the total and try a simulated payment to get a demo order number. No money changes hands and no food is ordered.",
+  "title": "Restaurant Ordering Assistant",
+  "tagline": "Customize a meal and try a simulated payment.",
+  "description": "Choose pizza, burgers or Mexican food. Ask about daily specials, customize items and choose dine-in, pickup or delivery. Simulated payment produces a demo order number. No food is ordered or money collected.",
   "tags": [
     "voice-ai"
   ],
@@ -9,6 +9,7 @@
     "TypeScript"
   ],
   "useCases": [
+    "Restaurant Ordering",
     "Commerce",
     "Voice AI"
   ],
@@ -16,13 +17,17 @@
     "Conversational AI",
     "Voice Agent",
     "Agora RTC",
-    "Next.js"
+    "Next.js",
+    "Tool Calling",
+    "Menu Search",
+    "Order Customization",
+    "Simulated Checkout"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-restaurant-ordering-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-restaurant-ordering-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-restaurant-ordering-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-restaurant-ordering-demo/main/docs/recipe-cover.webp",
@@ -39,5 +44,14 @@
     },
     "installCommand": "pnpm install --frozen-lockfile",
     "runCommand": "pnpm run dev"
+  },
+  "embeddable": true,
+  "setup": {
+    "packageName": "agora-restaurant-ordering-demo",
+    "packageVersion": "0.1.12",
+    "npmAvailable": true,
+    "directory": "my-restaurant-app",
+    "testRequest": "What is the special today?",
+    "configurationNote": "Set RESTAURANT_TOOL_ORIGIN and Agora REST credentials for live updates. Use Redis for multiple instances."
   }
 }

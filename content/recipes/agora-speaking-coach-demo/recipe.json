@@ -1,7 +1,7 @@
 {
   "title": "Multilingual Speaking Coach",
-  "tagline": "Practice speaking one of eight languages with an AI coach.",
-  "description": "Choose a lesson in Spanish, French, Greek, Brazilian Portuguese, Japanese, Korean, Mandarin, or Hindi. Practice aloud with English guidance and get a written recap. This browser saves your progress.",
+  "tagline": "Practice a guided conversation in one of eight languages.",
+  "description": "Choose a lesson in Spanish, French, Greek, Brazilian Portuguese, Japanese, Korean, Mandarin or Hindi. Practice aloud with English guidance, receive corrections and review your progress in this browser.",
   "tags": [
     "voice-ai"
   ],
@@ -16,13 +16,16 @@
     "Conversational AI",
     "Voice Agent",
     "Agora RTC",
-    "Next.js"
+    "Next.js",
+    "Guided Practice",
+    "Transcript Feedback",
+    "Lesson Recap"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-speaking-coach-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-speaking-coach-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-speaking-coach-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-speaking-coach-demo/main/docs/recipe-cover.webp",
@@ -42,9 +45,11 @@
   },
   "setup": {
     "packageName": "agora-speaking-coach-demo",
-    "packageVersion": "0.1.3",
+    "packageVersion": "0.1.11",
     "npmAvailable": true,
     "directory": "my-speaking-app",
-    "testRequest": "Help me greet someone and introduce myself in Spanish. Give me feedback in English."
-  }
+    "testRequest": "Help me introduce myself in Spanish.",
+    "configurationNote": "Gemini written feedback and the speech callback are optional. See the guide for supported feedback modes."
+  },
+  "embeddable": true
 }
