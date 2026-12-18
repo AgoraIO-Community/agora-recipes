@@ -41,6 +41,8 @@ GET /api/v1/recipes?type=all|ai|rtc
 GET /api/v1/recipes/<slug>
 ```
 
+See the [preview contract, samples and build integration](docs/recipe-api.md).
+
 List responses contain compact recipe metadata. Detail responses additionally
 include `recipeRawUrl` and `primaryPrompt`, which the Agora CLI can return as
 setup guidance after cloning a recipe. Every response includes

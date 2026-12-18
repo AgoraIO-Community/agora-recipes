@@ -1,7 +1,7 @@
 {
   "title": "Clinic Appointment Assistant",
-  "tagline": "Book, reschedule, or cancel clinic appointments by voice.",
-  "description": "Book, reschedule, or cancel visits at a fictional clinic by voice. The demo does not access patient records. Ask about clinic hours, find an open time, and confirm a booking to create a real event on a Cal.com demo calendar. Verify your email to look up or change an existing appointment.",
+  "tagline": "Find an opening and manage a fictional clinic visit by voice.",
+  "description": "Ask about clinic hours and compare available times. Confirming a booking creates a real event on the demo Cal.com calendar. Verify your email to look up, reschedule or cancel a visit. No medical care is provided.",
   "tags": [
     "voice-ai"
   ],
@@ -10,19 +10,24 @@
   ],
   "useCases": [
     "Healthcare",
+    "Appointment Scheduling",
     "Voice AI"
   ],
   "capabilities": [
     "Conversational AI",
     "Voice Agent",
     "Agora RTC",
-    "Next.js"
+    "Next.js",
+    "Tool Calling",
+    "Cal.com",
+    "Availability Search",
+    "Appointment Management"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-clinic-appointment-assistant-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-clinic-appointment-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-clinic-appointment-assistant.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-clinic-appointment-assistant-demo/main/docs/recipe-cover.webp",
@@ -42,9 +47,11 @@
   },
   "setup": {
     "packageName": "agora-clinic-appointment-assistant-demo",
-    "packageVersion": "0.1.0",
+    "packageVersion": "0.1.22",
     "npmAvailable": true,
     "directory": "my-clinic-app",
-    "testRequest": "What are the clinic hours, and how should I prepare for a visit?"
-  }
+    "testRequest": "What openings do you have next week?",
+    "configurationNote": "Configure a dedicated Cal.com event type, API key and AGENT_TOOL_SERVER_URL. Use Redis for multiple instances."
+  },
+  "embeddable": true
 }
