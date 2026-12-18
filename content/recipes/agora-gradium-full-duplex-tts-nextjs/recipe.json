@@ -1,0 +1,40 @@
+{
+  "title": "Gradium Full-Duplex TTS for Next.js",
+  "tagline": "Build a voice agent whose two hosts help you plan a voice AI agent, with Gradium Full-Duplex TTS, Next.js and Agora.",
+  "description": "Create a browser app with a Next.js server where Sydney and John, two AI assistants from Agora, help you plan and brainstorm your own voice AI agent in two different voices, from use case and persona to vendors, latency, turn-taking and testing. Agora's built-in ASR hears the caller and an Agora-managed OpenAI model writes the conversation, tagging each host's lines so Gradium Full-Duplex TTS speaks them in the right voice.",
+  "tags": [
+    "voice-ai"
+  ],
+  "platforms": [
+    "TypeScript"
+  ],
+  "useCases": [
+    "Quickstart",
+    "Voice AI",
+    "Conversation Design"
+  ],
+  "capabilities": [
+    "Conversational AI",
+    "Voice Agent",
+    "Gradium",
+    "TTS",
+    "Multi-Speaker",
+    "Next.js"
+  ],
+  "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-gradium-full-duplex-tts-nextjs",
+  "recipeUrl": "https://github.com/AgoraIO-Community/agora-gradium-full-duplex-tts-nextjs/blob/main/docs/ai/RECIPE.md",
+  "author": "Agora",
+  "updated": "2026-12-17",
+  "difficulty": "Intermediate",
+  "cli": {
+    "projectType": "nextjs",
+    "env": {
+      "examplePath": "env.local.example",
+      "targetPath": ".env.local",
+      "appIdKey": "NEXT_PUBLIC_AGORA_APP_ID",
+      "appCertificateKey": "NEXT_AGORA_APP_CERTIFICATE"
+    },
+    "installCommand": "pnpm install",
+    "runCommand": "pnpm run dev"
+  }
+}

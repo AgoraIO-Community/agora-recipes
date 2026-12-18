@@ -581,17 +581,17 @@
       "tagline": "将 Agora 语音会话与本地 Gemma 推理层结合。",
       "description": "将 Agora 语音会话与本地 Gemma 推理层结合。"
     },
-    "agora-gradium-two-voice-go": {
-      "tagline": "使用 Go、Agora 与 Gradium TTS 构建双声音智能体，帮你规划语音 AI 智能体。",
-      "description": "基于 Go 和 Gin 后端的浏览器语音应用，Agora 的两位 AI 助手 Sydney 和 John 用两种 Gradium 音色帮你规划和头脑风暴自己的语音 AI 智能体，从使用场景和人设到供应商、延迟、轮次切换和测试。Agora 内置 ASR 识别用户语音，由 Agora 托管的 OpenAI 模型撰写对话，并为每位主持人的台词加上标记，让 Gradium 用对应的音色说出来。"
+    "agora-gradium-full-duplex-tts-go": {
+      "tagline": "使用 Go、Agora 与 Gradium Full-Duplex TTS 构建由两位主持人帮你规划语音 AI 智能体的语音智能体。",
+      "description": "基于 Go 和 Gin 后端的浏览器语音应用，Agora 的两位 AI 助手 Sydney 和 John 用两种不同的声音帮你规划和头脑风暴自己的语音 AI 智能体，从使用场景和人设到供应商、延迟、轮次切换和测试。Agora 内置 ASR 识别用户语音，由 Agora 托管的 OpenAI 模型撰写对话，并为每位主持人的台词加上标记，让 Gradium Full-Duplex TTS 用对应的声音说出来。"
     },
-    "agora-gradium-two-voice-nextjs": {
-      "tagline": "使用 Next.js、Agora 与 Gradium TTS 构建双声音智能体，帮你规划语音 AI 智能体。",
-      "description": "基于 Next.js 服务端的浏览器语音应用，Agora 的两位 AI 助手 Sydney 和 John 用两种 Gradium 音色帮你规划和头脑风暴自己的语音 AI 智能体，从使用场景和人设到供应商、延迟、轮次切换和测试。Agora 内置 ASR 识别用户语音，由 Agora 托管的 OpenAI 模型撰写对话，并为每位主持人的台词加上标记，让 Gradium 用对应的音色说出来。"
+    "agora-gradium-full-duplex-tts-nextjs": {
+      "tagline": "使用 Next.js、Agora 与 Gradium Full-Duplex TTS 构建由两位主持人帮你规划语音 AI 智能体的语音智能体。",
+      "description": "基于 Next.js 服务端的浏览器语音应用，Agora 的两位 AI 助手 Sydney 和 John 用两种不同的声音帮你规划和头脑风暴自己的语音 AI 智能体，从使用场景和人设到供应商、延迟、轮次切换和测试。Agora 内置 ASR 识别用户语音，由 Agora 托管的 OpenAI 模型撰写对话，并为每位主持人的台词加上标记，让 Gradium Full-Duplex TTS 用对应的声音说出来。"
     },
-    "agora-gradium-two-voice-python": {
-      "tagline": "使用 Python、Agora 与 Gradium TTS 构建双声音智能体，帮你规划语音 AI 智能体。",
-      "description": "基于 FastAPI 后端的浏览器语音应用，Agora 的两位 AI 助手 Sydney 和 John 用两种 Gradium 音色帮你规划和头脑风暴自己的语音 AI 智能体，从使用场景和人设到供应商、延迟、轮次切换和测试。Agora 内置 ASR 识别用户语音，由 Agora 托管的 OpenAI 模型撰写对话，并为每位主持人的台词加上标记，让 Gradium 用对应的音色说出来。"
+    "agora-gradium-full-duplex-tts-python": {
+      "tagline": "使用 Python、Agora 与 Gradium Full-Duplex TTS 构建由两位主持人帮你规划语音 AI 智能体的语音智能体。",
+      "description": "基于 FastAPI 后端的浏览器语音应用，Agora 的两位 AI 助手 Sydney 和 John 用两种不同的声音帮你规划和头脑风暴自己的语音 AI 智能体，从使用场景和人设到供应商、延迟、轮次切换和测试。Agora 内置 ASR 识别用户语音，由 Agora 托管的 OpenAI 模型撰写对话，并为每位主持人的台词加上标记，让 Gradium Full-Duplex TTS 用对应的声音说出来。"
     },
     "agora-humming-service-example": {
       "tagline": "通过原生移动端示例了解 Humming 服务。",

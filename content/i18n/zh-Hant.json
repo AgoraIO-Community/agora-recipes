@@ -581,17 +581,17 @@
       "tagline": "將 Agora 語音會話與本地 Gemma 推理層結合。",
       "description": "將 Agora 語音會話與本地 Gemma 推理層結合。"
     },
-    "agora-gradium-two-voice-go": {
-      "tagline": "使用 Go、Agora 與 Gradium TTS 構建雙聲音智能體，幫你規劃語音 AI 智能體。",
-      "description": "基於 Go 和 Gin 後端的瀏覽器語音應用，Agora 的兩位 AI 助理 Sydney 和 John 以兩種 Gradium 音色幫你規劃和腦力激盪自己的語音 AI 智能體，從使用情境和人設到供應商、延遲、輪次切換與測試。Agora 內建 ASR 辨識使用者語音，由 Agora 託管的 OpenAI 模型撰寫對話，並為每位主持人的台詞加上標記，讓 Gradium 以對應的音色說出來。"
+    "agora-gradium-full-duplex-tts-go": {
+      "tagline": "使用 Go、Agora 與 Gradium Full-Duplex TTS 構建由兩位主持人幫你規劃語音 AI 智能體的語音智能體。",
+      "description": "基於 Go 和 Gin 後端的瀏覽器語音應用，Agora 的兩位 AI 助理 Sydney 和 John 以兩種不同的聲音幫你規劃和腦力激盪自己的語音 AI 智能體，從使用情境和人設到供應商、延遲、輪次切換與測試。Agora 內建 ASR 辨識使用者語音，由 Agora 託管的 OpenAI 模型撰寫對話，並為每位主持人的台詞加上標記，讓 Gradium Full-Duplex TTS 以對應的聲音說出來。"
     },
-    "agora-gradium-two-voice-nextjs": {
-      "tagline": "使用 Next.js、Agora 與 Gradium TTS 構建雙聲音智能體，幫你規劃語音 AI 智能體。",
-      "description": "基於 Next.js 伺服器的瀏覽器語音應用，Agora 的兩位 AI 助理 Sydney 和 John 以兩種 Gradium 音色幫你規劃和腦力激盪自己的語音 AI 智能體，從使用情境和人設到供應商、延遲、輪次切換與測試。Agora 內建 ASR 辨識使用者語音，由 Agora 託管的 OpenAI 模型撰寫對話，並為每位主持人的台詞加上標記，讓 Gradium 以對應的音色說出來。"
+    "agora-gradium-full-duplex-tts-nextjs": {
+      "tagline": "使用 Next.js、Agora 與 Gradium Full-Duplex TTS 構建由兩位主持人幫你規劃語音 AI 智能體的語音智能體。",
+      "description": "基於 Next.js 伺服器的瀏覽器語音應用，Agora 的兩位 AI 助理 Sydney 和 John 以兩種不同的聲音幫你規劃和腦力激盪自己的語音 AI 智能體，從使用情境和人設到供應商、延遲、輪次切換與測試。Agora 內建 ASR 辨識使用者語音，由 Agora 託管的 OpenAI 模型撰寫對話，並為每位主持人的台詞加上標記，讓 Gradium Full-Duplex TTS 以對應的聲音說出來。"
     },
-    "agora-gradium-two-voice-python": {
-      "tagline": "使用 Python、Agora 與 Gradium TTS 構建雙聲音智能體，幫你規劃語音 AI 智能體。",
-      "description": "基於 FastAPI 後端的瀏覽器語音應用，Agora 的兩位 AI 助理 Sydney 和 John 以兩種 Gradium 音色幫你規劃和腦力激盪自己的語音 AI 智能體，從使用情境和人設到供應商、延遲、輪次切換與測試。Agora 內建 ASR 辨識使用者語音，由 Agora 託管的 OpenAI 模型撰寫對話，並為每位主持人的台詞加上標記，讓 Gradium 以對應的音色說出來。"
+    "agora-gradium-full-duplex-tts-python": {
+      "tagline": "使用 Python、Agora 與 Gradium Full-Duplex TTS 構建由兩位主持人幫你規劃語音 AI 智能體的語音智能體。",
+      "description": "基於 FastAPI 後端的瀏覽器語音應用，Agora 的兩位 AI 助理 Sydney 和 John 以兩種不同的聲音幫你規劃和腦力激盪自己的語音 AI 智能體，從使用情境和人設到供應商、延遲、輪次切換與測試。Agora 內建 ASR 辨識使用者語音，由 Agora 託管的 OpenAI 模型撰寫對話，並為每位主持人的台詞加上標記，讓 Gradium Full-Duplex TTS 以對應的聲音說出來。"
     },
     "agora-humming-service-example": {
       "tagline": "通過原生移動端示例瞭解 Humming 服務。",

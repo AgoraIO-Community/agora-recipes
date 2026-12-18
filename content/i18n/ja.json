@@ -581,17 +581,17 @@
       "tagline": "ローカルのGemmaと音声で対話する。",
       "description": "Next.jsのデモからAgora Conversational AIのセッションに接続し、文字起こしと通話状態を表示します。推論処理はローカルのGemmaエンドポイントに送ります。"
     },
-    "agora-gradium-two-voice-go": {
-      "tagline": "GoとGradium TTSで、音声AIエージェントの企画を手伝う2つの声のエージェントを作る。",
-      "description": "GoとGinをバックエンドに使うブラウザー音声アプリです。AgoraのAIアシスタントSydneyとJohnが、Gradiumの2つの声で、あなた自身の音声AIエージェントの企画とブレインストーミングを手伝います。ユースケースやペルソナから、ベンダー、レイテンシー、ターンテイキング、テストまで扱います。AgoraのビルトインASRが発話を聞き取り、Agoraが管理するOpenAIモデルが会話を書き、各ホストのせりふにタグを付けてGradiumが正しい声で話せるようにします。"
+    "agora-gradium-full-duplex-tts-go": {
+      "tagline": "GoとGradium Full-Duplex TTSで、2人のホストが音声AIエージェントの企画を手伝う音声エージェントを作る。",
+      "description": "GoとGinをバックエンドに使うブラウザー音声アプリです。AgoraのAIアシスタントSydneyとJohnが、それぞれ異なる声で、あなた自身の音声AIエージェントの企画とブレインストーミングを手伝います。ユースケースやペルソナから、ベンダー、レイテンシー、ターンテイキング、テストまで扱います。AgoraのビルトインASRが発話を聞き取り、Agoraが管理するOpenAIモデルが会話を書き、各ホストのせりふにタグを付けてGradium Full-Duplex TTSが正しい声で話せるようにします。"
     },
-    "agora-gradium-two-voice-nextjs": {
-      "tagline": "Next.jsとGradium TTSで、音声AIエージェントの企画を手伝う2つの声のエージェントを作る。",
-      "description": "Next.jsサーバーを使うブラウザー音声アプリです。AgoraのAIアシスタントSydneyとJohnが、Gradiumの2つの声で、あなた自身の音声AIエージェントの企画とブレインストーミングを手伝います。ユースケースやペルソナから、ベンダー、レイテンシー、ターンテイキング、テストまで扱います。AgoraのビルトインASRが発話を聞き取り、Agoraが管理するOpenAIモデルが会話を書き、各ホストのせりふにタグを付けてGradiumが正しい声で話せるようにします。"
+    "agora-gradium-full-duplex-tts-nextjs": {
+      "tagline": "Next.jsとGradium Full-Duplex TTSで、2人のホストが音声AIエージェントの企画を手伝う音声エージェントを作る。",
+      "description": "Next.jsサーバーを使うブラウザー音声アプリです。AgoraのAIアシスタントSydneyとJohnが、それぞれ異なる声で、あなた自身の音声AIエージェントの企画とブレインストーミングを手伝います。ユースケースやペルソナから、ベンダー、レイテンシー、ターンテイキング、テストまで扱います。AgoraのビルトインASRが発話を聞き取り、Agoraが管理するOpenAIモデルが会話を書き、各ホストのせりふにタグを付けてGradium Full-Duplex TTSが正しい声で話せるようにします。"
     },
-    "agora-gradium-two-voice-python": {
-      "tagline": "PythonとGradium TTSで、音声AIエージェントの企画を手伝う2つの声のエージェントを作る。",
-      "description": "FastAPIをバックエンドに使うブラウザー音声アプリです。AgoraのAIアシスタントSydneyとJohnが、Gradiumの2つの声で、あなた自身の音声AIエージェントの企画とブレインストーミングを手伝います。ユースケースやペルソナから、ベンダー、レイテンシー、ターンテイキング、テストまで扱います。AgoraのビルトインASRが発話を聞き取り、Agoraが管理するOpenAIモデルが会話を書き、各ホストのせりふにタグを付けてGradiumが正しい声で話せるようにします。"
+    "agora-gradium-full-duplex-tts-python": {
+      "tagline": "PythonとGradium Full-Duplex TTSで、2人のホストが音声AIエージェントの企画を手伝う音声エージェントを作る。",
+      "description": "FastAPIをバックエンドに使うブラウザー音声アプリです。AgoraのAIアシスタントSydneyとJohnが、それぞれ異なる声で、あなた自身の音声AIエージェントの企画とブレインストーミングを手伝います。ユースケースやペルソナから、ベンダー、レイテンシー、ターンテイキング、テストまで扱います。AgoraのビルトインASRが発話を聞き取り、Agoraが管理するOpenAIモデルが会話を書き、各ホストのせりふにタグを付けてGradium Full-Duplex TTSが正しい声で話せるようにします。"
     },
     "agora-humming-service-example": {
       "tagline": "モバイルアプリでHummingサービスを試す。",
