@@ -2,6 +2,7 @@
   "title": "Flutter Call Subtitles",
   "tagline": "Add live subtitles to a Flutter calling experience.",
   "description": "Flutter tutorial source for displaying transcription during an RTC call. Requires local configuration, Android/iOS platform runners and a compatible transcription backend.",
+  "category": "captions-translation",
   "tags": [
     "rtc"
   ],

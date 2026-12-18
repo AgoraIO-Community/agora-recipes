@@ -2,6 +2,7 @@
   "title": "iOS Lyrics View with RTC Media",
   "tagline": "Synchronize lyrics UI with Agora RTC media on iOS.",
   "description": "An iOS karaoke component demo for lyric synchronization and pitch scoring alongside media playback. Requires compatible music/RTC services and test assets.",
+  "category": "video-audio-streaming",
   "tags": [
     "rtc"
   ],

@@ -2,6 +2,7 @@
   "title": "OpenAI GPT Live with Next.js",
   "tagline": "Build a real-time GPT Live voice agent with Agora and Next.js.",
   "description": "Run an OpenAI GPT Live voice agent from Next.js server routes and connect it to a browser-based Agora conversation client.",
+  "category": "model-starters",
   "tags": ["voice-ai"],
   "platforms": ["TypeScript"],
   "useCases": ["Voice AI", "Conversational AI"],

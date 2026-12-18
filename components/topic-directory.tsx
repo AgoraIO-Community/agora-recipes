@@ -19,13 +19,13 @@ export function TopicDirectory({ topics }: { topics: { slug: string; title: stri
     return topic.kind === "activity" && (filter === "past" ? topic.status === "Completed" : topic.status !== "Completed")
   })
   return <section className="shell topic-directory">
-    <ToggleGroup spacing={1} type="single" value={filter} onValueChange={value => setFilter(value || "all")} className="ag-selection-group topic-directory__filters" aria-label={t("Filter Topics")}>
+    <ToggleGroup spacing={1} type="single" value={filter} onValueChange={value => setFilter(value || "all")} className="ag-selection-group topic-directory__filters" aria-label={t("Filter Collections")}>
       <SelectionIndicator value={filter} />
       {[["all", "All"], ["collection", "Collections"], ["activity", "Activities"], ["past", "Past activities"]].map(([value, label]) => <ToggleGroupItem key={value} value={value}>{t(label)}</ToggleGroupItem>)}
     </ToggleGroup>
-    <p role="status" className="recipe-source-note">{t("{count} Topics", { count: visible.length })}</p>
+    <p role="status" className="recipe-source-note">{t("{count} Collections", { count: visible.length })}</p>
     <div className="topic-directory__grid">{visible.map(topic => <article key={topic.slug} className="topic-directory__card">
-      <Link className="topic-directory__link" aria-labelledby={`topic-${topic.slug}-title`} href={localePath(`/topics/${topic.slug}`, locale)}>
+      <Link className="topic-directory__link" aria-labelledby={`topic-${topic.slug}-title`} href={localePath(`/collections/${topic.slug}`, locale)}>
         <div className="topic-directory__cover"><Image src={topic.cover && !failedCovers.includes(topic.slug) ? topic.cover.src : "/social-card.png"} alt={topic.cover && !failedCovers.includes(topic.slug) ? topic.cover.alt : ""} fill sizes="(max-width: 640px) 50vw, (max-width: 1504px) 50vw, 700px" onError={() => setFailedCovers(previous => previous.includes(topic.slug) ? previous : [...previous, topic.slug])} /></div>
         <div className="topic-directory__body">
           <h2 id={`topic-${topic.slug}-title`}>{topic.title}</h2>
@@ -34,6 +34,6 @@ export function TopicDirectory({ topics }: { topics: { slug: string; title: stri
         </div>
       </Link>
     </article>)}</div>
-    {!visible.length && <p className="recipe-source-note">{t("No Topics in this view yet.")}</p>}
+    {!visible.length && <p className="recipe-source-note">{t("No Collections in this view yet.")}</p>}
   </section>
 }

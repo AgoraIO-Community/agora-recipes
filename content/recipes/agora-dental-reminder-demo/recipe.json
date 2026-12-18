@@ -2,6 +2,7 @@
   "title": "Dental Appointment Reminder Assistant",
   "tagline": "Try a voice reminder for a fictional dental appointment.",
   "description": "Hear a sample appointment reminder, then practice confirming attendance, asking to cancel or discussing a new time. Your response stays in the conversation.",
+  "category": "healthcare-wellness",
   "tags": [
     "voice-ai"
   ],

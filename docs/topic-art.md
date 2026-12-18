@@ -1,10 +1,10 @@
-# Topic artwork and membership sources
+# Collection artwork and membership sources
 
-The Topic directory uses themed artwork. Recipe media remains an author's real screenshot or recording. Topic illustration does not certify event participation; membership is a separate, explicitly reviewed list.
+The Collection directory uses themed artwork. Recipe media remains an author's real screenshot or recording. Collection illustration does not certify event participation; membership is a separate, explicitly reviewed list.
 
 ## Artwork
 
-| Topic | Local asset | Origin |
+| Collection | Local asset | Origin |
 | --- | --- | --- |
 | Voice AI in practice | `public/topics/voice-ai-in-practice.jpg` | Original #VoiceAI illustration generated with the built-in imagegen tool on 2026-10-29. |
 | Voice AI starter kit | `public/topics/voice-ai-starter-kit.jpg` | Original #StartHere illustration generated with the built-in imagegen tool on 2026-10-29. |

@@ -2,6 +2,7 @@
   "title": "OpenAI GPT Live with Python",
   "tagline": "Build a real-time GPT Live voice agent with Agora and Python.",
   "description": "Run an OpenAI GPT Live voice agent in an Agora channel with a FastAPI backend and a browser conversation client.",
+  "category": "model-starters",
   "tags": ["voice-ai"],
   "platforms": ["Python"],
   "useCases": ["Voice AI", "Conversational AI"],

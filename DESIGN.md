@@ -55,6 +55,23 @@ component variant when geometry must differ by role.
   the parent's scroller without feature-specific frame or padding overrides.
 - Tooltip composition must preserve the wrapped control's `data-slot`, selected
   state and expanded state, alongside its focus and event handlers.
+- `Shelf` owns a horizontally scrolling row: its header, native snap scroller,
+  item sizing, edge fades, overlaid previous/next actions, optional `ShelfPages`
+  markers and, with `loop`, the wrap-around. Page CSS sets only `--shelf-inset`, `--shelf-gap`,
+  `--shelf-visible` and `--shelf-caption`; feature code adds no scroll library.
+- `Spotlight` owns the one-at-a-time featured selection: its progress segments,
+  previous/next pair, pause control, optional thumbnail picker and, with
+  `rotate`, the rotation clock and every condition that holds it. Page CSS lays
+  out the stage around them.
+- `Glow` and `glowPointer` own the pointer light: a surface marked `data-glow`
+  carries the mouse position, and the light is drawn there on hover. Feature
+  code adds no other pointer-following effect.
+- `ag-dark-scope` fixes the dark tokens on a media-like surface in both
+  appearances. The cinematic hero, the header resting over it and the header
+  search field while it is over the hero use it; ordinary surfaces do not.
+- `Button size="md"` is the 40px action, with 16px side padding, 8px between
+  icon and label and a 16px icon, for the hero and a band's one main action.
+  Other buttons keep the 32px rhythm.
 
 The reference page mounts the actual recipe reader and prompt actions. Compare
 their computed styles and state behavior with the header and catalog controls,
@@ -72,10 +89,13 @@ Each control has one semantic role and one canonical location in a flow.
 | Run a command or open a picker | `Button`, `IconButton`, `Select` | Group related commands with `ButtonGroup`; join their edges and name the group |
 | Choose one persistent mode | `ToggleGroup` | Keep the selected state explicit; use `SelectionIndicator` beneath stationary labels or icons |
 | Switch reader content | `Tabs` | Use connected controls with a neutral selected fill |
+| Browse one group as a row | `Shelf` with `ShelfHeader`, `ShelfViewport` | Heading first, one text action; faded clipped edges and overlaid previous/next; `loop` wraps it; the visitor alone moves the row |
+| Feature one item of a short list | `Spotlight` with `SpotlightProgress`, `SpotlightControls` and, when it rotates, `SpotlightPlayPause` | The owner renders the selected item. With `rotate` it advances on the segment clock and must carry the pause control; hover, keyboard focus, a hidden page, being off screen and reduced motion hold or remove the rotation |
+| Light a surface under the pointer | `data-glow` with `Glow`, under one `glowPointer` listener | A thin ring or soft wash follows the mouse; nothing moves or resizes |
 | Refine a collection | `Sheet`, `Checkbox`, disclosures | One entry point, metadata-driven options, visible removable conditions beside the result count |
 | Open a floating surface | `GlassSurface` with the existing dialog, menu, or sheet primitive | Preserve dismissal, focus return, optical layers, and an opaque reading or form body |
 
-Keep domain choices such as All / Voice AI / RTC labeled. Familiar commands such
+Keep domain choices such as category names and Voice AI / RTC labeled. Familiar commands such
 as view, sort, filter, and copy may use icon buttons with localized accessible
 names and tooltips. Full option names belong inside their picker. Metadata is
 content, not a button. Use a small seam or space between controls with different
@@ -86,7 +106,7 @@ commands, and dismissal stays last on the right. The catalog uses view, sort,
 then filter; the compact sheet keeps view before sort, followed by its close
 button. Text actions precede language and menu utilities in the site header.
 Back arrows lead their label; opt-in CTA direction cues trail it. Copy stays beside
-the content it copies. Recipe and Topic pages share one Share menu, including
+the content it copies. Recipe and Collection pages share one Share menu, including
 Copy link. Material links use Demo, Guide, then Source order when available.
 Do not expose a shortcut beside another visible entry for the same task.
 
@@ -95,7 +115,36 @@ opens, a floating surface enters or leaves, and a copy action confirms success.
 Use the shared 200/360/600ms tokens. Labels, icons, cards, and images keep their
 geometry on hover and focus. Transitions must tolerate rapid reversal and
 preserve focus; reduced motion goes directly to the usable state. Keep frequent
-catalog actions quiet and reading content stable.
+catalog actions quiet and reading content stable. A shelf scrolls only when its
+visitor swipes, scrolls, tabs into a clipped item, or presses previous/next.
+Rows loop only in response to visitor input; no row auto-advances, and reduced
+motion moves instantly.
+
+The hero is the one surface that advances by itself. It shows each featured
+project for 5.5 seconds; the new backdrop cross-fades over the old one in
+520ms and the copy rises in behind it over 560ms, staggered by 60ms a line.
+While the clock runs the cover drifts to 104.5% scale, and rests with it.
+Rotation follows WCAG 2.2.2: a visible pause/resume control; the clock holds
+while a mouse is over the hero, while keyboard focus is inside it, while a
+video dialog opened from it is showing, while the page is hidden and while less
+than half the hero is on screen. With reduced motion there is no rotation, no
+drift and no entrance motion; the visitor steps through the list. Rotation is
+never announced; a choice the visitor makes is announced once, politely.
+
+Light may follow the pointer. A surface marked `data-glow` shows a thin ring of
+the signal color along its edge, or a soft highlight inside a primary action,
+centred on the mouse and faded in over 360ms. It is a fine-pointer hover
+effect only: it never moves, scales or lifts the surface, and touch never
+shows it. Recipe covers, the Start building tiles and the main action of the
+hero and of a band carry it.
+
+A route change cross-fades the page where the browser supports view
+transitions: the old page fades out over 180ms and the new one fades in over
+300ms, while the header holds its place. The cover the visitor opened carries
+the `recipe-cover` name and morphs into the recipe page's preview over 440ms.
+Query-only changes, such as search, filters and the hub and directory views, do
+not animate. With reduced motion, and where view transitions are unsupported,
+the page simply changes.
 
 ### Direction cues
 
@@ -157,8 +206,8 @@ Use the two materials by role:
 | Buttons, inputs, search, filter items, toggles, copy | Solid controls | Solid fills, clear edges, independent text |
 | Guide / Markdown and source actions | Connected solid controls | Neutral selected view; explicit Copy Markdown split action |
 | Cards, reading, code, filter form body | Solid | Opaque, stable reading contrast |
-| Sticky header and topic toolbar | Solid | Theme canvas with a structural seam |
-| Video play control, demo action over media | Liquid Glass | Full refraction over the actual image |
+| Sticky header and topic toolbar | Solid | Theme canvas with a structural seam; clear with fixed dark tokens while resting over the hero |
+| Video play control, demo action over media, row previous/next | Liquid Glass | Full refraction over the actual image |
 | Navigation, select menu, modal, bounded filter sheet | Liquid Glass | Full refraction with solid controls inside |
 
 Primary buttons use foreground fill and opposite canvas ink: warm white in dark,
@@ -221,15 +270,24 @@ interface face.
 
 | Element | Desktop | Phone |
 | --- | --- | --- |
-| Catalog title | 40px, weight 400, line height 1.1 | 30px |
+| Catalog title, directory | 40px, weight 400, line height 1.1 | 30px |
+| Catalog title, hub introduction | 34–54px with the viewport, line height 1.04 | 34px |
 | Recipe title | 44px maximum | 30px |
+| Hero title | 44–84px with the viewport, line height 1.02, tracking -0.045em | 34–44px |
+| Band heading | 30–46px with the viewport | 30px |
+| Browse row heading; Start building group title | 30px; 20px | 24px; 20px |
+| Start building tile name; provider wordmark | 17px; 26px Jokker Bold | 15px; 21px |
+| Row card title | 17px | 16px |
+| Hub figures | 40–76px with the viewport | 40px |
+| Category label, collection eyebrow and figure labels | 12px uppercase, tracking 0.14em | 12px |
 | Showcase title | 18px, weight 400 | 15px |
 | Body / guide | 16px, line height 1.7 | 16px |
 | Description / metadata | 12–15px by role | 12–15px |
 | Footer invitation | 28px, weight 400 | 24px |
 
 Use the 4px spacing rhythm: 8–12px inside small groups, 16–24px between related
-parts, and 28–40px between sections. Compactness comes from grouping and
+parts, and 28–40px between sections. The browse hub is the generous exception:
+its sections sit 96px apart on desktop. Compactness comes from grouping and
 progressive disclosure. Preserve readable text and distinct section spacing.
 
 Ordinary buttons, toggles, single-line fields, selects, and reader tabs use the header navigation
@@ -292,12 +350,17 @@ Interface text continues to use MiSans and localized navigation labels. Align
 the visual center of the wordmark's main letter body with the Recipes text,
 excluding the long g descender. The current asset needs a 7.5px optical offset,
 reduced to 7px on phones. Do not align the full SVG box or only its baseline. On desktop, center the
-Recipes / Topics / Docs / GitHub / Discord navigation between the brand and right-hand actions.
+Recipes / Collections / Docs / GitHub / Discord navigation between the brand and right-hand actions.
 Between 901px and 1200px, navigation buttons use 8px horizontal padding to keep
 translated labels clear of the brand and actions. Navigation, header actions,
 and docked search share a center line. Recipes carries the collection context; Contribute is secondary
 to Get started.
-The header gains its seam after scrolling and retains an opaque theme canvas. Keep the
+The header gains its seam after scrolling and retains an opaque theme canvas;
+on the hub it rests over the hero without a fill until the page scrolls. On the
+homepage at 901px and above the catalog search lives in the header from the
+start: beside the navigation from 1200px, where Contribute yields to it below
+1400px, and in place of the navigation from 901px to 1199px, where the menu
+button keeps the links reachable. Elsewhere, and on phones, keep the
 search available after its original position scrolls away: move the same input
 into the header slot and replace desktop navigation with it. Preserve the draft,
 focus, composition, debounce, and keyboard shortcut. Keep one visible filter
@@ -364,28 +427,207 @@ concise. Accessible names, useful icon tooltips and live status remain available
 
 ## Catalog and discovery
 
-Lead with a short centered introduction and a search field up to 610px wide.
-Command/Control K focuses search. One category/action toolbar follows, with
-All / Voice AI / RTC always visible; platforms, use cases, and capabilities
-belong in the refinement sheet with available materials. Do not add an independent
-topic shortcut bar or repeat the category selection inside the sheet. Sorting
-and the explicit card/list view selection move beside the sheet title at 900px.
-Keep the view mode separate from the connected sort/filter commands. Show the
-result count, non-default sort and removable refinements in one compact status area.
-The sort condition resets only sorting; the filter reset retains sorting. Clearing
-refinements keeps category, search, sort, and view. Legacy shortcut URLs remain
-usable and expose their condition as a removable chip.
+The directory leads with a short centered introduction; the hub leads with the
+hero. On desktop the homepage search is in the header; on phones and embedded
+catalogs a search field up to 610px wide follows the introduction.
+Command/Control K focuses search. One of two URL-driven views of the same
+catalog follows:
 
-Curated collections belong in Topics navigation. Topics and recommendations
-remain editorial selections, not automatically ranked categories. Keep the
+- **The browse hub** is the default, shown while the URL carries no query,
+  refinement, sort, list view or loaded count: rotating cinematic hero,
+  introduction and category index, then static bands between looping rows.
+- **The directory** is the searchable, filterable grid or list. Typing a query,
+  See all, Browse all, or any filter, sort or list-view choice opens it.
+  Clearing every condition returns to the hub.
+
+The directory toolbar keeps view, sort, then filter at its end and a Browse
+categories back action at its start. The hub has no view or sort controls: its
+category label row carries the one filter entry, and Browse all with the
+catalog count closes the category index. See all, Browse all and Browse categories add a history entry, so
+Back returns to the previous view and its scroll position; typing and
+refinements replace the current entry. Leaving the hub starts the directory at
+its first result, and focus follows a control that the switch removes.
+
+Category, the Voice AI / RTC product area, platforms, use cases, and
+capabilities belong in the refinement sheet with available materials. Category
+is one choice in a Select; product areas are checkboxes. `category` in the URL
+carries a category id from `lib/categories.mjs` and `tag` carries the product
+area. Earlier `category=voice-ai` and `category=rtc` links read as that product
+area. The hub's category index is the one category shortcut: it jumps to
+rows and panels and never filters. Do not add another category or topic bar to the
+directory.
+Sorting and the explicit card/list view selection move beside the sheet title at
+900px. Keep the view mode separate from the connected sort/filter commands. Show
+the result count, non-default sort and removable refinements, including category
+and product area, in one compact status area. The sort condition resets only
+sorting; the filter reset retains sorting. Clearing refinements keeps search,
+sort, and view. Legacy shortcut URLs remain usable and expose their condition as
+a removable chip.
+
+### Browse hub
+
+The hub reads as one story: what is featured, how the catalog is organised,
+where to start, what is new and popular, then each group. Static bands and
+scrolling rows alternate so no two neighbouring sections look alike.
+
+| Order | Section | Kind |
+| --- | --- | --- |
+| 1 | Cinematic hero | Rotating stage with pause |
+| 2 | Introduction and category index | Static |
+| 3 | Start building: SDK platform tiles and model provider tiles | Static |
+| 4 | Recently updated | Looping row |
+| 5 | Popular Use Cases, numbered | Looping row |
+| 6 | The first two remaining categories | Looping rows |
+| 7 | Collection band | Static |
+| 8 | Every other category, in `lib/categories.mjs` order | Looping rows |
+| 9 | The catalog in numbers, with Browse all | Static |
+
+**Cinematic hero.** One entry from `content/showcase.json` at a time, starting
+with the first, across the full viewport width and 86svh (580–880px) on
+desktop. The list opens on illustrated, high-contrast covers; busy interface
+screenshots come later. The hero is media-like: it uses the fixed dark tokens
+of `ag-dark-scope` in both appearances, like a poster. Its backdrop is the
+entry's own cover: a blurred, darkened wash of it fills the stage, and the
+sharp cover sits at the upper right, below the header line, in its 16:9 shape,
+masked to nothing toward the header, the copy and the page, so navigation never
+rests on a bright cover. Three scrims keep text legible: under the header,
+behind the copy, and into the canvas. The backdrop is decorative; the actions
+carry the materials. The copy sits at the lower left of the page shell: the
+title linking to details, a summary of up to three lines, author and
+technology, then the actions. There is no label above the title; position
+comes from the progress segments alone.
+
+Actions are 40px `md` buttons 8px apart, each led by a 16px icon, in Watch
+video (play), Try demo (monitor), View recipe (open book) / View project
+(folder) order; the first available action is primary and carries the pointer
+light. On phones the primary action spans the row and the other two share the
+row beneath.
+
+A control bar spans the shell beneath the copy: previous/next, the
+pause/resume control, one 3px progress segment per featured entry (up to 460px
+wide in all, each a 32px-high target), and at the far end an Up next preview:
+the next entry's name beside its 96px thumbnail, which shows that entry when
+pressed. The selected segment fills over the 5.5-second interval and is the
+rotation's clock; the others are a quiet track that brightens on hover. At
+900px and below the Up next preview is absent and the segments span the bar;
+on phones previous/next are absent too, a horizontal swipe on the hero steps
+one entry, and segments are 46px-high targets. Rotation, its pause conditions
+and its motion are defined under Component composition. On phones the cover
+leads below the header at 16:10 and the copy rises out of its fade.
+
+The site header rests over the hero without a fill and with the same dark
+tokens, and takes its opaque theme canvas and seam once the page scrolls.
+
+**Introduction and category index.** The page title sits at the left of the
+shell with its one-line description at the right; on phones they stack and the
+search field follows. Under a small Browse by category label, with the one
+filter entry at its end, every category that has entries appears in
+`lib/categories.mjs` order as an index row: the name, its count, and a
+hairline. Browse all with the catalog count closes the index. Four columns on
+desktop, three at 1200px, two at 900px and on phones. An index row scrolls its
+row or panel under the header and moves focus to its heading; it never filters.
+The same index row is used for the Start building entries and the collection
+links.
+
+**Start building.** A band heading with its description at the right, then two
+groups of light tiles, never panels. Each group has a 20px title with its
+one-line summary (title only on phones) and See all with the total, which opens
+the directory filtered to that category. SDK quickstarts shows one tile per
+platform that leads a quickstart, in a fixed order from web to native: a small
+monospace file-extension mark tinted with the platform's hue, the platform
+name, and either the count of quickstarts or, when there is one, its title. A
+tile with one quickstart opens it; the others open the directory filtered to
+SDK quickstarts and that platform. Model & provider starters shows one tile per
+provider: its name as a Jokker Bold wordmark in text, never a logo image, with
+the count and the languages its starters come in; it opens the directory
+filtered to model starters and that provider. Tiles have a hairline border,
+12px corners and a faint diagonal tint of their hue; hover and focus change the
+border and name color and show the pointer light on the edge. Six platform
+columns on desktop, four at 1200px, three on phones; four provider columns,
+two at 900px. These two categories have no scrolling row.
+
+**Rows.** Recently updated shows the 12 most recently updated entries, with See
+all opening the directory sorted by Recently updated. Popular Use Cases shows
+the first ten members of that collection in its curated order; each card is
+led by a large outline numeral for its position, and See all opens the
+collection page. One row per remaining category follows in
+`lib/categories.mjs` order; a category without entries has no row. Each
+category row shows at most 12 entries in the directory's default order and its
+See all opens the directory filtered to that category. Games & companions uses
+wider cards.
+
+A row header reads from its start: the localized title with the entry count on
+its baseline, a one-line summary beneath, then page markers and See all at the
+end. Page markers are 14 by 2px bars, one per step of whole cards, with the
+current step in the foreground color; they follow scrolling, swiping and
+previous/next, wrap with the loop, and are decorative (`aria-hidden`). A row
+whose cards fit has none, and phones omit them. Sections are
+96px apart on desktop, 72px at 900px and 56px on phones, with 24px between a
+header and its cards.
+
+Rows use the large poster card, not the directory card: a 16:9 cover with 12px
+corners, a 17px title of up to two lines and one 13px line of technology and
+difficulty. The cover keeps the card behavior (video, then Demo, then details,
+with the hover Demo action and duration badge) and the title opens details. On
+touch, a card with video and Demo keeps Demo as a visible, separate cover
+action. Cards stay stationary; hover and focus change the cover edge and title
+color, and the pointer light traces the cover edge under a mouse. A card without a usable image shows the tile poster described below.
+An image that has not loaded yet sits on the muted surface, never an empty
+canvas-colored box.
+
+Rows span the viewport: the header and first card align to the page gutter.
+
+| Width | Cards within the page shell | Numbered | Wide |
+| --- | --- | --- | --- |
+| Above 1500px | 4.25 | 3.6 | 3.2 |
+| 1201–1500px | 3.6 | 3.1 | 2.6 |
+| 901–1200px | 2.8 | 2.5 | 2.2 |
+| 641–900px | 2.3 | 2.05 | 1.7 |
+| 640px and below | 1.22 | 1.16 | 1.1 |
+
+Rows use native horizontal scrolling with mandatory start snapping aligned to
+the gutter, and no visible scrollbar. Rows loop: a row that overflows gains a
+copy of its cards on each side as it nears the page, so swiping, scrolling or
+stepping past the last card arrives at the first, in either direction. While
+the row rests, its scroll position recentres by one set width, which is not
+visible. A row opens flush: its first card sits at the page gutter with nothing
+before it, and the next cards peek only at the end. The copies before the first
+card are invisible, and the start does not fade, until the visitor first moves
+the row. The copies are `aria-hidden` and out of the tab order, so Tab visits
+each card once and assistive technology reads one list; they remain clickable,
+because the seam between the last and first card is always on screen
+somewhere. Nothing moves until the visitor swipes, scrolls, tabs into a
+clipped card, or presses previous/next. Once moved, both clipped sides fade to
+transparent over the gutter. For fine pointers above 640px, row-height previous/next
+actions overlay the two edges with a 40 by 72px Liquid Glass face centred on
+the covers. They appear while the pointer is over the row or when they take
+keyboard focus, and advance by the cards that fit whole. A row whose cards fit
+has neither fades nor actions and does not loop. Phones and coarse pointers
+swipe. Keyboard focus on a clipped card brings it to the row's start. Only the
+first hero cover loads eagerly; every row image is lazy until its row moves.
+
+**Collection band.** A full-width band on the secondary surface between
+hairlines. The community collection's artwork sits at the left at 16:9 with
+16px corners; at the right, a Collection eyebrow, the title, its summary, one
+primary 40px View this Collection action with the entry count, then index rows for
+the other collections and All Collections. Popular Use Cases is not repeated
+here. The band stacks at 900px.
+
+**Catalog in numbers.** Four figures divided by hairlines close the hub:
+projects, categories, live demos and videos, each counted from the catalog, in
+the signal color above a small uppercase label. Browse all sits at the end as
+the band's one directional action, a 40px `md` button. Two columns on phones.
+
+Curated collections belong in Collections navigation. Collections and
+recommendations remain editorial selections; categories come from each entry's
+`category` field. Keep the
 curated order until reviewed.
 
-The toolbar sticks below the measured header on desktop and scrolls normally on
-phones. Single selection uses the shared
+The directory toolbar sticks below the measured header on desktop and scrolls
+normally on phones; the hub's category label row scrolls with the page. Single selection uses the shared
 moving underlay; state must also remain explicit in control semantics.
 
-Default catalog browsing starts with the curated media gallery, followed by a
-directory grid. Both grids use three columns on desktop and two at 900px. Phone
+The directory grid uses three columns on desktop and two at 900px. Phone
 cards remain in two columns. Desktop gaps are 20px; phone gaps are 12px across
 and 16px down. A charcoal tile contains an inset real preview, title, concise
 outcome, author, and one meaningful platform or capability label. Gallery crops
@@ -401,7 +643,12 @@ When source media is unavailable or shows a near-empty interface, set
 generated poster built from recipe metadata: the name in Jokker Bold, up to two
 distinguishing capability tags, and one of three layouts chosen by a stable hash
 of the slug: the Agora mark on black, a name panel beside the recipe's own
-metadata as code, or a sticker on yellow. Posters behave like media: colors stay
+metadata as code, or a sticker on yellow. Browse-row cards and hero thumbnails
+use the tile poster instead: on a dark ground, the first platform as a small
+uppercase label and, in Jokker Bold, the capability that sets the entry apart
+rather than its name, which the card beneath already carries. One of four
+motifs (rings, bars, dots, beam) and one of six hues come from a stable hash of
+the slug, so neighbouring posters differ. Posters behave like media: colors stay
 fixed across themes and every dimension scales with the frame, so phones show
 the same image smaller. They are decorative; the card heading and link carry the
 name. Keep real project screenshots and recordings in their original colors
@@ -463,12 +710,12 @@ Its form scrolls vertically only; horizontal touch panning and overscroll are
 disabled. Options and translated footer actions wrap within the panel at narrow
 phone widths, with no clipped labels or horizontal scrollbar.
 Use a compact title without introductory copy. On phones, sorting and card/list
-selection share one row; omit redundant visible control labels and the category
-group already available in the catalog toolbar. Keep accessible control names,
+selection share one row; omit redundant visible control labels. Category and
+product area lead the form, above available materials. Keep accessible control names,
 46px touch targets, and immediate result counts.
 The Filters action uses a small active-count badge at its upper-right corner,
-including when it docks in search. Keep the square target and the glyph clear;
-the category choices stay visible. Long activity action labels wrap inside their
+including when it docks in search. Keep the square target and the glyph clear.
+Category and product area count toward it. Long activity action labels wrap inside their
 buttons. Centered dialogs retain at least 16px of horizontal viewport clearance
 at every breakpoint, including tablet and landscape widths.
 Use named icon actions for copying, GitHub, sharing, sorting, and reader
@@ -476,13 +723,13 @@ format/language/source controls. Keep related actions in compact button groups
 and keep reader tools on one row on phones. Picker menus contain choices without
 explanatory footers. Use full labels in menus and accessible names/tooltips on every icon;
 retain short text for category choices, result counts, and task-specific links.
-Platforms and use cases match any selected value; capabilities require all
-selected values. Search, filters, sorting, and loaded count live in the URL
+Platforms, use cases and product areas match any selected value; capabilities
+require all selected values; category is a single choice. Search, filters, sorting, and loaded count live in the URL
 (`loaded=24`); old `all=1` links remain supported. New search/filter/sort conditions
 reset the batch count. Returning from a recipe restores the same conditions,
 loaded entries, and scroll position. Search still covers the entire catalog.
 
-## Topic directory
+## Collection directory
 
 Use two columns of thematic illustrations or organizer artwork, at a steady
 16:9 ratio. A short title, one-line introduction, entry count, and current status
@@ -493,7 +740,7 @@ Titles stay stationary; feedback uses the existing border and underline.
 Collection art can use a clear #Topic identity; it does not act as a technical
 tag. Keep the hackathon organizer poster and the adapted official iRTE2026 art.
 Recipe cards expose only the Popular Use Cases collection label as a link to its localized collection page.
-Other Topic names and memberships stay off content cards. Activities shows
+Other Collection names and memberships stay off content cards. Activities shows
 ongoing and upcoming activities; Past activities shows completed activities only.
 All includes both groups and collections.
 
@@ -547,21 +794,21 @@ author files stay unchanged. Do not offer an Issue submission or Issue-draft
 recovery. Show the small material checklist and one concise PR review status
 line. Keep a separate quiet Issue link for bugs and questions.
 
-Topic association is optional and explicit. Current collections and activities
+Collection association is optional and explicit. Current collections and activities
 are offered first; ended activities stay in a collapsed group within the same menu. An inherited or
 manually selected ended activity remains visible with its ended status, and its
 checked historical choice is visible when the menu opens. Expand history in place
 on phones and desktop; do not require a side menu to reach archived activities. Ordinary
 collections and entries are not hidden merely because they were published earlier.
 
-Topic-page actions, shared header,
-and footer links carry that Topic. A recipe reached from a validated Topic list
+Collection-page actions, shared header,
+and footer links carry that Collection. A recipe reached from a validated Collection list
 retains that source when contributing; a direct detail visit or legacy quick
 filter does not guess an association. The contributor can change or clear the
-Topic. Its URL state drives the PR prompt, reload, and
+Collection. Its URL state drives the PR prompt, reload, and
 website-language changes. Keep the validated returnTo source independent from
-the selected association: changing the Topic must not change where Back returns.
-Technical tags never choose a Topic.
+the selected association: changing the Collection must not change where Back returns.
+Technical tags never choose a Collection.
 
 ## Interaction and accessibility
 
@@ -569,7 +816,8 @@ Use the shared control timing: control feedback 200ms and surfaces/selection 360
 content may use the 600ms slow token when needed. Selection underlays move for 360ms with `cubic-bezier(.16,1,.3,1)`.
 Hover and keyboard focus keep control bounds, cards, images, links and labels
 stationary. Ordinary icons retain their position, size, spacing and crop. The
-opt-in `ButtonArrow` is the bounded glyph-motion exception defined above.
+opt-in `ButtonArrow` is the bounded glyph-motion exception defined above, and
+the pointer light changes light without moving anything.
 Do not translate, scale, lift or expand components for hover feedback. Feedback
 otherwise uses text color, fill, border, underline and opacity. Press feedback
 also keeps geometry fixed.
@@ -637,17 +885,17 @@ heading, with full option labels in the menu and the actual source language belo
   selected groups. Native Enter/Space toggles the focused group.
   Material options share a two-column grid; the opaque form body scrolls between
   the fixed sheet heading and result/reset actions.
-- Topic filters use the shared moving surface indicator. Reader modes use
+- Collection directory filters use the shared moving surface indicator. Reader modes use
   connected bordered controls; guide section navigation uses a 2px underline. Retain Radix arrow-key focus and Space/Enter
   activation; reduced motion moves directly to the selected state.
 - Copy actions share idle, copying, copied, and recoverable failure states.
   Reserve label width, retain keyboard focus during the pending operation, block
   duplicates, and confirm only after the clipboard write succeeds. Success
   returns to idle after 2.5 seconds; failures remain available for retry.
-- Topic directory cards have one full-area link with a title-based accessible
+- Collection directory cards have one full-area link with a title-based accessible
   name. Keep every card and icon stationary; color, border, and underline carry
   hover/focus feedback. Content cards show Popular Use Cases membership as a
-  link to its localized collection page; other Topic memberships stay off content cards.
+  link to its localized collection page; other Collection memberships stay off content cards.
 - Contributions pair the AI PR prompt with the PR guide in one action row on
   desktop and one sequence on phones. Keep public-submission guidance visible,
   keep the prompt in a disclosure, and omit the footer's repeated submission
@@ -659,9 +907,13 @@ heading, with full option labels in the menu and the actual source language belo
 Keep the existing solid search field and compact catalog. Draft typing is immediate;
 commit results and URL state after 250 ms, flush on Enter, and clear immediately.
 Do not commit during IME composition or restore old scroll snapshots while typing.
-Show pending and failed guide-index states honestly; keep metadata search usable
-with a retry action. Guide-only matches can use two lines of attributed source
+Catalog pages ship each entry's title, tagline, author, technology and labels,
+not its description or multilingual search vocabulary. Those load with the
+guide text in the static search index when the visitor focuses the field or
+types; until it arrives, a query ranks on the shipped fields, and the results
+are the same as before once it has. Show pending and failed search-index states
+honestly; keep metadata search usable with a retry action. Guide-only matches can use two lines of attributed source
 excerpt within the selected card or result row. A sole compact phone result spans the
 available row and allows four excerpt lines; multiple results keep two columns.
-Topic search terms do not themselves add badges or links to content cards;
+Collection search terms do not themselves add badges or links to content cards;
 the Popular Use Cases label comes from explicit collection membership.

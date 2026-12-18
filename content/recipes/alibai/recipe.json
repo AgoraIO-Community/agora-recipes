@@ -2,6 +2,7 @@
   "title": "Alibai",
   "tagline": "Question a live AI suspect out loud, then call guilty or innocent.",
   "description": "A voice detective game. Each case has one suspect, played by an Agora Conversational AI agent with an Anam avatar, and three minutes to question them. The case truth stays locked on the server, and scoring comes from what the suspect actually says in the transcript.",
+  "category": "games-entertainment",
   "tags": [
     "voice-ai"
   ],

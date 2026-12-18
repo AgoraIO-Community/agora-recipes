@@ -2,6 +2,7 @@
   "title": "Multilingual Speaking Coach",
   "tagline": "Practice speaking one of eight languages with an AI coach.",
   "description": "Choose a lesson in Spanish, French, Greek, Brazilian Portuguese, Japanese, Korean, Mandarin, or Hindi. Practice aloud with English guidance and get a written recap. This browser saves your progress.",
+  "category": "education-coaching",
   "tags": [
     "voice-ai"
   ],

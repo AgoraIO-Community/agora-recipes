@@ -1,4 +1,5 @@
 import type { RecipeMeta } from "./recipes"
+import { categories, categoryIds } from "./categories.mjs"
 
 export type Showcase = {
   slug: string
@@ -24,11 +25,44 @@ export type RecipeSummary = Omit<RecipeMeta, "cli"> & {
   showcase?: Showcase
   recommendedOrder?: number
   isPopularUseCase?: boolean
+  /** Position in the Popular Use Cases collection, in its curated order. */
+  popularOrder?: number
   isPicked?: boolean
   githubStars?: number
   searchTerms?: string[]
   guideSearchText?: string
   searchExcerpt?: string
+}
+
+/**
+ * What a catalog page ships: a summary without its description and search
+ * vocabulary, and without showcase fields that repeat the entry's own. Cards
+ * show the tagline; the description is only searched, and it loads with the
+ * rest of the vocabulary in the search index. `expandSummaries` restores the
+ * shape on the client.
+ */
+export type CompactRecipeSummary = Omit<RecipeSummary, "description" | "showcase" | "searchTerms" | "setup"> & { showcase?: Partial<Showcase> }
+
+export function compactSummaries(recipes: RecipeSummary[]): CompactRecipeSummary[] {
+  return recipes.map(({ searchTerms: _terms, description: _description, setup: _setup, showcase, ...summary }) => {
+    const { contentUpdatedAt: _content, ...recipe } = summary as typeof summary & { contentUpdatedAt?: string }
+    if (!showcase) return recipe
+    const { slug: _slug, thumbnailSource: _source, summary: _summary, title, compactSummary, thumbnail, thumbnailAlt, demoNote, labels, searchTerms, ...media } = showcase
+    return { ...recipe, showcase: {
+      ...media,
+      ...(title !== recipe.title ? { title } : {}),
+      ...(compactSummary !== undefined && compactSummary !== recipe.tagline ? { compactSummary } : {}),
+      ...(thumbnail ? { thumbnail } : {}), ...(thumbnailAlt !== recipe.title ? { thumbnailAlt } : {}), ...(demoNote ? { demoNote } : {}),
+      ...(labels.length ? { labels } : {}), ...(searchTerms.length ? { searchTerms } : {}),
+    } }
+  })
+}
+
+export function expandSummaries(recipes: CompactRecipeSummary[]): RecipeSummary[] {
+  return recipes.map(({ showcase, ...recipe }) => ({ ...recipe, description: "", ...(showcase ? { showcase: {
+    slug: recipe.slug, title: recipe.title, summary: "", thumbnail: "", thumbnailAlt: recipe.title,
+    thumbnailSource: "", demoNote: "", labels: [], searchTerms: [], ...showcase,
+  } } : {}) }))
 }
 
 // Keep shared URLs from the retired shortcut bar working. New refinements use
@@ -45,7 +79,10 @@ export const legacyTopics = [
 export type DiscoveryFilters = {
   query: string
   topic: string
+  /** One catalog category id from lib/categories.mjs, or "all". */
   category: string
+  /** Product areas: voice-ai and/or rtc. Any selected area matches. */
+  tags: string[]
   platforms: string[]
   useCases: string[]
   capabilities: string[]
@@ -56,11 +93,13 @@ export type DiscoveryFilters = {
 }
 
 export const defaultFilters: DiscoveryFilters = {
-  query: "", topic: "all", category: "all",
+  query: "", topic: "all", category: "all", tags: [],
   platforms: [], useCases: [], capabilities: [], materials: [], previewOnly: false, sort: "recommended", view: "cards",
 }
 
-const filterParams = ["q", "topic", "category", "platform", "useCase", "capability", "demo", "sort", "material", "view"]
+// `category` once carried the product area. Those shared links still resolve to `tag`.
+export const productAreas = ["voice-ai", "rtc"]
+const filterParams = ["q", "topic", "category", "tag", "platform", "useCase", "capability", "demo", "sort", "material", "view"]
 
 export function readDiscoveryFilters(params: URLSearchParams): DiscoveryFilters {
   const values = (key: string) => [...new Set(params.getAll(key).filter(Boolean))]
@@ -70,7 +109,8 @@ export function readDiscoveryFilters(params: URLSearchParams): DiscoveryFilters 
   return {
     query: params.get("q") ?? "",
     topic: legacyTopics.some(tag => tag.value === topic) ? topic : "all",
-    category: ["voice-ai", "rtc"].includes(category) ? category : "all",
+    category: (categoryIds as readonly string[]).includes(category) ? category : "all",
+    tags: productAreas.filter(tag => category === tag || params.getAll("tag").includes(tag)),
     platforms: values("platform"),
     useCases: values("useCase"),
     capabilities: values("capability"),
@@ -87,6 +127,7 @@ export function writeDiscoveryFilters(filters: DiscoveryFilters, current = new U
   if (filters.query) params.set("q", filters.query)
   if (filters.topic !== "all") params.set("topic", filters.topic)
   if (filters.category !== "all") params.set("category", filters.category)
+  for (const value of filters.tags) params.append("tag", value)
   for (const value of filters.platforms) params.append("platform", value)
   for (const value of filters.useCases) params.append("useCase", value)
   for (const value of filters.capabilities) params.append("capability", value)
@@ -244,7 +285,8 @@ export function discoverRecipes(recipes: RecipeSummary[], filters: DiscoveryFilt
     .filter(({ recipe, score }) => {
       const topics = normalize([...recipe.useCases, ...recipe.capabilities, ...(recipe.showcase?.searchTerms ?? [])].join(" "))
       return score > 0 &&
-        (filters.category === "all" || recipe.tags.includes(filters.category as "voice-ai" | "rtc")) &&
+        (filters.category === "all" || recipe.category === filters.category) &&
+        (!filters.tags.length || filters.tags.some(tag => (recipe.tags as string[]).includes(tag))) &&
         (!filters.platforms.length || filters.platforms.some((platform) => recipe.platforms.includes(platform))) &&
         (!filters.useCases.length || filters.useCases.some((useCase) => recipe.useCases.includes(useCase))) &&
         (!filters.capabilities.length || filters.capabilities.every((capability) => recipe.capabilities.includes(capability))) &&
@@ -266,4 +308,66 @@ export function catalogVisibleCount(params: URLSearchParams, total: number) {
   if (params.get("all") === "1") return total // Existing shared list URLs remain valid.
   const requested = Number(params.get("loaded"))
   return Math.min(total, Number.isSafeInteger(requested) && requested >= CATALOG_BATCH_SIZE ? requested : CATALOG_BATCH_SIZE)
+}
+
+// The homepage opens on the browse hub. Any query, refinement, sort, list view or
+// loaded-count link shows the search-and-filter directory instead.
+export function catalogMode(params: URLSearchParams): "browse" | "search" {
+  const { query, ...filters } = readDiscoveryFilters(params)
+  const { query: _query, ...defaults } = defaultFilters
+  if (query.trim() || params.has("loaded") || params.get("all") === "1") return "search"
+  return JSON.stringify(filters) === JSON.stringify(defaults) ? "browse" : "search"
+}
+
+export const BROWSE_ROW_LIMIT = 12
+export const BROWSE_RANK_LIMIT = 10
+/** Categories the hub presents as the static Start building strip instead of a scrolling row. */
+export const starterCategories: readonly string[] = ["sdk-quickstarts", "model-starters"]
+// Start building: one tile per SDK platform and per model provider, in this order.
+const starterPlatforms = ["JavaScript", "TypeScript", "iOS", "Android", "Flutter", "React Native", "Python", "Go", "C#", "Rust", "visionOS"]
+const starterProviders = [
+  { label: "OpenAI", capability: "OpenAI GPT Live" },
+  { label: "Gemini", capability: "Gemini" },
+  { label: "Soniox", capability: "Soniox" },
+  { label: "Fish Audio", capability: "Fish Audio" },
+]
+/**
+ * The Start building strip. A platform tile exists for every platform that
+ * leads an SDK quickstart; it counts every quickstart listing that platform,
+ * and names the entry when there is only one. Provider tiles count the model
+ * starters built on that provider and list the languages they come in.
+ */
+export function starterTiles(recipes: RecipeSummary[]) {
+  const sdks = recipes.filter(recipe => recipe.category === "sdk-quickstarts"), models = recipes.filter(recipe => recipe.category === "model-starters")
+  const rank = (platform: string) => (starterPlatforms.indexOf(platform) + 1) || starterPlatforms.length + 1
+  const leading = [...new Set(sdks.flatMap(recipe => recipe.platforms.slice(0, 1)))].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
+  return {
+    platforms: leading.map(platform => {
+      const entries = sdks.filter(recipe => recipe.platforms.includes(platform))
+      return { platform, count: entries.length, ...(entries.length === 1 ? { entry: { slug: entries[0].slug, title: entries[0].title } } : {}) }
+    }),
+    providers: starterProviders.map(provider => {
+      const entries = models.filter(recipe => recipe.capabilities.includes(provider.capability))
+      return { ...provider, count: entries.length, platforms: [...new Set(entries.flatMap(recipe => recipe.platforms.slice(0, 1)))] }
+    }).filter(provider => provider.count),
+  }
+}
+
+export function browseRows(recipes: RecipeSummary[]) {
+  return {
+    starters: starterTiles(recipes),
+    recent: discoverRecipes(recipes, { ...defaultFilters, sort: "updated" }).slice(0, BROWSE_ROW_LIMIT),
+    featured: recipes.filter(recipe => recipe.recommendedOrder !== undefined).sort((a, b) => a.recommendedOrder! - b.recommendedOrder!),
+    // The Popular Use Cases collection in its curated order.
+    popular: recipes.filter(recipe => recipe.popularOrder !== undefined).sort((a, b) => a.popularOrder! - b.popularOrder!).slice(0, BROWSE_RANK_LIMIT),
+    categories: categories.map(category => {
+      const entries = discoverRecipes(recipes, { ...defaultFilters, category: category.id })
+      return { ...category, total: entries.length, entries: entries.slice(0, BROWSE_ROW_LIMIT) }
+    }).filter(row => row.total),
+    stats: {
+      projects: recipes.length,
+      demos: recipes.filter(recipe => recipe.demoUrl).length,
+      videos: recipes.filter(recipe => recipe.showcase?.videoUrl).length,
+    },
+  }
 }

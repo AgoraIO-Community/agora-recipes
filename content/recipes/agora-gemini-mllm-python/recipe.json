@@ -2,6 +2,7 @@
   "title": "Gemini MLLM Voice Agent for Python",
   "tagline": "Build an end-to-end Gemini Live MLLM voice agent with Python and Agora, defaulting to Gemini Live Duplex 1 with a model dropdown.",
   "description": "Create a browser voice AI app backed by FastAPI, where Gemini Live Duplex 1 (models/gemini-live-duplex-1), a full-duplex speech-to-speech model, handles speech understanding and generation end to end, and Agora provides real-time RTC and RTM communication. A pre-call model dropdown lets you choose Gemini Live Duplex 1 (the default), Gemini Live 1, Gemini 4 Live, Gemini 3.8 Live or Gemini 3.8 Extended Thinking, with an optional thinking level for every model except Gemini 3.8 Live.",
+  "category": "model-starters",
   "tags": ["voice-ai"],
   "platforms": ["Python", "TypeScript"],
   "useCases": ["Quickstart", "Voice AI", "Conversational AI", "Multimodal"],

@@ -2,6 +2,7 @@
   "title": "Android Transcription Widget",
   "tagline": "Embed a transcription widget in an Android RTC app.",
   "description": "An Android widget sample that displays transcription alongside Agora realtime audio and video sessions.",
+  "category": "captions-translation",
   "tags": [
     "rtc"
   ],

@@ -2,6 +2,7 @@
   "title": "AIGC Service Example with RTC",
   "tagline": "Connect an AIGC service flow with Agora realtime media.",
   "description": "Native Android and iOS references for integrating AIGC service interactions with RTC media. Requires access to the compatible historical service SDK.",
+  "category": "video-audio-streaming",
   "tags": [
     "rtc"
   ],

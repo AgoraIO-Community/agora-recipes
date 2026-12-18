@@ -15,7 +15,7 @@ A GitHub account is required. Use English catalog metadata and PR titles/descrip
 
 The site's contribution page offers a copyable AI prompt and the PR contribution guide. Run the prompt in your project with Codex, Cursor, or Claude Code. It asks the agent to prepare complete catalog JSON in a separate catalog checkout, build it, and open the PR. If GitHub access is unavailable, it provides the exact files and PR description for you to submit yourself. There is no Issue-to-PR handoff for maintainers.
 
-Topic selection is optional. Topic pages and validated Topic-to-detail navigation carry the selected association into the prompt; direct visits do not guess one. Propose any membership change in the same catalog PR.
+Collection selection is optional. Collection pages and validated Collection-to-detail navigation carry the selected association into the prompt; direct visits do not guess one. Propose any membership change in the same catalog PR.
 
 ## Contribution SOP
 
@@ -25,7 +25,7 @@ Before approving, the maintainer checks:
 
 1. At least one supplied material is public and usable. Repositories must stay public; the build hides entries whose repository is private or deleted. List real device/account requirements; omit unavailable materials instead of inventing them.
 2. Author credit is correct. Reuse an existing entry when updating a published project; do not create a second identity just for its guide or translation.
-3. Any Topic association is explicit and uses an existing Topic. Current Topics appear first in the site selector; ended activities are grouped separately. Historical work may reference an ended activity without claiming new registration or an award. Technical tags do not create membership.
+3. Any Collection association is explicit and uses an existing Collection. Current Collections appear first in the site selector; ended activities are grouped separately. Historical work may reference an ended activity without claiming new registration or an award. Technical tags do not create membership.
 4. Metadata and generated guide artifacts pass the checks below. Content changes require `npm run build`; code changes also require lint and independent types.
 5. The PR targets `staging`. Keep review discussion and the published site link in that PR.
 
@@ -52,6 +52,7 @@ A minimal Demo entry:
   "title": "My Agora Demo",
   "tagline": "A short description of what visitors can try.",
   "description": "Explain the project and who it helps.",
+  "category": "customer-service-commerce",
   "tags": ["voice-ai"],
   "platforms": ["Web"],
   "useCases": [],
@@ -63,6 +64,22 @@ A minimal Demo entry:
 ```
 
 Required non-empty strings: `title`, `tagline`, `description`, `author`, and `updated`. Write the catalog title, tagline, and description in English, preserving original project names and author credit. The date must be a valid `YYYY-MM-DD` date. Additional languages are welcome but optional; a new entry does not need any files in `content/i18n/`.
+
+Required category: `category` must be exactly one id from the list below. Pick the group a visitor would browse to find the entry, by what it helps them build; the homepage shows one row per category, and the list lives in `lib/categories.mjs`.
+
+| `category` | Who it's for |
+| --- | --- |
+| `sdk-quickstarts` | Your first working voice agent or video call on an SDK or language. |
+| `model-starters` | Voice agents built on a specific model or speech provider. |
+| `agent-building-blocks` | One capability added to an agent: tools, memory, retrieval, handoff, vision. |
+| `customer-service-commerce` | Agents that support customers, sell, book or take orders. |
+| `healthcare-wellness` | Clinic assistants, wellness companions, health practice. |
+| `education-coaching` | Tutors, classroom helpers, language and speaking coaches. |
+| `productivity-assistants` | Meeting copilots, automation, hands-free assistants. |
+| `games-entertainment` | Voice games, characters, companions, entertainment. |
+| `captions-translation` | Live captions, transcription, real-time translation. |
+| `video-audio-streaming` | Video calls, live streaming, spatial audio, custom media. |
+| `devices-robotics` | Voice and video on hardware, IoT devices, robots. |
 
 Required arrays: `tags`, `platforms`, `useCases`, and `capabilities`. Array items must be non-empty strings. Tags must be non-empty and contain only `voice-ai`, `rtc`, or both. Reuse existing platform, use-case, and capability labels where practical.
 
@@ -160,7 +177,7 @@ until the visitor opens the dialog.
 
 Recommendation order is editorial. Prioritize usable materials, clear access requirements, useful guides, and a mix of use cases and platforms. Language alone does not determine the order. Do not describe editorial recommendations as popularity rankings without verified analytics.
 
-`content/showcase.json` contains an ordered list of recommended `{ "slug": "..." }` references with optional `"picked": true` for persistent editorial FEATURED ribbons. Removing a recommendation does not remove its media or catalog entry. Do not duplicate media fields there. Content cards show only Popular Use Cases membership, linking to the localized collection page. Existing `?topic=` quick filters are catalog filters; they do not create curated Topics.
+`content/showcase.json` contains an ordered list of recommended `{ "slug": "..." }` references with optional `"picked": true` for persistent editorial FEATURED ribbons. Removing a recommendation does not remove its media or catalog entry. Do not duplicate media fields there. Content cards show only Popular Use Cases membership, linking to the localized collection page. Existing `?topic=` quick filters are catalog filters; they do not create curated Collections.
 
 ## Website Languages
 
@@ -187,9 +204,9 @@ For a relationship maintainers have confirmed but author navigation cannot ident
 
 Replace the example slug and URL with verified material. This mapping is optional. Missing translations do not block publication or require an external translation service.
 
-## Topics and Activities
+## Collections and Activities
 
-Maintain Topics in `content/topics/<slug>/topic.json`, using `templates/topic.json` as a starting point. Members reference existing catalog slugs; tags and filter labels do not create membership. One entry can belong to several Topics without another entry record.
+The site calls these pages Collections and serves them at `/collections` and `/collections/<slug>`; former `/topics` URLs redirect permanently. The data keeps its original names: maintain Collections in `content/topics/<slug>/topic.json`, using `templates/topic.json` as a starting point. Analytics identifiers such as `page_type: "topic"` and `topic_slug` are also unchanged. Members reference existing catalog slugs; tags and filter labels do not create membership. One entry can belong to several Collections without another entry record.
 
 Collections do not need dates. Activities can supply `starts`, `ends`, `status` (`upcoming`, `active`, or `completed`), external `actions`, and optional `sections`. Action types are `participate`, `questions`, `replay`, and `source`. Longer original sections can declare their actual `language` and a `sourceUrl`. Short titles, summaries, and controls use the existing presentation dictionaries.
 
@@ -209,17 +226,19 @@ uses the official conference artwork with its Chinese subtitle and venue callout
 removed; the hackathon retains its organizer poster. See
 [art provenance, generation prompts, and membership evidence](docs/topic-art.md).
 Author screenshots, source guides, URLs, and credit are not rewritten. A pending
-catalog contribution cannot become a Topic member until it enters the catalog.
+catalog contribution cannot become a Collection member until it enters the catalog.
 
 Awards belong to a member within a specific activity edition, with a label and public `sourceUrl`. Label author-reported credit clearly; do not present it as an organizer-confirmed result. Keep completed activity pages and their materials. Registration, questions, and replays remain on existing external tools.
 
-Review Topic membership in the catalog PR. A Topic contribution link includes the existing Topic reference in the AI prompt for the catalog PR; it does not publish or create membership automatically. Content cards show only Popular Use Cases membership, linking to the localized collection page, including inside Topic lists. Associations appear on detail pages, and source-list return links preserve the Topic, filters, locale, expansion, and available scroll position.
+Review Collection membership in the catalog PR. A Collection contribution link includes the existing Collection reference in the AI prompt for the catalog PR; it does not publish or create membership automatically. Content cards show only Popular Use Cases membership, linking to the localized collection page, including inside Collection lists. Associations appear on detail pages, and source-list return links preserve the Collection, filters, locale, expansion, and available scroll position.
 
 ## Catalog Search
 
-The catalog searches public metadata, every presentation language, explicit Topic
+The catalog searches public metadata, every presentation language, explicit Collection
 names, and available guide text. The build exports `/search-index.json` as a
-static asset containing the submitted guide and confirmed author-language versions.
+static asset containing the submitted guide, confirmed author-language versions,
+and each entry's description and search vocabulary in every presentation language.
+Catalog pages do not carry that vocabulary themselves.
 The browser loads this asset on search intent; no search service or runtime GitHub
 fetch is involved. Adding metadata or a guide updates search through the normal build.
 
@@ -232,7 +251,7 @@ are redacted; per-keystroke text is not recorded.
 
 ## Sharing and Analytics
 
-Content and Topic pages share canonical URLs for the selected site locale, without list-return queries. Real cover images are preferred; `/social-card.png` is a local, statically generated fallback. Native, X, and LinkedIn handoffs open a sharing action; they do not prove a post was published. Copy-link events occur only after clipboard success.
+Content and Collection pages share canonical URLs for the selected site locale, without list-return queries. Real cover images are preferred; `/social-card.png` is a local, statically generated fallback. Native, X, and LinkedIn handoffs open a sharing action; they do not prove a post was published. Copy-link events occur only after clipboard success.
 
 Production basic counters record public page/content IDs and allowlisted public search labels without visitor identity, regardless of the optional choice. Unknown searches become `other` before collection. After explicit optional-analytics consent, the site records bounded behavioral events, including normalized search
 terms and the six standard UTM campaign fields. Account identity, copied text,
@@ -273,7 +292,7 @@ npx tsc --noEmit
 node --test scripts/*.test.mjs
 ```
 
-After building, start the site and run `node scripts/check-llm-discovery.mjs http://localhost:3000` for guide compatibility and `node scripts/check-phase-one.mjs http://localhost:3000` for seven-locale Topics, document selection, sharing metadata, contribution paths, and the static image fallback.
+After building, start the site and run `node scripts/check-llm-discovery.mjs http://localhost:3000` for guide compatibility and `node scripts/check-phase-one.mjs http://localhost:3000` for seven-locale Collections, document selection, sharing metadata, contribution paths, and the static image fallback.
 
 ## PR Checklist
 

@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/site"
 import { socialMetadata } from "@/lib/social"
 import { notFound } from "next/navigation"
 import { RecipeExplorer } from "@/components/recipe-explorer"
-import { getRecipeSummaries } from "@/lib/showcase"
+import { getHubCollections, getCatalogSummaries } from "@/lib/showcase"
 import { isLocale, localePath } from "@/lib/locales"
 import { getT } from "@/lib/i18n"
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -19,5 +19,5 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
-  return <><StructuredData value={websiteSchema(siteUrl.href)} /><RecipeExplorer recipes={getRecipeSummaries(locale)} /></>
+  return <><StructuredData value={websiteSchema(siteUrl.href)} /><RecipeExplorer recipes={getCatalogSummaries(locale)} collections={getHubCollections(locale)} /></>
 }

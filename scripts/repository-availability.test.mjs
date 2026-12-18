@@ -87,6 +87,7 @@ test('the build clears a hidden entry guide and the loader removes it from lists
     const source = (await readFile(new URL('../lib/recipes.ts', import.meta.url), 'utf8'))
       .replace('import "server-only"', '')
       .replace('"./recipe-prompt.mjs"', JSON.stringify(new URL('../lib/recipe-prompt.mjs', import.meta.url).href))
+      .replace('"./categories.mjs"', JSON.stringify(new URL('../lib/categories.mjs', import.meta.url).href))
       .replaceAll('process.cwd()', JSON.stringify(root))
     const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText
     const recipes = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`)

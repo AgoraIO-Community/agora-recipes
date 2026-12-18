@@ -2,6 +2,7 @@
   "title": "TODO: Project title",
   "tagline": "TODO: Short one-line introduction.",
   "description": "TODO: Explain the project and who it helps.",
+  "category": "TODO: one of sdk-quickstarts, model-starters, agent-building-blocks, customer-service-commerce, healthcare-wellness, education-coaching, productivity-assistants, games-entertainment, captions-translation, video-audio-streaming, devices-robotics",
   "tags": [
     "voice-ai"
   ],

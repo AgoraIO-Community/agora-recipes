@@ -2,6 +2,7 @@
   "title": "Travel Booking Assistant",
   "tagline": "Compare flights and rental cars by voice and try a test booking.",
   "description": "Search for flights and rental cars in the Duffel sandbox. Review a quote, confirm a test booking, and check the receipt. You can cancel eligible bookings. No real tickets are issued or payments taken.",
+  "category": "customer-service-commerce",
   "tags": [
     "voice-ai"
   ],

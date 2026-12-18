@@ -2,6 +2,7 @@
   "title": "Draw & Guess",
   "tagline": "Draw with friends and race an AI that must prove its guess with video.",
   "description": "Build a multiplayer drawing game with Agora Interactive Whiteboard, RTC voice chat and proof-video sharing, and RTM room updates. An optional FastH3 challenger must guess the sketch, generate matching video, and pass independent vision verification before it wins.",
+  "category": "games-entertainment",
   "tags": ["rtc"],
   "platforms": ["Web", "TypeScript"],
   "useCases": ["Gaming", "Entertainment", "Realtime"],

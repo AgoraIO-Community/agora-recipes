@@ -2,6 +2,7 @@
   "title": "Cloud Gaming RTC Example",
   "tagline": "Use Agora RTC for interactive cloud gaming media.",
   "description": "Native mobile references for starting a cloud game, receiving its RTC video and sending control input. Requires cloud-gaming service access.",
+  "category": "video-audio-streaming",
   "tags": [
     "rtc"
   ],

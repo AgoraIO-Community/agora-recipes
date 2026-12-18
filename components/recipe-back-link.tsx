@@ -9,7 +9,7 @@ export function RecipeBackLink({ topics = {} }: { topics?: Record<string, string
   const search = useCatalogSearch()
   const { locale, t } = useI18n()
   const candidate = getCatalogReturnHref(search, locale)
-  const topic = candidate.match(/\/topics\/([a-z0-9-]+)/)?.[1]
+  const topic = candidate.match(/\/collections\/([a-z0-9-]+)/)?.[1]
   const href = topic && !topics[topic] ? getCatalogReturnHref("", locale) : candidate
   const label = topic && topics[topic] ? t("Back to {topic}", { topic: topics[topic] }) : t(new URLSearchParams(search).has("returnTo") ? "Back to results" : "Back to recipes")
   // A full navigation honors the saved query rather than a cached catalog

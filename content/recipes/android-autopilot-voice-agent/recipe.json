@@ -2,6 +2,7 @@
   "title": "Android AutoPilot Voice Action Agent",
   "tagline": "Control Android apps hands-free using Agora Conversational AI and Gemini Vision.",
   "description": "An autonomous Android voice assistant that uses Agora Conversational AI for real-time speech interaction and Gemini Vision via Android Accessibility API to tap, swipe, type, and navigate apps hands-free.",
+  "category": "productivity-assistants",
   "tags": ["voice-ai", "rtc"],
   "platforms": ["Android", "Python"],
   "useCases": ["Voice AI", "Automation", "Accessibility"],

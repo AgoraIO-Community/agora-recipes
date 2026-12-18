@@ -2,6 +2,7 @@
   "title": "1in8b (1 in 8 Billion)",
   "tagline": "A browser life simulator with solo and two-player modes, featuring real-time voice chat powered by Agora WebRTC.",
   "description": "Learn how 1in8b (1 in 8 Billion), an open-source browser life simulator, implements private two-player rooms and Agora WebRTC voice chat. Follow the TypeScript architecture, room authorization, audio lifecycle, local setup, and Cloudflare Workers self-hosting steps.",
+  "category": "games-entertainment",
   "tags": [
     "rtc"
   ],

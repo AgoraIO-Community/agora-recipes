@@ -63,6 +63,70 @@ scrolling to that body. Its copy action sits beside the code at the top right,
 without a separate header or repeated label. A dedicated grid column keeps the
 copy target clear of wrapped commands, including on phones.
 
+Use `Shelf` for a horizontally scrolling row of like items. `ShelfHeader` holds a
+`ShelfHeading` and `ShelfActions`, which takes one text action. `ShelfViewport`
+is the native snap scroller inside its frame and takes localized previous/next
+names that include the row title; `ShelfItem` sizes each entry. The frame fades
+each clipped edge with a mask and overlays the two row-height actions, whose
+face is a `GlassSurface material="liquid"` floating control. They mount with the
+first measurement, appear on fine-pointer hover or their own keyboard focus, and
+at an end of a bounded row become `aria-disabled`, hidden from pointers yet
+still focusable. `<Shelf loop>` wraps the row: as it nears the page, a copy of
+the items mounts on each side, marked `data-clone`, `aria-hidden` and removed
+from the tab order, and the scroll position recentres by one set width while
+the row rests. The copies stay clickable because the seam between the last and
+first item is always on screen somewhere; do not make them `inert`. Their
+images load once the row first moves. A keyboard-focused item is never
+recentred away. A looping row opens flush with its first item: the copies
+before it stay invisible, and the start unfaded, until the visitor first moves
+the row (`data-moved`). A row that fits has neither fade nor actions and does
+not loop; phones and coarse pointers swipe. `ShelfPages`, placed in
+`ShelfActions` before the text action, draws decorative page markers: one bar
+per step of whole items, the current one lit. It reads the same measurements
+as previous/next, wraps with a looping row, is `aria-hidden`, and renders
+nothing when the items fit; phones hide it.
+Page CSS sets `--shelf-inset` (the gutter the row bleeds through), `--shelf-gap`,
+`--shelf-visible` (how many items show, fractional to clip the last one) and
+`--shelf-caption` (text height beneath the items' media, so the actions centre
+on the media) on the shelf itself. The row moves only for its visitor: looping
+never starts or advances it. Keyboard focus on a clipped item brings it to the
+start, and reduced motion moves instantly.
+
+Use `Spotlight` to present one item of a short list at a time. The owner holds
+`index` and renders the selected item; `onIndexChange` reports whether the
+visitor or the rotation changed it. `SpotlightProgress` draws one thin segment
+per item, each a button named for its item and marked `aria-current` when
+selected. `SpotlightControls` is the previous/next pair, `SpotlightNext` a
+plain action for a preview of the next item, and `SpotlightPicker` with
+`SpotlightPickerItem` a thumbnail choice. A horizontal swipe steps one item.
+
+`rotate={milliseconds}` makes it a rotating carousel that wraps around. The
+selected segment fills over the interval (`--spotlight-interval`) and is the
+clock: when its fill ends, the next item follows, so the indicator and the
+rotation cannot drift apart. A rotating spotlight must render
+`SpotlightProgress` and `SpotlightPlayPause`. The clock holds while a mouse is
+over the spotlight, while keyboard focus is inside it, while `hold` is set (the
+hero sets it while its video dialog is open), while the page is hidden, while
+less than half of it is on screen, and after the visitor pauses it;
+`data-running` reflects that and page CSS may pause its own motion with it.
+With reduced motion there is no rotation: `data-rotates` is absent, the
+selected segment is simply filled and the pause control does not render.
+Announce only `visitor` changes in a polite live region; never announce
+rotation. Without `rotate` the pair stops at either end and stays focusable.
+
+`ag-dark-scope` re-declares the dark color and control tokens on one element so
+a media-like surface keeps them in the light appearance. Controls inside it
+need no variant. `Button size="md"` is the 40px action used there and for a
+band's one main action.
+
+Use the pointer light for hover richness instead of moving anything. Mark a
+surface `data-glow` and attach `glowPointer` to one ancestor's `onPointerMove`
+(or wrap the region in `GlowArea`); the surface receives `--glow-x` and
+`--glow-y` from a mouse. `<Glow edge />` inside a positioned surface traces a
+thin ring along its border, `<Glow />` washes it softly, and a primary `Button`
+with `data-glow` shows the light in its hover fill. `--glow-color` and
+`--glow-size` tune it. It appears on fine-pointer hover only.
+
 The style check included in `npm run lint` rejects page-level control type,
 material, padding and height overrides. Keep placement in page CSS and extend
 shared variants for new reusable roles. The reference mounts real reader and
@@ -200,6 +264,10 @@ recommendation list identifies editorial selections without a date-based expiry.
 `RecipeGeneratedCover` fills an existing bounded cover frame when a recipe has no
 usable image, sets `media.generatedCover`, or its image fails. It draws a poster
 from recipe metadata in one of three layouts chosen by a stable hash of the slug.
+`variant="tile"` is the poster for browse-row cards and hero thumbnails: the
+first platform as a small label and a distinguishing capability in place of the
+name, over one of four motifs in one of six hues chosen by a stable hash of the
+slug.
 It is static, decorative and theme-independent like media, and sized in container
 units so it scales with the frame. The card keeps its own title, summary and
 actions. The mixed-card reference demonstrates it alongside real media.

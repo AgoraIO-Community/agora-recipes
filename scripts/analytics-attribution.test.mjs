@@ -54,7 +54,7 @@ test('first entry is available before the first view and consumed only once; ord
   assert.deepEqual(detail.get(), expected)
   assert.equal(detail.takeEntry(), undefined)
   detail.release()
-  const direct = tab.open('/topics')
+  const direct = tab.open('/collections')
   assert.deepEqual(direct.get(), expected)
   assert.equal(direct.takeEntry(), undefined)
 })

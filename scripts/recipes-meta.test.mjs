@@ -10,6 +10,7 @@ import ts from "typescript"
 const source = (await readFile(new URL("../lib/recipes.ts", import.meta.url), "utf8"))
   .replace('import "server-only"', "")
   .replace('"./recipe-prompt.mjs"', JSON.stringify(new URL("../lib/recipe-prompt.mjs", import.meta.url).href))
+  .replace('"./categories.mjs"', JSON.stringify(new URL("../lib/categories.mjs", import.meta.url).href))
 const valid = JSON.parse(await readFile(new URL("../content/recipes/aria-voice-sales-agent/recipe.json", import.meta.url), "utf8"))
 
 test("catalog live-demo links never navigate to downloadable video files", async () => {
@@ -37,6 +38,29 @@ async function load(meta, catalog = false) {
     await rm(root, { recursive: true, force: true })
   }
 }
+
+test("every entry names one known category and every category has entries", async () => {
+  const { categories, categoryIds } = await import("../lib/categories.mjs")
+  assert.equal(new Set(categoryIds).size, categoryIds.length)
+  const { entries } = await load(valid, true)
+  assert.ok(categoryIds.includes(entries[0].category))
+  const counts = Object.fromEntries(categoryIds.map(id => [id, 0]))
+  const root = new URL("../content/recipes/", import.meta.url)
+  for (const directory of await readdir(root, { withFileTypes: true })) {
+    if (!directory.isDirectory() || directory.name.startsWith(".")) continue
+    const entry = JSON.parse(await readFile(new URL(`${directory.name}/recipe.json`, root), "utf8"))
+    assert.ok(categoryIds.includes(entry.category), `${directory.name}: category must be one of ${categoryIds.join(", ")}`)
+    counts[entry.category] += 1
+  }
+  for (const category of categories) assert.ok(counts[category.id] > 0, `${category.id} has no entries`)
+})
+
+test("the loader rejects a missing or unknown category", async () => {
+  const missing = { ...valid }
+  delete missing.category
+  await assert.rejects(load(missing), /category must be one of/)
+  await assert.rejects(load({ ...valid, category: "voice-ai" }), /category must be one of/)
+})
 
 test("optional demo links survive loading without a showcase entry", async () => {
   const noDemo = { ...valid }

@@ -2,6 +2,7 @@
   "title": "Spatial Voice Chat Tutorial",
   "tagline": "Build a spatial voice chat experience with Agora RTC.",
   "description": "A Unity tutorial combining Photon PUN room synchronization with Agora positional voice chat. Uses the historical Unity and SDK versions documented by the sample.",
+  "category": "video-audio-streaming",
   "tags": [
     "rtc"
   ],

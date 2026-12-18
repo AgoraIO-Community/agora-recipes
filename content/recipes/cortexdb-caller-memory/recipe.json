@@ -2,6 +2,7 @@
   "title": "Caller Memory with CortexDB",
   "tagline": "Know returning callers and recall what they said on any earlier call.",
   "description": "Use Agora's custom LLM endpoint with CortexDB so a voice agent gets a brief before the first word, looks up the caller's own memories on every turn, and saves turns word for word while the call runs. The last turns are saved when the caller hangs up.",
+  "category": "agent-building-blocks",
   "tags": [
     "voice-ai"
   ],

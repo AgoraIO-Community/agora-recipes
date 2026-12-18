@@ -131,12 +131,12 @@ test('withdrawal during tag loading discards the pending view and regrant record
   assert.equal(app.window[`ga-disable-${id}`], true)
   assert.equal(app.commands().length, 1)
   assert.equal(app.capture(), false)
-  app.window.location.href = `${origin}/topics/example`
+  app.window.location.href = `${origin}/collections/example`
   app.chooseTraffic(true)
   app.capture()
   const events = app.commands().filter(([command]) => command === 'event')
   assert.equal(events.length, 1)
-  assert.equal(events[0][2].page_location, `${origin}/topics/example`)
+  assert.equal(events[0][2].page_location, `${origin}/collections/example`)
   assert.equal(app.tags.length, 1)
   app.chooseTraffic(false)
   assert.equal(app.window[`ga-disable-${id}`], true)

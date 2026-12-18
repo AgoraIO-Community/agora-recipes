@@ -23,6 +23,13 @@ export function replaceCatalogSearch(params: URLSearchParams) {
   replaceLocationSearch(params, "#recipes")
 }
 
+// Switching between browse rows and the directory is a navigation: Back returns.
+export function pushCatalogSearch(params: URLSearchParams) {
+  const search = params.toString()
+  window.history.pushState(null, "", `${window.location.pathname}${search ? `?${search}` : ""}#recipes`)
+  window.dispatchEvent(new Event(locationEvent))
+}
+
 export function replaceLocationSearch(params: URLSearchParams, hash = window.location.hash) {
   const search = params.toString()
   window.history.replaceState(window.history.state, "", `${window.location.pathname}${search ? `?${search}` : ""}${hash}`)

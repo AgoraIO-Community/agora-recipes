@@ -2,6 +2,7 @@
   "title": "Aria Co-Teacher",
   "tagline": "An AI-powered co-teacher for virtual classrooms.",
   "description": "Set up a virtual classroom with an AI co-teacher using Next.js, Agora Voice AI, Groq, and Supabase.",
+  "category": "education-coaching",
   "tags": ["voice-ai"],
   "platforms": ["TypeScript", "Next.js"],
   "useCases": ["Education", "Voice AI"],

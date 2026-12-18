@@ -2,6 +2,7 @@
   "title": "Agora Reachy Voice AI Companion",
   "tagline": "Give Pollen Robotics Reachy Mini a multilingual voice with Agora Conversational AI.",
   "description": "Build a multilingual friendly AI companion for Reachy Mini with live transcripts, Murf speech, and safe voice-triggered gestures, dances, and expressions. The guide covers local USB development, Agora ARES, managed OpenAI, hosted Reachy deployment, and public-demo controls.",
+  "category": "devices-robotics",
   "tags": ["voice-ai", "rtc"],
   "platforms": ["TypeScript"],
   "useCases": ["Voice AI", "Conversational AI", "Robotics"],

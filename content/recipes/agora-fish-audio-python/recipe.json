@@ -2,6 +2,7 @@
   "title": "Fish Audio Realtime for Python",
   "tagline": "Build a speech-to-speech voice agent with Fish Audio Realtime-1 Mini, Python and Agora.",
   "description": "Create a browser app backed by FastAPI that talks with a Fish Audio Realtime-1 Mini speech-to-speech agent over Agora RTC and RTM, with live transcripts, latency metrics and Fish's own turn detection.",
+  "category": "model-starters",
   "tags": ["voice-ai"],
   "platforms": ["Python", "TypeScript"],
   "useCases": ["Quickstart", "Voice AI", "Multimodal"],

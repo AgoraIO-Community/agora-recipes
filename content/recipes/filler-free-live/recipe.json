@@ -2,6 +2,7 @@
   "title": "Filler-Free: Live",
   "tagline": "A real-time AI speech coach that interrupts filler words and rambling.",
   "description": "Android app with an Agora Conversational AI agent that coaches speakers live, with a FastAPI backend and live group coaching sessions.",
+  "category": "education-coaching",
   "tags": ["voice-ai", "rtc"],
   "platforms": ["Android", "Python"],
   "useCases": ["Speech Coaching", "Voice AI"],

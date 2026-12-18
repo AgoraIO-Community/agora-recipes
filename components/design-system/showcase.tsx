@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useState } from "react"
 import { useIsMobile } from "@/hooks/use-mobile"
-import { ArrowDownWideNarrow, ChevronDown, Grid2X2, List, Search, SlidersHorizontal } from "lucide-react"
+import { ArrowDownWideNarrow, BookOpen, ChevronDown, Grid2X2, List, MonitorPlay, Play, Search, SlidersHorizontal } from "lucide-react"
 import { RecipeDocument } from "@/components/recipe-document"
 import { RecipeCard } from "@/components/recipe-card"
 import type { RecipeSummary } from "@/lib/recipe-discovery"
@@ -30,6 +30,11 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { SelectionIndicator } from "@/components/ui/selection-indicator"
 import { Separator } from "@/components/ui/separator"
+import { Shelf, ShelfActions, ShelfHeader, ShelfHeading, ShelfItem, ShelfPages, ShelfViewport } from "@/components/ui/shelf"
+import { Spotlight, SpotlightControls, SpotlightPicker, SpotlightPickerItem, SpotlightPlayPause, SpotlightProgress } from "@/components/ui/spotlight"
+import { glowPointer } from "@/components/ui/glow"
+import { RecipeTile } from "@/components/recipe-tile"
+import { RecipeGeneratedCover } from "@/components/recipe-generated-cover"
 import { Sheet, SheetBody, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
@@ -37,6 +42,24 @@ import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 /** Live reference for shared primitives; all state is local and disposable. */
+function SpotlightReference({ entries }: { entries: RecipeSummary[] }) {
+  const [index, setIndex] = useState(0)
+  const items = [...entries, ...entries].slice(0, 6)
+  return <Spotlight className="ds-spotlight" data-reference="spotlight" index={index} count={items.length} onIndexChange={setIndex} aria-label="Example spotlight">
+    <div className="ds-spotlight__bar"><span className="ds-caption">{items[index]?.title} · {index + 1} / {items.length}</span><SpotlightControls previousLabel="Previous example" nextLabel="Next example" /></div>
+    <SpotlightPicker aria-label="Example items">{items.map((recipe, position) => <SpotlightPickerItem key={position} index={position} label={`Show ${recipe.title}`}><RecipeGeneratedCover recipe={recipe} title={recipe.title} variant="tile" /></SpotlightPickerItem>)}</SpotlightPicker>
+  </Spotlight>
+}
+
+function RotatingSpotlightReference({ entries }: { entries: RecipeSummary[] }) {
+  const [index, setIndex] = useState(0)
+  const items = [...entries, ...entries].slice(0, 6)
+  return <Spotlight className="ds-spotlight ag-dark-scope ds-dark-scope" data-reference="spotlight-rotating" index={index} count={items.length} onIndexChange={setIndex} rotate={5500} aria-roledescription="carousel" aria-label="Example rotating spotlight">
+    <span className="ds-caption">{items[index]?.title} · {index + 1} / {items.length}</span>
+    <div className="ds-spotlight__bar"><SpotlightControls previousLabel="Previous example" nextLabel="Next example" /><SpotlightPlayPause pauseLabel="Pause rotation" playLabel="Resume rotation" /><SpotlightProgress aria-label="Example items" label={position => `Show ${items[position].title}`} /></div>
+  </Spotlight>
+}
+
 export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSummary[] }) {
   const mobile = useIsMobile()
   const openPrivacy = usePrivacySettings()
@@ -44,13 +67,13 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
   const [view, setView] = useState("grid")
   const [recovered, setRecovered] = useState(false)
   const [includeVideo, setIncludeVideo] = useState(false)
-  return <div className="shell ds-reference">
+  return <div className="shell ds-reference" onPointerMove={glowPointer}>
     <header><p className="ds-caption">Development reference</p><h1>Recipes design system</h1><p>Shared components, real states, and reusable compositions. Appearance follows your system.</p></header>
 
     <section aria-labelledby="ds-controls"><h2 id="ds-controls">Controls</h2><p className="ds-caption">32px controls · 13px regular labels · 16px icons · 6px corners · 46px touch targets</p>
       <div className="ds-row" data-reference="controls">
         <Button>Get started<ButtonArrow direction="outbound" /></Button>
-        <Button variant="outline">Recipes</Button><Button variant="ghost">Topics</Button>
+        <Button variant="outline">Recipes</Button><Button variant="ghost">Collections</Button>
         <Button variant="link" asChild><a href="#ds-feedback">Demo</a></Button>
         <IconButton label="Search recipes" variant="outline"><Search aria-hidden="true" /></IconButton>
         <IconButton label="Filters, 2 active" count={2} variant="outline"><SlidersHorizontal aria-hidden="true" /></IconButton>
@@ -61,8 +84,29 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
     </section>
 
     <section aria-labelledby="ds-recipe-cards"><h2 id="ds-recipe-cards">Recipe cards and cover actions</h2><p>Actual cards with missing media, video, and live Demo destinations. Video posters open the on-site player; Open demo is a separate action. Demo-only covers open Demo, and titles open details.</p>
-      <div className="ds-row"><Badge variant="announcement" shape="ribbon">FEATURED</Badge><Button asChild variant="link" size="sm" edge wrap><Link href="/topics/popular-use-cases">Popular Use Cases</Link></Button></div>
+      <div className="ds-row"><Badge variant="announcement" shape="ribbon">FEATURED</Badge><Button asChild variant="link" size="sm" edge wrap><Link href="/collections/popular-use-cases">Popular Use Cases</Link></Button></div>
       <div className="showcase-grid" data-reference="recipe-cards">{cardExamples.map(recipe => <RecipeCard key={recipe.slug} recipe={recipe} />)}</div>
+    </section>
+
+    <section aria-labelledby="ds-shelf"><h2 id="ds-shelf">Shelf rows</h2><p>One row that only the visitor scrolls: touch, trackpad, keyboard focus, or the overlaid previous/next actions. Each clipped edge fades. The actions are row-height targets with a Liquid Glass face, shown on fine-pointer hover or keyboard focus. With <code>loop</code> the row wraps in both directions: copies of the items sit on either side, hidden from assistive technology and the tab order, and the position recentres while the row rests. A looping row opens flush with its first item: the copies before it stay invisible until the visitor moves the row. <code>ShelfPages</code> adds decorative page markers to the header, one bar per step of whole items. A bounded row hides the matching action from pointers at an end and keeps it focusable. A row that fits has neither fade nor actions and does not loop; phones and coarse pointers swipe. A row never moves on its own, and reduced motion scrolls instantly. Covers carry the pointer light: a thin ring follows the mouse along the cover edge.</p>
+      <Shelf loop className="ds-shelf" data-reference="shelf-loop" aria-labelledby="ds-shelf-loop">
+        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-loop">A looping row</h3><p className="ds-caption">Previous and next never reach an end; Tab visits each item once.</p></ShelfHeading><ShelfActions><ShelfPages /><Button variant="outline" size="sm">See all</Button></ShelfActions></ShelfHeader>
+        <ShelfViewport previousLabel="Previous in looping row" nextLabel="Next in looping row">{[...cardExamples, ...cardExamples].map((recipe, index) => <ShelfItem key={index}><RecipeTile recipe={recipe} /></ShelfItem>)}</ShelfViewport>
+      </Shelf>
+      <Shelf className="ds-shelf" data-reference="shelf" aria-labelledby="ds-shelf-scrolling">
+        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-scrolling">Customer service & commerce, with a long translated heading that wraps beside its action</h3><p className="ds-caption">Heading, optional summary and count at the start; one text action at the end.</p></ShelfHeading><ShelfActions><Button variant="outline" size="sm">See all</Button></ShelfActions></ShelfHeader>
+        <ShelfViewport previousLabel="Previous in example row" nextLabel="Next in example row">{[...cardExamples, ...cardExamples, ...cardExamples].map((recipe, index) => <ShelfItem key={index}><RecipeTile recipe={recipe} /></ShelfItem>)}</ShelfViewport>
+      </Shelf>
+      <Shelf className="ds-shelf" data-reference="shelf-fits" aria-labelledby="ds-shelf-fits">
+        <ShelfHeader><ShelfHeading><h3 id="ds-shelf-fits">A row that fits</h3></ShelfHeading></ShelfHeader>
+        <ShelfViewport previousLabel="Previous in short row" nextLabel="Next in short row">{cardExamples.slice(0, 2).map(recipe => <ShelfItem key={recipe.slug}><RecipeTile recipe={recipe} /></ShelfItem>)}</ShelfViewport>
+      </Shelf>
+    </section>
+
+    <section aria-labelledby="ds-spotlight"><h2 id="ds-spotlight">Spotlight</h2><p>One featured item at a time. With <code>rotate</code> it is a rotating carousel that wraps: the selected <code>SpotlightProgress</code> segment fills over the interval and the next item follows. The clock holds on mouse hover, on keyboard focus inside, while the page is hidden or the spotlight is mostly off screen, and after <code>SpotlightPlayPause</code> is pressed; with reduced motion nothing rotates and the pause control is absent. Segments, previous/next and a horizontal swipe choose directly. The homepage hero uses it inside <code>ag-dark-scope</code>: fixed dark tokens for media-like surfaces, shown here with 40px <code>md</code> actions; the primary action carries the pointer light. Without <code>rotate</code> the thumbnail picker and the previous/next pair change the selection and stop at either end while staying focusable.</p>
+      <div className="ag-dark-scope ds-dark-scope" data-reference="dark-scope"><Button size="md" data-glow><Play aria-hidden="true" />Watch video</Button><Button size="md" variant="outline"><MonitorPlay aria-hidden="true" />Try demo</Button><Button size="md" variant="outline"><BookOpen aria-hidden="true" />View recipe</Button></div>
+      <RotatingSpotlightReference entries={cardExamples} />
+      <SpotlightReference entries={cardExamples} />
     </section>
 
     <section aria-labelledby="ds-compositions"><h2 id="ds-compositions">One task, one group</h2>
@@ -92,7 +136,7 @@ export function DesignSystemShowcase({ cardExamples }: { cardExamples: RecipeSum
       <Field data-invalid><FieldLabel htmlFor="ds-url">Repository URL</FieldLabel><Input id="ds-url" defaultValue="github.com/example" aria-invalid="true" aria-describedby="ds-url-error" /><FieldError id="ds-url-error">Enter a complete HTTPS repository URL.</FieldError></Field>
       <Field><FieldLabel htmlFor="ds-platform">Platform</FieldLabel><Select defaultValue="all"><SelectTrigger id="ds-platform"><SelectValue /></SelectTrigger><SelectContent><SelectGroup><SelectItem value="all">All platforms</SelectItem><SelectItem value="typescript">TypeScript</SelectItem><SelectItem value="long">Real-time communication for native mobile applications</SelectItem></SelectGroup></SelectContent></Select></Field>
       <Field><FieldLabel htmlFor="ds-disabled">Unavailable field</FieldLabel><Input id="ds-disabled" disabled value="Read only while preparing" /></Field>
-      <Field><FieldLabel htmlFor="ds-topic">Topic</FieldLabel><DropdownMenu><DropdownMenuTrigger asChild><Button id="ds-topic" variant="field">General catalog submission<ChevronDown data-slot="select-icon" aria-hidden="true" /></Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuGroup><DropdownMenuItem>General catalog submission</DropdownMenuItem><DropdownMenuItem>Community projects</DropdownMenuItem></DropdownMenuGroup></DropdownMenuContent></DropdownMenu></Field>
+      <Field><FieldLabel htmlFor="ds-topic">Collection</FieldLabel><DropdownMenu><DropdownMenuTrigger asChild><Button id="ds-topic" variant="field">General catalog submission<ChevronDown data-slot="select-icon" aria-hidden="true" /></Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuGroup><DropdownMenuItem>General catalog submission</DropdownMenuItem><DropdownMenuItem>Community projects</DropdownMenuItem></DropdownMenuGroup></DropdownMenuContent></DropdownMenu></Field>
       <Field><FieldLabel htmlFor="ds-topic-disabled">Unavailable picker</FieldLabel><Button id="ds-topic-disabled" variant="field" disabled>Preparing topics<ChevronDown data-slot="select-icon" aria-hidden="true" /></Button></Field>
       <Field orientation="horizontal"><Checkbox id="ds-platform-check" defaultChecked /><Label htmlFor="ds-platform-check">Include TypeScript recipes</Label></Field>
       <Field><FieldLabel>Optional preferences</FieldLabel><Label className="facet-option" htmlFor="ds-optional-check"><Checkbox id="ds-optional-check" /><span>Include optional usage analytics</span></Label><Label className="facet-option" htmlFor="ds-optional-disabled" data-disabled="true"><Checkbox id="ds-optional-disabled" disabled /><span>Unavailable optional preference</span></Label></Field>

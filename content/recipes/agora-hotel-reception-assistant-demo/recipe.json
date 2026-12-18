@@ -2,6 +2,7 @@
   "title": "Hotel Reception Assistant",
   "tagline": "Compare rooms and book a simulated hotel stay by voice.",
   "description": "Check room availability for your dates at a fictional Boston hotel. Review an itemized quote and confirm a sandbox reservation by voice or on screen. Use the reservation number to retrieve your receipt in the same browser.",
+  "category": "customer-service-commerce",
   "tags": [
     "voice-ai"
   ],
