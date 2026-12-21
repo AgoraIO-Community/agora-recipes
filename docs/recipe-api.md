@@ -22,6 +22,14 @@ Use [the public catalog](https://recipes.agora.io/api/v1/recipes) during a stati
 
 The summary serializer selects fields explicitly. It never includes instructions, model prompts, raw code, environment mappings, project secrets or the full setup object. The Console link is constant and belongs in the consumer.
 
+## Withdrawing a demo
+
+To withdraw a demo, delete `demoUrl` from its `recipe.json` and set `embeddable` to `false` or remove it. The build rejects `embeddable: true` without a `demoUrl`.
+
+The recipe stays in the list and detail responses with `"embeddable": false`. `demoUrl` and `embedUrl` are omitted, not set to `null`. Its guide, source and CLI fields are unchanged. Consumers must treat a missing `demoUrl` as withdrawn, hide that demo and keep the others. To stop framing but keep the standalone link, keep `demoUrl` and set `embeddable` to `false`.
+
+A withdrawal reaches consumers after the catalog deploys, the cache window passes and the consumer rebuilds.
+
 ## Example list items
 
 ```json
@@ -107,19 +115,8 @@ The summary serializer selects fields explicitly. It never includes instructions
 
 ## Static consumer
 
-The website owns the curated slugs, labels, grouping and order. Keep an audited mapping of slugs to approved demo origins to bound delegation of microphone permissions. See the [website sync script](https://github.com/AgoraIO/agora-website-2026/blob/staging-patch/scripts/sync-recipe-previews.mjs) for full validation and atomic snapshot replacement. The script arrives with website PR 991.
+The website owns the curated slugs, labels, grouping and order. Keep an audited mapping of slugs to approved demo origins to bound delegation of microphone permissions. The Agora website reads the list once per build in `scripts/sync-recipe-previews.mjs` and never fetches the catalog on a page visit.
 
-```js
-// Node build step. Use the website's curated selector and snapshot validator.
-import { syncPreviews } from "./scripts/sync-recipe-previews.mjs"
-await syncPreviews()
-const { default: previews } = await import("./src/data/recipe-previews.json", {
-  with: { type: "json" },
-})
-// Generate one static route for each validated record.
-for (const preview of previews) await renderPreview(preview)
-```
-
-Fetch once with a timeout. Require exactly one eligible record per curated slug, safe links and consistent capability flags. Replace the snapshot only after every record passes. On a timeout, non-success, older payload or invalid record, revalidate the last snapshot. Fail the build if neither source validates. Commit refreshed snapshots for clean builds that have no retained workspace. Never fetch the catalog on a page visit.
+Fetch with a timeout. Reject an unknown schema version, an incomplete list, duplicate slugs, unapproved origins and inconsistent capability flags. Skip a curated entry that is missing from the list or withdrawn, and keep the others. If the fetch or validation fails, reuse the last validated snapshot.
 
 Create the iframe only on a user action. Delegate microphone permission using `allow="microphone"` on an HTTPS page with a compatible parent Permissions Policy. Provide an external link, remove the frame on navigation and stop the session in the child. Use demoUrl alone while embedding is disabled. Verify the actual deployed origin and session behavior before enabling an embed. A successful page load alone cannot establish cross-site cookie support.

@@ -66,6 +66,23 @@ test("CLI and iframe are independent opt-ins and disabled values are omitted", (
   assert.equal(toRecipeApiSummary(rtc).embeddable, false)
 })
 
+test("a withdrawn demo omits its links and leaves the recipe and other demos in place", async () => {
+  const { demoUrl: _demo, ...withdrawn } = { ...first, slug: "withdrawn", embeddable: false }
+  const url = moduleUrl("app/api/v1/recipes/route.ts", { ...imports,
+    "@/lib/recipes": data(`export const getAllRecipes = () => ${JSON.stringify([withdrawn, first])}`) })
+  const { items, total } = await (await import(url)).GET(request("all")).json()
+  assert.equal(total, 2)
+  const item = items.find(entry => entry.slug === "withdrawn")
+  assert.equal(item.embeddable, false)
+  assert.ok(!("demoUrl" in item))
+  assert.ok(!("embedUrl" in item))
+  assert.equal(item.recipeUrl, first.recipeUrl)
+  assert.equal(item.cliAvailable, true)
+  assert.equal(items.find(entry => entry.slug === first.slug).embedUrl, first.demoUrl + "?embed=true")
+  // Even an unvalidated opt-in cannot produce an embed without a demo.
+  assert.equal(toRecipeApiSummary({ ...withdrawn, embeddable: true }).embeddable, false)
+})
+
 test("the ten launch entries have complete, correctly routed preview metadata", () => {
   for (const name of ["voice-shopping-assistant","customer-support-assistant","clinic-appointment-assistant","restaurant-ordering","hotel-reception-assistant","travel-booking-assistant","rental-follow-up","speaking-coach","recruitment-screening-assistant","dental-reminder"]) {
     const slug = "agora-" + name + "-demo"
