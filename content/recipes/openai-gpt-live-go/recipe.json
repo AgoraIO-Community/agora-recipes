@@ -20,7 +20,11 @@
       "appCertificateKey": "AGORA_APP_CERTIFICATE"
     },
     "installCommand": "make setup",
-    "runCommand": "make dev"
+    "runCommand": "make dev",
+    "engineVersions": {
+      "2": { "ref": "v2" },
+      "3": { "ref": "main" }
+    }
   },
   "media": {
     "generatedCover": true,

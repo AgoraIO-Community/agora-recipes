@@ -64,16 +64,33 @@ export type RecipeSetup = {
   configurationNote?: string
 }
 
-export type RecipeCLIConfig = {
-  projectType: string
-  env: {
-    examplePath: string
-    targetPath: string
-    appIdKey: string
-    appCertificateKey: string
-  }
+export type RecipeCLIEnv = {
+  examplePath: string
+  targetPath: string
+  appIdKey: string
+  appCertificateKey: string
+}
+
+export type RecipeEngineVersion = "2" | "3"
+
+/**
+ * One Conversational AI engine variant of a CLI recipe. `ref` is the Git ref
+ * the Agora CLI clones for this engine version. `env` replaces the complete
+ * base env block; the commands replace the base commands.
+ */
+export type RecipeCLIEngineConfig = {
+  ref: string
+  env?: RecipeCLIEnv
   installCommand?: string
   runCommand?: string
+}
+
+export type RecipeCLIConfig = {
+  projectType: string
+  env: RecipeCLIEnv
+  installCommand?: string
+  runCommand?: string
+  engineVersions?: Partial<Record<RecipeEngineVersion, RecipeCLIEngineConfig>>
 }
 
 export type CatalogEntry = RecipeMeta & {
@@ -235,6 +252,85 @@ function assertValidMeta(slug: string, meta: unknown): asserts meta is RecipeMet
         throw new Error(
           `[recipes] ${slug}/recipe.json cli.env is missing "${field}"`,
         )
+      }
+    }
+    if (cli.engineVersions !== undefined) {
+      assertValidEngineVersions(slug, m, cli.engineVersions)
+    }
+  }
+}
+
+const VALID_ENGINE_VERSIONS: RecipeEngineVersion[] = ["2", "3"]
+const CLI_ENV_FIELDS = ["examplePath", "targetPath", "appIdKey", "appCertificateKey"] as const
+const ENGINE_VERSION_FIELDS = ["ref", "env", "installCommand", "runCommand"]
+
+// Mirrors the Agora CLI catalog contract (docs/recipe-engine-versions.md in
+// AgoraIO/cli) so a malformed entry fails the catalog build instead of every
+// `agora init` with RECIPE_RESPONSE_INVALID.
+function isValidGitRef(ref: string): boolean {
+  if (ref.length === 0 || ref !== ref.trim() || ref.startsWith("-") || ref.startsWith("/")) return false
+  if (ref.endsWith("/") || ref.endsWith(".") || ref.endsWith(".lock") || ref === "@") return false
+  if (ref.includes("..") || ref.includes("//") || ref.includes("@{")) return false
+  // Whitespace, control characters, and characters Git forbids in ref names.
+  for (const char of ref) {
+    const code = char.charCodeAt(0)
+    if (code < 0x20 || code === 0x7f || /[\s~^:?*[\\]/.test(char)) return false
+  }
+  return true
+}
+
+function isRelativeRecipePath(value: string): boolean {
+  const parts = value.replace(/\\/g, "/").split("/")
+  return !value.startsWith("/") && !/^[A-Za-z]:/.test(value) && !parts.includes("..") && parts.some((part) => part !== "" && part !== ".")
+}
+
+function assertValidEngineVersions(slug: string, meta: Record<string, unknown>, value: unknown) {
+  const where = `[recipes] ${slug}/recipe.json cli.engineVersions`
+  // The recipe API reports entries tagged "rtc" as type "rtc"; engine versions are AI-only.
+  if (Array.isArray(meta.tags) && meta.tags.includes("rtc")) {
+    throw new Error(`${where} is supported only for AI recipes`)
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error(`${where} must be an object keyed by engine version`)
+  }
+  const entries = Object.entries(value as Record<string, unknown>)
+  if (entries.length === 0) throw new Error(`${where} must declare engine version "2" or "3"`)
+  const refs = new Set<string>()
+  for (const [version, variant] of entries) {
+    if (!VALID_ENGINE_VERSIONS.includes(version as RecipeEngineVersion)) {
+      throw new Error(`${where} keys must be "2" or "3", got "${version}"`)
+    }
+    if (!variant || typeof variant !== "object" || Array.isArray(variant)) {
+      throw new Error(`${where}.${version} must be an object`)
+    }
+    const v = variant as Record<string, unknown>
+    for (const key of Object.keys(v)) {
+      if (!ENGINE_VERSION_FIELDS.includes(key)) throw new Error(`${where}.${version} has unknown field "${key}"`)
+    }
+    if (typeof v.ref !== "string" || !isValidGitRef(v.ref)) {
+      throw new Error(`${where}.${version}.ref must be a valid nonempty Git ref`)
+    }
+    if (refs.has(v.ref)) throw new Error(`${where} refs must identify distinct versions`)
+    refs.add(v.ref)
+    for (const command of ["installCommand", "runCommand"]) {
+      if (v[command] !== undefined && (typeof v[command] !== "string" || v[command].trim().length === 0)) {
+        throw new Error(`${where}.${version}.${command} must be a nonempty string`)
+      }
+    }
+    if (v.env !== undefined) {
+      if (!v.env || typeof v.env !== "object" || Array.isArray(v.env)) {
+        throw new Error(`${where}.${version}.env must be a complete env object`)
+      }
+      const env = v.env as Record<string, unknown>
+      for (const field of CLI_ENV_FIELDS) {
+        if (typeof env[field] !== "string" || env[field].trim().length === 0) {
+          throw new Error(`${where}.${version}.env override must include "${field}"; it replaces the complete env block`)
+        }
+      }
+      for (const field of ["examplePath", "targetPath"] as const) {
+        if (!isRelativeRecipePath(env[field] as string)) {
+          throw new Error(`${where}.${version}.env.${field} must be a relative path inside the recipe`)
+        }
       }
     }
   }

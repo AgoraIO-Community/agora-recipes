@@ -14,13 +14,17 @@
   "cli": {
     "projectType": "nextjs",
     "env": {
-      "examplePath": "env.local.example",
+      "examplePath": ".env.local.example",
       "targetPath": ".env.local",
       "appIdKey": "NEXT_PUBLIC_AGORA_APP_ID",
       "appCertificateKey": "NEXT_AGORA_APP_CERTIFICATE"
     },
     "installCommand": "pnpm install",
-    "runCommand": "pnpm dev"
+    "runCommand": "pnpm dev",
+    "engineVersions": {
+      "2": { "ref": "v2" },
+      "3": { "ref": "main" }
+    }
   },
   "media": {
     "generatedCover": true,

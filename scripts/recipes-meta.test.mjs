@@ -115,3 +115,74 @@ test("media metadata is validated independently from recommendations", async () 
   await assert.rejects(load({ ...valid, media: { labels: 42 } }), /media.labels/)
   await assert.rejects(load({ ...valid, media: { thumbnailScale: -1 } }), /thumbnailScale/)
 })
+
+const cliRecipe = {
+  ...valid,
+  tags: ["voice-ai"],
+  cli: {
+    projectType: "python",
+    env: { examplePath: "server/.env.example", targetPath: "server/.env", appIdKey: "AGORA_APP_ID", appCertificateKey: "AGORA_APP_CERTIFICATE" },
+    installCommand: "bun run setup",
+    runCommand: "bun run dev",
+  },
+}
+const withEngines = engineVersions => ({ ...cliRecipe, cli: { ...cliRecipe.cli, engineVersions } })
+
+test("CLI engine versions load for dual-version and v2-only recipes without changing the base CLI block", async () => {
+  const dual = { "2": { ref: "v2" }, "3": { ref: "main" } }
+  const entry = await load(withEngines(dual))
+  assert.deepEqual(entry.cli.engineVersions, dual)
+  assert.equal(entry.cli.env.examplePath, cliRecipe.cli.env.examplePath)
+  assert.equal(entry.cli.runCommand, cliRecipe.cli.runCommand)
+  assert.deepEqual((await load(withEngines({ "2": { ref: "main" } }))).cli.engineVersions, { "2": { ref: "main" } })
+  const override = {
+    "2": { ref: "v2" },
+    "3": {
+      ref: "feat/v3-migration",
+      env: { examplePath: "server/.env.example", targetPath: "server/.env.local", appIdKey: "AGORA_APP_ID", appCertificateKey: "AGORA_APP_CERTIFICATE" },
+      installCommand: "make setup",
+      runCommand: "make dev",
+    },
+  }
+  assert.deepEqual((await load(withEngines(override))).cli.engineVersions, override)
+})
+
+test("CLI engine versions reject unsupported keys, invalid or duplicate refs, and partial env overrides", async () => {
+  for (const engineVersions of [{}, [], null, "3", { "4": { ref: "main" } }, { v3: { ref: "main" } }, { "1": { ref: "main" } }]) {
+    await assert.rejects(load(withEngines(engineVersions)), /cli\.engineVersions/)
+  }
+  for (const ref of ["", " ", "-main", "main branch", "feature..x", "main.lock", "refs/", "a:b", "a~1", "x^", "a\tb", undefined, 3]) {
+    await assert.rejects(load(withEngines({ "3": { ref } })), /ref must be a valid nonempty Git ref/)
+  }
+  await assert.rejects(load(withEngines({ "2": { ref: "main" }, "3": { ref: "main" } })), /refs must identify distinct versions/)
+  await assert.rejects(
+    load(withEngines({ "2": { ref: "v2" }, "3": { ref: "main", env: { examplePath: "server/.env.example", targetPath: "server/.env" } } })),
+    /env override must include "appIdKey"; it replaces the complete env block/,
+  )
+  await assert.rejects(
+    load(withEngines({ "3": { ref: "main", env: { ...cliRecipe.cli.env, targetPath: "../.env" } } })),
+    /env.targetPath must be a relative path inside the recipe/,
+  )
+  await assert.rejects(load(withEngines({ "3": { ref: "main", runCommand: " " } })), /runCommand must be a nonempty string/)
+  await assert.rejects(load(withEngines({ "3": { ref: "main", branch: "main" } })), /unknown field "branch"/)
+})
+
+test("CLI engine versions are supported only for AI recipes", async () => {
+  await assert.rejects(load({ ...withEngines({ "3": { ref: "main" } }), tags: ["voice-ai", "rtc"] }), /supported only for AI recipes/)
+  await assert.rejects(load({ ...withEngines({ "3": { ref: "main" } }), tags: ["rtc"] }), /supported only for AI recipes/)
+})
+
+test("every official Agora CLI recipe declares engine versions", async () => {
+  const root = new URL("../content/recipes/", import.meta.url)
+  let declared = 0
+  for (const directory of await readdir(root, { withFileTypes: true })) {
+    if (!directory.isDirectory() || directory.name.startsWith(".")) continue
+    const entry = JSON.parse(await readFile(new URL(`${directory.name}/recipe.json`, root), "utf8"))
+    if (entry.author !== "Agora" || !entry.cli) continue
+    const versions = Object.keys(entry.cli.engineVersions ?? {})
+    assert.ok(versions.length > 0, `${directory.name}: official CLI recipes declare cli.engineVersions`)
+    assert.ok(versions.every(version => version === "2" || version === "3"), `${directory.name}: engine versions are 2 or 3`)
+    declared += 1
+  }
+  assert.ok(declared > 0)
+})
