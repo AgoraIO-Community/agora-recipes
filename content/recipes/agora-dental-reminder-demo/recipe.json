@@ -38,6 +38,10 @@
       "appCertificateKey": "NEXT_AGORA_APP_CERTIFICATE"
     },
     "installCommand": "pnpm install --frozen-lockfile",
-    "runCommand": "pnpm run dev"
+    "runCommand": "pnpm run dev",
+    "engineVersions": {
+      "2": { "ref": "v2" },
+      "3": { "ref": "main" }
+    }
   }
 }

@@ -28,6 +28,10 @@
       "targetPath": "server/.env.local",
       "appIdKey": "AGORA_APP_ID",
       "appCertificateKey": "AGORA_APP_CERTIFICATE"
+    },
+    "engineVersions": {
+      "2": { "ref": "v2" },
+      "3": { "ref": "main" }
     }
   },
   "media": {

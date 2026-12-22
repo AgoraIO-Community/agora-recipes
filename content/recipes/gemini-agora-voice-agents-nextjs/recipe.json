@@ -20,7 +20,11 @@
       "appCertificateKey": "NEXT_AGORA_APP_CERTIFICATE"
     },
     "installCommand": "pnpm install",
-    "runCommand": "pnpm dev"
+    "runCommand": "pnpm dev",
+    "engineVersions": {
+      "2": { "ref": "v2" },
+      "3": { "ref": "main" }
+    }
   },
   "media": {
     "generatedCover": true,

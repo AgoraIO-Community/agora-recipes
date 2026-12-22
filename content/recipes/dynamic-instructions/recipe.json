@@ -30,7 +30,11 @@
       "appCertificateKey": "AGORA_APP_CERTIFICATE"
     },
     "installCommand": "bun run setup",
-    "runCommand": "bun run dev"
+    "runCommand": "bun run dev",
+    "engineVersions": {
+      "2": { "ref": "v2" },
+      "3": { "ref": "main" }
+    }
   },
   "media": {
     "generatedCover": true,
