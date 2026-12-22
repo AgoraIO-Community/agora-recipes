@@ -1,7 +1,7 @@
 {
   "title": "Customer Support Assistant",
-  "tagline": "Troubleshoot Agora SDKs and manage demo tickets by voice.",
-  "description": "Troubleshoot Agora SDKs by voice with official documentation, then manage simulated support tickets for a sample customer. Review and update tickets saved in your browser, schedule a simulated follow-up, or try a mock handoff to a support specialist.",
+  "tagline": "Troubleshoot Agora SDKs and manage simulated support tickets by voice.",
+  "description": "Troubleshoot Agora SDKs by voice with official documentation, then manage simulated support tickets for a sample customer. Review or update tickets saved in your browser, schedule a simulated follow-up, or try a mock handoff to a support specialist.",
   "tags": [
     "voice-ai"
   ],
@@ -10,19 +10,21 @@
   ],
   "useCases": [
     "Customer Support",
-    "Voice AI"
+    "Voice AI",
+    "Tool Use"
   ],
   "capabilities": [
     "Conversational AI",
     "Voice Agent",
     "Agora RTC",
-    "Next.js"
+    "Next.js",
+    "Tool Calling"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-customer-support-assistant-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-customer-support-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-customer-support-assistant-de.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-customer-support-assistant-demo/main/docs/recipe-cover.webp",
