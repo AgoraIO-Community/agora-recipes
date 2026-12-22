@@ -1,7 +1,7 @@
 {
   "title": "Recruitment Screening Assistant",
-  "tagline": "Practice a Support Engineer screening interview by voice.",
-  "description": "Answer role-specific questions, discuss incident evidence and request a verbal interview recap. This practice conversation does not submit applications or make hiring decisions.",
+  "tagline": "Practice a ten-minute Support Engineer screening interview by voice.",
+  "description": "Practice a ten-minute voice interview for a public Agora Support Engineer opening, discuss incident evidence and request a verbal recap. The demo does not score candidates, submit applications, schedule interviews or send recruiter notes.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-recruitment-screening-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-recruitment-screening-assista.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-recruitment-screening-assistant-demo/main/docs/recipe-cover.webp",

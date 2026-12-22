@@ -1,7 +1,7 @@
 {
   "title": "Voice Shopping Assistant",
-  "tagline": "Try an outbound sales call for office headsets.",
-  "description": "Play the customer on a simulated call from Jamie, an office headset sales representative. Discuss your team’s purchasing needs, compare live Shopify offers, and try a simulated sales handoff by agreeing to follow-up.",
+  "tagline": "Find and compare office headsets by voice.",
+  "description": "A voice shopping assistant for read-only Shopify product discovery, budget comparisons and a simulated sales handoff. The demo does not change carts, place orders or collect payments.",
   "tags": [
     "voice-ai"
   ],
@@ -25,7 +25,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-voice-shopping-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-voice-shopping-assistant-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-voice-shopping-assistant-demo/main/docs/recipe-cover.webp",
