@@ -1,7 +1,7 @@
 {
-  "title": "Customer Support Assistant",
-  "tagline": "Troubleshoot Agora SDKs and manage simulated support tickets by voice.",
-  "description": "Troubleshoot Agora SDKs by voice with official documentation, then manage simulated support tickets for a sample customer. Review or update tickets saved in your browser, schedule a simulated follow-up, or try a mock handoff to a support specialist.",
+  "title": "Voice AI Customer Support Assistant",
+  "tagline": "Resolve Agora SDK questions by voice and manage simulated support tickets.",
+  "description": "A voice AI customer support assistant for Agora SDK troubleshooting. Search official documentation, share source links, and save simulated support cases in the browser.",
   "tags": [
     "voice-ai"
   ],
