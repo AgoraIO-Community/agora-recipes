@@ -1,7 +1,7 @@
 {
   "title": "Real Estate Follow-Up Assistant",
-  "tagline": "Compare sample Austin rentals and discuss a viewing by voice.",
-  "description": "Share your budget, commute and move-in preferences, compare fictional rental listings and review a simulated viewing request.",
+  "tagline": "Compare sample homes and review a simulated viewing by voice.",
+  "description": "Compare fictional homes in the Bay Area and NY/NJ, save a listing, and review a simulated tour follow-up. No live property search, CRM, calendar, payment or real viewing is connected.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-rental-follow-up-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-rental-follow-up-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-rental-follow-up-demo/main/docs/recipe-cover.webp",
