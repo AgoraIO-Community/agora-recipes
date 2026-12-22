@@ -24,15 +24,15 @@
   ],
   "mainRepoUrl": "https://github.com/anishTPM/ai-interview-room",
   "recipeUrl": "https://github.com/anishTPM/ai-interview-room/blob/main/README.md",
-  "demoUrl": "https://ai-interview.apps.anish3d.com",
+  "demoUrl": "https://ai-interview.apps.anish3d.com/?code=AGORA",
   "author": "Anish Shah",
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/anishTPM/ai-interview-room/2629d469fc32a86e45149f5cdb82a303da6b9f1d/docs/recipe-cover.webp",
     "thumbnailAlt": "Interview Room home page: the headline Practice job interviews with AI, an access code field, and a ribbon showing how a question is built from the job post and résumé.",
     "thumbnailSource": "https://raw.githubusercontent.com/anishTPM/ai-interview-room/2629d469fc32a86e45149f5cdb82a303da6b9f1d/docs/recipe-cover.webp",
-    "demoNote": "English only. Needs a microphone and an access code from the author.",
+    "demoNote": "English only. Needs a microphone. The demo link fills in AGORA, a limited trial code (5 minutes, 2 questions). If it has run out, use Request code on the home page to ask the author on LinkedIn.",
     "labels": [
       "Video avatar"
     ]
