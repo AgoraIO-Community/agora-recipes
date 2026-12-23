@@ -47,7 +47,7 @@
   },
   "setup": {
     "packageName": "agora-clinic-appointment-assistant-demo",
-    "packageVersion": "0.1.22",
+    "packageVersion": "0.1.24",
     "npmAvailable": true,
     "directory": "my-clinic-app",
     "testRequest": "What openings do you have next week?",

@@ -47,7 +47,7 @@
   "embeddable": true,
   "setup": {
     "packageName": "agora-rental-follow-up-demo",
-    "packageVersion": "0.1.12",
+    "packageVersion": "0.1.13",
     "npmAvailable": true,
     "directory": "my-rental-app",
     "testRequest": "Show me three-bedroom homes in the South Bay under $1.5 million.",

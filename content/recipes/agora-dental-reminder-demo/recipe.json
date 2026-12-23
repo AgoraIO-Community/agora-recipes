@@ -47,7 +47,7 @@
   "embeddable": true,
   "setup": {
     "packageName": "agora-dental-reminder-demo",
-    "packageVersion": "0.1.11",
+    "packageVersion": "0.1.12",
     "npmAvailable": true,
     "directory": "my-dental-app",
     "testRequest": "Can I move my appointment to another day?",
