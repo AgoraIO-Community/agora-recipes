@@ -1,7 +1,7 @@
 {
   "title": "Voice Shopping Assistant",
   "tagline": "Shop the Northline sample storefront by voice.",
-  "description": "Ask Jamie to compare products, show colors and update your cart. Review a simulated checkout without placing an order or making a payment. The recipe includes an optional read-only Shopify catalog.",
+  "description": "Compare fictional products, choose colors and update a simulated cart by voice. Review a checkout summary without placing an order or making a payment. An optional read-only Shopify catalog can replace the sample products.",
   "tags": [
     "voice-ai"
   ],
@@ -27,7 +27,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-voice-shopping-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-voice-shopping-assistant-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-17",
+  "updated": "2026-12-23",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-voice-shopping-assistant-demo/main/docs/recipe-cover.webp",

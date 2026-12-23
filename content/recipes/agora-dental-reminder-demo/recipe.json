@@ -1,7 +1,7 @@
 {
   "title": "Dental Appointment Reminder Assistant",
   "tagline": "Practice responding to a dental appointment reminder.",
-  "description": "Hear a browser reminder for a fictional visit and discuss attendance, cancellation or a new time. With calendar tools enabled, verify the sample patient and confirm a simulated change. The browser demo places no phone calls.",
+  "description": "Hear a fictional dental appointment reminder and discuss attendance, cancellation or rescheduling. With the documented browser configuration, verify the sample patient and confirm a simulated calendar change. A separate SIP option handles outbound calls.",
   "tags": [
     "voice-ai"
   ],
@@ -26,7 +26,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-dental-reminder-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-dental-reminder-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-17",
+  "updated": "2026-12-23",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-dental-reminder-demo/main/docs/recipe-cover.webp",

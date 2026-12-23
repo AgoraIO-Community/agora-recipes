@@ -1,7 +1,7 @@
 {
   "title": "Real Estate Follow-Up Assistant",
-  "tagline": "Find sample homes for sale and return for a follow-up.",
-  "description": "Compare Bay Area and New York or New Jersey listings by budget and location. Save favorites, plan a simulated tour and resume your search in the same browser. The recipe includes optional Repliers sample data.",
+  "tagline": "Compare sample homes and review a simulated viewing by voice.",
+  "description": "Compare fictional homes in the Bay Area and NY/NJ, save a listing and review a simulated tour follow-up. No live property search, CRM, calendar, payment or real viewing is connected.",
   "tags": [
     "voice-ai"
   ],
@@ -26,7 +26,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-rental-follow-up-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-rental-follow-up-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-17",
+  "updated": "2026-12-23",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-rental-follow-up-demo/main/docs/recipe-cover.webp",

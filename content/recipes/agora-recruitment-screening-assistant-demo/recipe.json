@@ -1,7 +1,7 @@
 {
   "title": "Recruitment Screening Assistant",
   "tagline": "Practice a first-round interview for an open Agora role.",
-  "description": "Choose an Agora job from Rippling, review the sample profile or your résumé details and practice role-specific questions. Review and download interview notes. No application is submitted or hiring decision made.",
+  "description": "Choose a public Agora job, review a sample profile or your anonymized experience and practice role-specific questions. Review and download interview notes. No application, hiring decision, scheduling or recruiter submission occurs.",
   "tags": [
     "voice-ai"
   ],
@@ -26,7 +26,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-recruitment-screening-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-recruitment-screening-assista.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-17",
+  "updated": "2026-12-23",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-recruitment-screening-assistant-demo/main/docs/recipe-cover.webp",

@@ -1,7 +1,7 @@
 {
   "title": "Service Feedback Survey",
-  "tagline": "Share service feedback by voice or in writing.",
-  "description": "Rate your support experience by voice or in writing. Change or skip answers, then confirm submission to save your response and get a receipt. Survey reports show aggregate results and support CSV export.",
+  "tagline": "Give support feedback by voice, confirm a response and get a receipt.",
+  "description": "Complete a voice or written service feedback survey, change or skip answers, confirm one immutable response and receive a receipt. Sandbox reports support aggregate results and CSV export.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-service-feedback-survey-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-service-feedback-survey-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-service-feedback-survey-demo/main/docs/recipe-cover.webp",

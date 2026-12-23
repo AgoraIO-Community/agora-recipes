@@ -117,6 +117,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
           <div className="detail-overview__content">
             <h1 className="hero-title">{recipe.title}</h1>
             <p className="detail-description">{recipe.tagline}</p>
+            <p className="detail-summary">{recipe.description}</p>
             <div className="detail-meta detail-meta--recipe"><span>{recipe.platforms.join(" / ")}</span>{recipe.difficulty && <span>{t(recipe.difficulty)}</span>}<RecipeAuthor name={recipe.author} /><time dateTime={modified}>{t("Updated")} {new Date(modified.length === 10 ? `${modified}T00:00:00Z` : modified).toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" })}</time></div>
             <div className="detail-actions detail-actions--recipe">
               {command && <CodePanel code={command} label="Agora CLI" variant="inline" />}

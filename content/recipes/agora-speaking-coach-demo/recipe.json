@@ -1,7 +1,7 @@
 {
   "title": "Multilingual Speaking Coach",
-  "tagline": "Practice a guided conversation in one of eight languages.",
-  "description": "Choose a lesson in Spanish, French, Greek, Brazilian Portuguese, Japanese, Korean, Mandarin or Hindi. Practice aloud with English guidance, receive corrections and review your progress in this browser.",
+  "tagline": "Practice eight languages aloud with an AI speaking coach.",
+  "description": "Practice Spanish, French, Greek, Portuguese, Japanese, Korean, Mandarin or Hindi with English guidance. The coach corrects recognized text, gives a written recap and saves derived progress in this browser.",
   "tags": [
     "voice-ai"
   ],
@@ -25,7 +25,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-speaking-coach-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-speaking-coach-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-17",
+  "updated": "2026-12-23",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-speaking-coach-demo/main/docs/recipe-cover.webp",

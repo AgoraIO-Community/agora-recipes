@@ -10,7 +10,8 @@
   ],
   "useCases": [
     "Customer Support",
-    "Voice AI"
+    "Voice AI",
+    "Tool Use"
   ],
   "capabilities": [
     "Conversational AI",
@@ -26,7 +27,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-customer-support-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-customer-support-assistant-de.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-17",
+  "updated": "2026-12-23",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-customer-support-assistant-demo/main/docs/recipe-cover.webp",

@@ -1,7 +1,7 @@
 {
   "title": "Auto Service Advisor",
-  "tagline": "Describe a vehicle issue and draft a service visit request.",
-  "description": "Tell the voice agent about your vehicle and the issue, choose a preferred drop-off time and review your draft service request.",
+  "tagline": "Check a cited vehicle manual and review a service appointment opening.",
+  "description": "Describe a vehicle issue by voice or click, check a cited US owner’s manual and review availability at a fictional Boston auto service. Booking writes require separate configuration and authorization.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-vehicle-service-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-vehicle-service-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-vehicle-service-demo/main/docs/recipe-cover.webp",
