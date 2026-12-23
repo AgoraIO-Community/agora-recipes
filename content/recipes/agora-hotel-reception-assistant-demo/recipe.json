@@ -1,7 +1,7 @@
 {
   "title": "Hotel Reception Assistant",
-  "tagline": "Compare rooms and book a simulated hotel stay by voice.",
-  "description": "Check room availability for your dates at a fictional Boston hotel. Review an itemized quote and confirm a sandbox reservation by voice or on screen. Use the reservation number to retrieve your receipt in the same browser.",
+  "tagline": "Compare rooms and reserve a stay at a fictional Boston hotel.",
+  "description": "Check dates, compare rooms and review an itemized quote. Confirm a sandbox reservation by voice or on screen, then retrieve the receipt with the reservation number in the same browser.",
   "tags": [
     "voice-ai"
   ],
@@ -16,13 +16,16 @@
     "Conversational AI",
     "Voice Agent",
     "Agora RTC",
-    "Next.js"
+    "Next.js",
+    "Tool Calling",
+    "Room Availability",
+    "Reservation Management"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-hotel-reception-assistant-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-hotel-reception-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-hotel-reception-assistant-dem.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-hotel-reception-assistant-demo/main/docs/recipe-cover.webp",
@@ -42,9 +45,11 @@
   },
   "setup": {
     "packageName": "agora-hotel-reception-assistant-demo",
-    "packageVersion": "0.1.0",
+    "packageVersion": "0.1.16",
     "npmAvailable": true,
     "directory": "my-hotel-app",
-    "testRequest": "What rooms are available for two adults for two nights starting tomorrow, and how much would each cost?"
-  }
+    "testRequest": "Which rooms are available for two adults for two nights starting tomorrow?",
+    "configurationNote": "Use SQLite locally and Turso on Vercel. Configure HOTEL_TOOL_ORIGIN and a session secret."
+  },
+  "embeddable": true
 }

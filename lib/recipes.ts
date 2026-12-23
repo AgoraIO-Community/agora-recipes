@@ -47,6 +47,7 @@ export type RecipeMeta = {
   mainRepoUrl?: string
   recipeUrl?: string
   demoUrl?: string
+  embeddable?: boolean
   media?: Partial<Omit<Showcase, "slug">>
   author: string
   updated: string
@@ -176,6 +177,9 @@ function assertValidMeta(slug: string, meta: unknown): asserts meta is RecipeMet
     } catch { /* A malformed material link is a content error. */ }
     if (!valid) throw new Error(`[recipes] ${slug}/recipe.json ${field} must be an absolute HTTPS URL without credentials`)
   }
+  if (m.embeddable !== undefined && (typeof m.embeddable !== "boolean" || (m.embeddable && !m.demoUrl))) {
+    throw new Error(`[recipes] ${slug}/recipe.json embeddable must be boolean and requires a demoUrl when enabled`)
+  }
   if (m.recipeUrl && !m.mainRepoUrl) {
     const match = String(m.recipeUrl).match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\//)
     if (!match) throw new Error(`[recipes] ${slug}/recipe.json needs mainRepoUrl for a guide outside GitHub`)
@@ -220,7 +224,7 @@ function assertValidMeta(slug: string, meta: unknown): asserts meta is RecipeMet
     }
     const cli = m.cli as Record<string, unknown>
     const env = cli.env as Record<string, unknown> | undefined
-    if (typeof cli.projectType !== "string" || !env) {
+    if (typeof cli.projectType !== "string" || !cli.projectType.trim() || !env) {
       throw new Error(
         `[recipes] ${slug}/recipe.json cli requires projectType and env`,
       )
@@ -231,10 +235,16 @@ function assertValidMeta(slug: string, meta: unknown): asserts meta is RecipeMet
       "appIdKey",
       "appCertificateKey",
     ]) {
-      if (typeof env[field] !== "string" || env[field].length === 0) {
+      if (typeof env[field] !== "string" || env[field].trim().length === 0) {
         throw new Error(
           `[recipes] ${slug}/recipe.json cli.env is missing "${field}"`,
         )
+      }
+    }
+    for (const field of ["targetPath", "examplePath"]) {
+      const file = String(env[field])
+      if (/^(?:[a-z]:|[\\/])/i.test(file) || file.split(/[\\/]/).includes("..") || path.normalize(file) === ".") {
+        throw new Error(`[recipes] ${slug}/recipe.json cli.env.${field} must point inside the repository`)
       }
     }
   }

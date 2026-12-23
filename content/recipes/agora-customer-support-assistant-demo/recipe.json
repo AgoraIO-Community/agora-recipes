@@ -1,7 +1,7 @@
 {
   "title": "Customer Support Assistant",
-  "tagline": "Resolve Agora SDK questions by voice and manage simulated support tickets.",
-  "description": "A voice AI customer support assistant for Agora SDK troubleshooting. Search official documentation, share source links, and save simulated support cases in the browser.",
+  "tagline": "Troubleshoot an Agora integration and manage a sample support case.",
+  "description": "Ask about Agora SDKs using official documentation. Create and update demo tickets saved in this browser, schedule a simulated follow-up or request a mock handoff. No support request is sent.",
   "tags": [
     "voice-ai"
   ],
@@ -18,13 +18,16 @@
     "Voice Agent",
     "Agora RTC",
     "Next.js",
-    "Tool Calling"
+    "Tool Calling",
+    "Documentation Search",
+    "Ticket Management",
+    "Human Handoff"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-customer-support-assistant-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-customer-support-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-customer-support-assistant-de.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-customer-support-assistant-demo/main/docs/recipe-cover.webp",
@@ -44,9 +47,11 @@
   },
   "setup": {
     "packageName": "agora-customer-support-assistant-demo",
-    "packageVersion": "0.1.0",
+    "packageVersion": "0.1.17",
     "npmAvailable": true,
     "directory": "my-support-app",
-    "testRequest": "I already use Agora RTC in a web app. How do I add real-time captions?"
-  }
+    "testRequest": "How can I add live captions to an Agora web call?",
+    "configurationNote": "Set SUPPORT_TOOL_ORIGIN for server tools. Use a sample customer and the same browser to revisit cases."
+  },
+  "embeddable": true
 }

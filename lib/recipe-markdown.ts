@@ -1,3 +1,4 @@
+import { recipeInitCommand } from "@/lib/recipe-api"
 import { getAllRecipes, getEntryModified, type Recipe } from "@/lib/recipes"
 import { absoluteUrl } from "@/lib/site"
 
@@ -40,6 +41,7 @@ export function catalogMarkdown(): string {
 }
 
 export function recipeMarkdown(recipe: Recipe): string {
+  const command = recipeInitCommand(recipe)
   return [
     `# ${recipe.title}`,
     "",
@@ -62,11 +64,11 @@ export function recipeMarkdown(recipe: Recipe): string {
     `- [Raw source Markdown](${recipe.recipeDocument.rawUrl})`,
     `- [All recipes](${absoluteUrl("/llms.txt")})`,
     ...Object.entries(recipe.documentLanguages?.versions ?? {}).filter(([, document]) => document.markdown && !document.fetchError).map(([language, document]) => `- [Author guide: ${inline(language)}](${document.rawUrl})`),
-    ...(recipe.cli ? [
+    ...(command ? [
       "",
       "## Use with Agora CLI",
       "",
-      `agora init my-${recipe.slug} --recipe ${recipe.slug}`,
+      command,
     ] : []),
     "",
     "## Implementation guide",

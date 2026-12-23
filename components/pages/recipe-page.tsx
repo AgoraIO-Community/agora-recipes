@@ -1,3 +1,4 @@
+import { recipeInitCommand } from "@/lib/recipe-api"
 import { pageAlternates } from "@/lib/seo"
 import { metaDescription } from "@/lib/meta-description"
 import { StructuredData } from "@/components/structured-data"
@@ -102,7 +103,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
   const summary = getRecipeSummaries(locale).find(entry => entry.slug === slug)!
   const related = getRelatedEntries(slug, 3).map(entry => localizeEntry(entry, locale))
   const sections = guideSections(recipe.recipeDocument.markdown)
-  const command = `agora init my-${slug} --recipe ${slug}`
+  const command = recipeInitCommand(source)
 
   const path = localePath(`/recipes/${slug}`, locale)
   const modified = getEntryModified(source)
@@ -119,7 +120,7 @@ export default async function RecipePage({ params }: { params: Promise<Params> }
             <p className="detail-summary">{recipe.description}</p>
             <div className="detail-meta detail-meta--recipe"><span>{recipe.platforms.join(" / ")}</span>{recipe.difficulty && <span>{t(recipe.difficulty)}</span>}<RecipeAuthor name={recipe.author} /><time dateTime={modified}>{t("Updated")} {new Date(modified.length === 10 ? `${modified}T00:00:00Z` : modified).toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" })}</time></div>
             <div className="detail-actions detail-actions--recipe">
-              {recipe.recipeUrl && recipe.cli && <CodePanel code={command} label="Agora CLI" variant="inline" />}
+              {command && <CodePanel code={command} label="Agora CLI" variant="inline" />}
               <ButtonGroup className="recipe-material-actions" aria-label={t("Available materials")}>
                 {recipe.demoUrl && <IconButton asChild variant="outline" label={t("Try demo (opens in a new tab)")}><AttributionLink href={recipe.demoUrl} data-material="demo" {...demoLinkProps}><MonitorPlay aria-hidden="true" /></AttributionLink></IconButton>}
                 {recipe.mainRepoUrl && <IconButton asChild variant="outline" label={t("Source on GitHub (opens in a new tab)")}><a href={recipe.mainRepoUrl} data-material="source" target="_blank" rel="noreferrer"><Github aria-hidden="true" /></a></IconButton>}
