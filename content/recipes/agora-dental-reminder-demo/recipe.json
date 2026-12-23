@@ -1,5 +1,5 @@
 {
-  "title": "Dental Appointment Reminder Assistant",
+  "title": "Dental Appointment Reminder",
   "tagline": "Practice responding to a dental appointment reminder.",
   "description": "Hear a fictional dental appointment reminder and discuss attendance, cancellation or rescheduling. With the documented browser configuration, verify the sample patient and confirm a simulated calendar change. A separate SIP option handles outbound calls.",
   "tags": [
