@@ -53,5 +53,5 @@
     "testRequest": "Compare two headphones under $100 and show their colors.",
     "configurationNote": "Set SHOPPING_TOOL_ORIGIN for voice tools. Use the sample catalog or configure Shopify Storefront. Multiple instances require Redis."
   },
-  "embeddable": false
+  "embeddable": true
 }

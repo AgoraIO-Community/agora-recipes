@@ -44,7 +44,7 @@
     "installCommand": "pnpm install --frozen-lockfile",
     "runCommand": "pnpm run dev"
   },
-  "embeddable": false,
+  "embeddable": true,
   "setup": {
     "packageName": "agora-dental-reminder-demo",
     "packageVersion": "0.1.11",

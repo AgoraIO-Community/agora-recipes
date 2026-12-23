@@ -51,5 +51,5 @@
     "testRequest": "Which rooms are available for two adults for two nights starting tomorrow?",
     "configurationNote": "Use SQLite locally and Turso on Vercel. Configure HOTEL_TOOL_ORIGIN and a session secret."
   },
-  "embeddable": false
+  "embeddable": true
 }
