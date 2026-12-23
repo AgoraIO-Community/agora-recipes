@@ -1,0 +1,21 @@
+{
+  "title": "Claim Check",
+  "tagline": "Test a claim out loud with a voice agent, or ask it what holds up in a video.",
+  "description": "A Next.js voice agent that questions you on one claim, or listens silently to a shared browser tab and gives feedback when asked. Shows manual turn control, tab audio as agent input, and voice and face cues measured in the browser. It is an experiment, not a lie detector.",
+  "tags": ["voice-ai"],
+  "platforms": ["TypeScript", "Web"],
+  "useCases": ["Voice AI", "Conversation Design"],
+  "capabilities": ["Conversational AI", "Voice Agent", "Agora RTC", "RTM", "Next.js", "Interruptions"],
+  "mainRepoUrl": "https://github.com/Devin066/agora-claim-check",
+  "recipeUrl": "https://github.com/Devin066/agora-claim-check/blob/main/README.md",
+  "author": "Devin066",
+  "updated": "2026-12-23",
+  "difficulty": "Intermediate",
+  "media": {
+    "thumbnail": "https://raw.githubusercontent.com/Devin066/agora-claim-check/f6b0bd73169772e5ea649db28925eeb058badeb6/docs/screenshot.webp",
+    "thumbnailAlt": "Claim Check room with a live transcript, a shared sample video and speech timeline, and the agent's feedback beside the measured cues",
+    "thumbnailSource": "https://raw.githubusercontent.com/Devin066/agora-claim-check/f6b0bd73169772e5ea649db28925eeb058badeb6/docs/screenshot.webp",
+    "demoNote": "English only · Agora account needed · Microphone for interviews · Chrome or Edge for video",
+    "labels": ["Voice agent"]
+  }
+}
