@@ -1,0 +1,14 @@
+{
+  "title": "Agora Bridge",
+  "tagline": "Talk to a Mac voice app from an ESP32 and see the result on the board.",
+  "description": "Build the ESP-IDF firmware and macOS menu bar app to stream microphone audio from an ESP32 over Agora RTC to BlackHole 2ch on a Mac. A separate voice app such as Skydive handles the commands, and Agora Bridge can send a live preview of the Mac screen back to the board.",
+  "tags": ["rtc", "voice-ai"],
+  "platforms": ["macOS", "ESP32", "ESP-IDF"],
+  "useCases": ["Voice AI", "Embedded", "Custom Media"],
+  "capabilities": ["Agora RTC", "RTSA", "Realtime Audio", "Custom Video Source"],
+  "mainRepoUrl": "https://github.com/ZhangPengPaul/agora-bridge",
+  "recipeUrl": "https://github.com/ZhangPengPaul/agora-bridge/blob/main/README.md",
+  "author": "ZhangPengPaul",
+  "updated": "2026-12-24",
+  "difficulty": "Intermediate"
+}
