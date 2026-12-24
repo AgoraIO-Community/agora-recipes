@@ -10,5 +10,10 @@
   "recipeUrl": "https://github.com/ZhangPengPaul/agora-bridge/blob/main/README.md",
   "author": "ZhangPengPaul",
   "updated": "2026-12-24",
-  "difficulty": "Intermediate"
+  "difficulty": "Intermediate",
+  "media": {
+    "videoUrl": "https://youtu.be/OD-0NIXZNFs",
+    "videoDuration": "0:49",
+    "demoNote": "ESP-Mosaico and Skydive demo in Mandarin with English and Chinese subtitles."
+  }
 }
