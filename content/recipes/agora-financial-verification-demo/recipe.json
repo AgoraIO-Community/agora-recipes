@@ -1,7 +1,7 @@
 {
   "title": "Bank Card Support Assistant",
-  "tagline": "Review a suspicious charge or lock a demo card by voice.",
-  "description": "Start a support call or respond to a simulated fraud alert. Verify the fictional profile on screen, review a transaction, lock a card, save a travel notice, or request a specialist. All actions use simulated bank records.",
+  "tagline": "Verify a fictional profile, review a charge and lock a demo card by voice.",
+  "description": "Use a voice assistant in a fictional banking workspace to review a transaction, respond to a fraud alert, lock a demo card, save a travel notice or request a specialist. All records and actions are simulated.",
   "tags": [
     "voice-ai"
   ],
@@ -22,7 +22,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-financial-verification-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-financial-verification-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-financial-verification-demo/main/docs/recipe-cover.webp",

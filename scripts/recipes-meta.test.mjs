@@ -115,3 +115,19 @@ test("media metadata is validated independently from recommendations", async () 
   await assert.rejects(load({ ...valid, media: { labels: 42 } }), /media.labels/)
   await assert.rejects(load({ ...valid, media: { thumbnailScale: -1 } }), /thumbnailScale/)
 })
+
+test("preview metadata rejects invalid destinations, opt-ins and incomplete CLI bindings", async () => {
+  for (const field of ["demoUrl", "mainRepoUrl", "recipeUrl"]) {
+    await assert.rejects(load({ ...valid, [field]: "https://user:password@example.org" }), /absolute HTTPS/)
+    await assert.rejects(load({ ...valid, [field]: "http://example.org" }), /absolute HTTPS/)
+  }
+  for (const field of ["title", "description", "tagline"]) {
+    await assert.rejects(load({ ...valid, [field]: " " }), /required string/)
+  }
+  await assert.rejects(load({ ...valid, demoUrl: undefined, embeddable: true }), /embeddable/)
+  await assert.rejects(load({ ...valid, embeddable: "true" }), /embeddable/)
+  const { cli } = JSON.parse(await readFile(new URL("../content/recipes/agora-speaking-coach-demo/recipe.json", import.meta.url), "utf8"))
+  for (const targetPath of [" ", "../outside", "/etc/file", "C:\\temp"]) {
+    await assert.rejects(load({ ...valid, cli: { ...cli, env: { ...cli.env, targetPath } } }), /targetPath/)
+  }
+})

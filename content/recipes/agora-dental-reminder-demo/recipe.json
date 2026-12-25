@@ -1,7 +1,7 @@
 {
-  "title": "Dental Appointment Reminder Assistant",
-  "tagline": "Try a voice reminder for a fictional dental appointment.",
-  "description": "Hear a sample appointment reminder, then practice confirming attendance, asking to cancel or discussing a new time. Your response stays in the conversation.",
+  "title": "Dental Appointment Reminder",
+  "tagline": "Practice responding to a dental appointment reminder.",
+  "description": "Hear a fictional dental appointment reminder and discuss attendance, cancellation or rescheduling. With the documented browser configuration, verify the sample patient and confirm a simulated calendar change. A separate SIP option handles outbound calls.",
   "tags": [
     "voice-ai"
   ],
@@ -10,19 +10,23 @@
   ],
   "useCases": [
     "Healthcare",
+    "Appointment Reminders",
     "Voice AI"
   ],
   "capabilities": [
     "Conversational AI",
     "Voice Agent",
     "Agora RTC",
-    "Next.js"
+    "Next.js",
+    "Tool Calling",
+    "Appointment Reminders",
+    "Simulated Scheduling"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-dental-reminder-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-dental-reminder-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-dental-reminder-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-23",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-dental-reminder-demo/main/docs/recipe-cover.webp",
@@ -39,5 +43,14 @@
     },
     "installCommand": "pnpm install --frozen-lockfile",
     "runCommand": "pnpm run dev"
+  },
+  "embeddable": true,
+  "setup": {
+    "packageName": "agora-dental-reminder-demo",
+    "packageVersion": "0.1.11",
+    "npmAvailable": true,
+    "directory": "my-dental-app",
+    "testRequest": "Can I move my appointment to another day?",
+    "configurationNote": "Set AGENT_TOOL_SERVER_URL and use Redis on Vercel for calendar tools. Only the separate outbound setup requires a phone provider."
   }
 }

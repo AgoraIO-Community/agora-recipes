@@ -1,7 +1,7 @@
 {
   "title": "Travel Booking Assistant",
-  "tagline": "Compare flights and rental cars by voice and try a test booking.",
-  "description": "Search for flights and rental cars in the Duffel sandbox. Review a quote, confirm a test booking, and check the receipt. You can cancel eligible bookings. No real tickets are issued or payments taken.",
+  "tagline": "Compare flights and rental cars in a test itinerary.",
+  "description": "Search Duffel test inventory for flights and rental cars, review a refreshed quote and confirm a sandbox booking. Check the receipt or cancel an eligible reservation. No live tickets or payments are issued.",
   "tags": [
     "voice-ai"
   ],
@@ -16,13 +16,17 @@
     "Conversational AI",
     "Voice Agent",
     "Agora RTC",
-    "Next.js"
+    "Next.js",
+    "Tool Calling",
+    "Duffel Sandbox",
+    "Flight Search",
+    "Car Rental"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-travel-booking-assistant-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-travel-booking-assistant-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-travel-booking-assistant-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-travel-booking-assistant-demo/main/docs/recipe-cover.webp",
@@ -42,9 +46,11 @@
   },
   "setup": {
     "packageName": "agora-travel-booking-assistant-demo",
-    "packageVersion": "0.1.0",
+    "packageVersion": "0.1.14",
     "npmAvailable": true,
     "directory": "my-travel-app",
-    "testRequest": "Find a round-trip flight from JFK to LAX for one adult, leaving in two weeks and returning five days later."
-  }
+    "testRequest": "Find a round trip from JFK to LAX next month.",
+    "configurationNote": "Use a Duffel test token, Redis, travel and cron secrets, AGENT_TOOL_SERVER_URL and Agora REST credentials."
+  },
+  "embeddable": true
 }

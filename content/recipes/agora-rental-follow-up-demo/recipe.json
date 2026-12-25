@@ -1,7 +1,7 @@
 {
   "title": "Real Estate Follow-Up Assistant",
-  "tagline": "Compare sample Austin rentals and discuss a viewing by voice.",
-  "description": "Share your budget, commute and move-in preferences, compare fictional rental listings and review a simulated viewing request.",
+  "tagline": "Compare sample homes and review a simulated viewing by voice.",
+  "description": "Compare sample homes in the Bay Area, New York and New Jersey. Save favorites, schedule a simulated tour and resume your search in the same browser. Listings are sample data and no real viewing is booked.",
   "tags": [
     "voice-ai"
   ],
@@ -9,20 +9,24 @@
     "TypeScript"
   ],
   "useCases": [
-    "Customer Support",
+    "Real Estate",
     "Voice AI"
   ],
   "capabilities": [
     "Conversational AI",
     "Voice Agent",
     "Agora RTC",
-    "Next.js"
+    "Next.js",
+    "Tool Calling",
+    "Property Search",
+    "Saved Searches",
+    "Tour Scheduling"
   ],
   "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-rental-follow-up-demo",
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-rental-follow-up-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-rental-follow-up-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-08",
+  "updated": "2026-12-23",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-rental-follow-up-demo/main/docs/recipe-cover.webp",
@@ -39,5 +43,14 @@
     },
     "installCommand": "pnpm install --frozen-lockfile",
     "runCommand": "pnpm run dev"
+  },
+  "embeddable": true,
+  "setup": {
+    "packageName": "agora-rental-follow-up-demo",
+    "packageVersion": "0.1.12",
+    "npmAvailable": true,
+    "directory": "my-rental-app",
+    "testRequest": "Show me three-bedroom homes in the South Bay under $1.5 million.",
+    "configurationNote": "Use AGENT_TOOL_SERVER_URL for voice actions. Repliers sample data is optional. Use Redis for multiple instances."
   }
 }
