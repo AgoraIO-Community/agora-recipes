@@ -1,0 +1,31 @@
+{
+  "title": "Aarogya Clinic Voice Receptionist",
+  "tagline": "A multilingual AI front desk that books, triages and routes clinic callers by voice.",
+  "description": "Aarogya answers calls for a fictional family clinic in English, Hindi, Gujarati or a Hinglish mix. A Google ADK agent on Gemini, connected as a custom LLM, uses tools to check real slot availability, book, reschedule or cancel visits, find the earliest slot, add callers to a waitlist, quote fees and lab-test preparation, share Google Maps directions and create an Add to Google Calendar invite. A keyword safety screen flags emergency symptoms before the model replies, stops booking and points callers to the ambulance number and nearby hospitals. A live clinic board shows each tool call, booking, waitlist entry and doctor note as the conversation happens. Clinic data is in-memory demo data; running it needs an Agora project, a Gemini API key and a public HTTPS URL for the agent endpoint.",
+  "tags": [
+    "voice-ai"
+  ],
+  "platforms": [
+    "TypeScript"
+  ],
+  "useCases": [
+    "Healthcare",
+    "Voice AI",
+    "Tool Use"
+  ],
+  "capabilities": [
+    "Conversational AI",
+    "Voice Agent",
+    "Agora RTC",
+    "Next.js",
+    "Gemini",
+    "Custom LLM",
+    "Tool Calling",
+    "RTM",
+    "STT",
+    "Interruptions"
+  ],
+  "mainRepoUrl": "https://github.com/harshbopaliya/aarogya-clinic-voice-receptionist",
+  "author": "Harsh Bopaliya",
+  "updated": "2026-12-13"
+}
