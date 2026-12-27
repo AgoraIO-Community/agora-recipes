@@ -17,9 +17,10 @@
     "Voice Agent",
     "Gemini",
     "Custom LLM",
-    "Tool Calling"
+    "Tool Calling",
+    "STT"
   ],
   "mainRepoUrl": "https://github.com/harshbopaliya/aarogya-clinic-voice-receptionist",
   "author": "Harsh Bopaliya",
-  "updated": "2026-12-22"
+  "updated": "2026-12-27"
 }
