@@ -14,6 +14,8 @@
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/satishjhanwer/marwadi-agent/8a775b79a437032e82326eb552b1e972f2d873c9/docs/images/nani-cover.webp",
     "thumbnailAlt": "Start screen of the app: an illustrated Dhapu Nani in a Rajasthani arch at night, beside the Devanagari title and a Start a story button",
-    "thumbnailSource": "https://raw.githubusercontent.com/satishjhanwer/marwadi-agent/8a775b79a437032e82326eb552b1e972f2d873c9/docs/images/nani-cover.webp"
+    "thumbnailSource": "https://raw.githubusercontent.com/satishjhanwer/marwadi-agent/8a775b79a437032e82326eb552b1e972f2d873c9/docs/images/nani-cover.webp",
+    "videoUrl": "https://github.com/satishjhanwer/marwadi-agent/releases/download/demo-video/dhapu-nani-demo.mp4",
+    "videoDuration": "1:47"
   }
 }
