@@ -1,0 +1,29 @@
+{
+  "title": "Marwadi Raja Voice Agent",
+  "tagline": "Talk live in Marwadi, Hindi, or English with Maharaja Vikram Singh Rathore on Gemini Live 1 and Agora.",
+  "description": "A Next.js voice agent featuring Maharaja Vikram Singh Rathore, a warm and dignified Marwadi Raja persona from Marwar. Powered by Agora Conversational AI Engine and Google Gemini Live 1 (models/gemini-live-1) with the Charon voice, it greets visitors in authentic Marwadi (Devanagari), adapts smoothly to Hindi or English, presents a royal obsidian-maroon and antique-gold UI, and streams live transcripts and latency metrics over Agora RTM. Built on AgoraIO-Community/agora-gemini-mllm-nextjs.",
+  "tags": ["voice-ai"],
+  "platforms": ["TypeScript"],
+  "useCases": ["Voice AI", "Conversational AI", "Multimodal"],
+  "capabilities": [
+    "Conversational AI",
+    "Voice Agent",
+    "Gemini",
+    "Gemini Live",
+    "Gemini Live 1",
+    "Multimodal",
+    "Next.js"
+  ],
+  "mainRepoUrl": "https://github.com/priyanshu-banshisoft/marwadi-raja-voice-agent",
+  "recipeUrl": "https://github.com/priyanshu-banshisoft/marwadi-raja-voice-agent/blob/main/docs/ai/RECIPE.md",
+  "author": "Priyanshu (priyanshu-banshisoft)",
+  "updated": "2026-12-30",
+  "difficulty": "Beginner",
+  "media": {
+    "thumbnail": "https://raw.githubusercontent.com/priyanshu-banshisoft/marwadi-raja-voice-agent/cecc71b3fe91c32792a36c29923afe4d8512f3a8/docs/images/marwadi-raja-cover.jpg",
+    "thumbnailAlt": "Portrait of Maharaja Vikram Singh Rathore, a Marwadi Raja wearing a saffron-and-crimson Bandhani pagri and ivory sherwani beneath a dark sandstone jharokha arch.",
+    "thumbnailSource": "https://raw.githubusercontent.com/priyanshu-banshisoft/marwadi-raja-voice-agent/cecc71b3fe91c32792a36c29923afe4d8512f3a8/docs/images/marwadi-raja-cover.jpg",
+    "demoNote": "Requires a microphone, an Agora App ID & App Certificate, and a Google API key. Defaults to Gemini Live 1 for Marwadi, Hindi, and English; Gemini Live Duplex 1 is English only.",
+    "labels": ["TypeScript", "Voice agent"]
+  }
+}
