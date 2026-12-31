@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import test from "node:test"
 import ts from "typescript"
+import { buildRecipePrompt } from "../lib/recipe-prompt.mjs"
 
 // Exercise the actual handlers with a small in-memory catalog and no Next runtime.
 function moduleUrl(file, imports = {}) {
@@ -16,7 +17,7 @@ function data(source) {
   return "data:text/javascript;base64," + Buffer.from(source).toString("base64")
 }
 const apiUrl = moduleUrl("lib/recipe-api.ts", { "@/lib/site": moduleUrl("lib/site.ts") })
-const { toRecipeApiSummary } = await import(apiUrl)
+const { toRecipeApiDetail, toRecipeApiSummary } = await import(apiUrl)
 const read = slug => ({ slug, ...JSON.parse(readFileSync(new URL("../content/recipes/" + slug + "/recipe.json", import.meta.url))) })
 const first = { ...read("agora-clinic-appointment-assistant-demo"), primaryPrompt: "SECRET", recipeDocument: { rawUrl: "https://example.org/doc", markdown: "SECRET" } }
 const community = { ...first, slug: "community", author: "agora" }
@@ -64,6 +65,44 @@ test("CLI and iframe are independent opt-ins and disabled values are omitted", (
   }
   assert.equal(toRecipeApiSummary(community).embeddable, false)
   assert.equal(toRecipeApiSummary(rtc).embeddable, false)
+})
+
+test("the six demos recommend the standard development command after init", () => {
+  for (const name of ["financial-verification", "recruitment-screening-assistant", "vehicle-service", "rental-follow-up", "dental-reminder", "service-feedback-survey"]) {
+    const meta = read(`agora-${name}-demo`)
+    const summary = toRecipeApiSummary(meta)
+    const recipeDocument = { rawUrl: meta.recipeUrl }
+    const primaryPrompt = buildRecipePrompt(meta, recipeDocument, meta.slug)
+    const detail = toRecipeApiDetail({ ...meta, recipeDocument, primaryPrompt })
+    assert.equal(summary.cliCommand, `agora init my-app --recipe ${meta.slug}`)
+    assert.equal(detail.cliCommand, summary.cliCommand)
+    assert.ok(!("cli" in summary))
+    assert.equal(detail.cli.runCommand, "pnpm run dev", meta.slug)
+    const guidance = [detail.tagline, detail.description, detail.primaryPrompt, detail.cli.installCommand].join("\n")
+    if (name === "financial-verification") {
+      assert.doesNotMatch(guidance, /dev:voice|cloudflared|tunnel|AGENT_TOOL_SERVER_URL/i)
+    }
+    if (name === "recruitment-screening-assistant" || name === "vehicle-service") {
+      assert.doesNotMatch(guidance, /\b(?:3212|3213)\b/)
+    }
+  }
+})
+
+test("bank profile verification stays on the form before voice actions", () => {
+  const bank = toRecipeApiSummary(read("agora-financial-verification-demo"))
+  assert.match(bank.tagline, /verify .* on screen/i)
+  assert.match(bank.description, /only .*on-screen form/i)
+})
+
+test("dental rescheduling requires the owner to confirm the new time on screen", () => {
+  const dental = toRecipeApiSummary(read("agora-dental-reminder-demo"))
+  assert.match(dental.description, /only the owner.*confirm the new time on screen/i)
+})
+
+test("the dental setup prompt uses the directory shown in the copyable CLI command", () => {
+  const meta = read("agora-dental-reminder-demo")
+  const prompt = buildRecipePrompt(meta, { rawUrl: meta.recipeUrl }, meta.slug)
+  assert.ok(prompt.includes(`${toRecipeApiSummary(meta).cliCommand} --project`))
 })
 
 test("a withdrawn demo omits its links and leaves the recipe and other demos in place", async () => {
