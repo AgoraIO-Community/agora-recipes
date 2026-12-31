@@ -1,7 +1,7 @@
 {
   "title": "Dental Appointment Reminder",
   "tagline": "Practice responding to a dental appointment reminder.",
-  "description": "Hear a fictional dental appointment reminder and discuss attendance, cancellation or rescheduling. With the documented browser configuration, verify the sample patient and confirm a simulated calendar change. A separate SIP option handles outbound calls.",
+  "description": "Hear a fictional dental reminder and discuss attendance, cancellation or rescheduling. In appointment mode, verify the sample patient on screen. Only the owner can authorize moving the existing visit and confirm the new time on screen. A separate SIP option handles outbound calls.",
   "tags": [
     "voice-ai"
   ],
@@ -26,7 +26,7 @@
   "recipeUrl": "https://github.com/AgoraIO-Community/agora-dental-reminder-demo/blob/main/RECIPE.md",
   "demoUrl": "https://agora-dental-reminder-demo.vercel.app/",
   "author": "Agora",
-  "updated": "2026-12-23",
+  "updated": "2026-12-31",
   "difficulty": "Intermediate",
   "media": {
     "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-dental-reminder-demo/main/docs/recipe-cover.webp",
@@ -49,7 +49,7 @@
     "packageName": "agora-dental-reminder-demo",
     "packageVersion": "0.1.11",
     "npmAvailable": true,
-    "directory": "my-dental-app",
+    "directory": "my-app",
     "testRequest": "Can I move my appointment to another day?",
     "configurationNote": "Set AGENT_TOOL_SERVER_URL and use Redis on Vercel for calendar tools. Only the separate outbound setup requires a phone provider."
   }
