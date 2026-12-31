@@ -1001,6 +1001,10 @@
     "desktop-pet": {
       "tagline": "创建一个可以互动和对话的 macOS 桌面伙伴。",
       "description": "创建悬浮桌宠，体验喂饭动画、逗猫草互动和 Agora 实时语音对话。按照 macOS 安装步骤，使用自己的服务账号配置语音识别、语言模型和语音合成。"
+    },
+    "rokid-agora-seoul-guide": {
+      "tagline": "在 Rokid Glasses 上做一个首尔语音向导：镜片显示实时字幕，可以拍照提问，还有步行导航演示。",
+      "description": "用 Agora Conversational AI 在 Rokid Glasses 上构建语音旅行向导。眼镜通过 WHIP 发送麦克风音频并播放回答，佩戴者可以随时打断。眼镜上的 Agent Worker 加入 Agora Signaling，在镜片上显示实时字幕，并把路牌和菜单的照片发给智能体。一个小型 Node.js 后端负责签发令牌、启动和停止智能体，并提供可选的步行导航演示。中文教程还包含使用声网项目和 Rokid 国内账号的普通话版本。"
     }
   }
 }

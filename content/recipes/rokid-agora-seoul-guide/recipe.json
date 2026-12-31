@@ -1,7 +1,7 @@
 {
   "title": "Rokid × Agora Seoul Guide",
   "tagline": "A voice travel guide for Seoul on Rokid Glasses, with live captions on the lens, photo questions and walking directions.",
-  "description": "Build a voice travel guide that runs on Rokid Glasses with Agora Conversational AI. The glasses send microphone audio over WHIP and play the reply, and the wearer can interrupt at any time. An Agent Worker on the glasses joins Agora Signaling to show live captions on the lens and to send photos of signs and menus to the agent. A small Node.js backend issues tokens, starts and stops the agent, and serves an optional walking directions demo. The recipe is written in English, Simplified Chinese and Korean.",
+  "description": "Build a voice travel guide that runs on Rokid Glasses with Agora Conversational AI. The glasses send microphone audio over WHIP and play the reply, and the wearer can interrupt at any time. An Agent Worker on the glasses joins Agora Signaling to show live captions on the lens and to send photos of signs and menus to the agent. A small Node.js backend issues tokens, starts and stops the agent, and serves an optional walking directions demo. The recipe is written in English, Simplified Chinese and Korean. The Simplified Chinese guide also covers a Mandarin version for Shengwang projects and mainland China Rokid accounts.",
   "tags": ["voice-ai", "rtc"],
   "platforms": ["Rokid Glasses", "JavaScript"],
   "useCases": ["Travel", "Voice AI", "Hardware"],
@@ -17,7 +17,7 @@
   "mainRepoUrl": "https://github.com/shczhen/rokid-agora-seoul-guide",
   "recipeUrl": "https://github.com/shczhen/rokid-agora-seoul-guide/blob/main/README.md",
   "author": "shczhen",
-  "updated": "2026-12-16",
+  "updated": "2026-12-22",
   "difficulty": "Intermediate",
   "media": {
     "title": "Seoul Guide",
@@ -29,8 +29,8 @@
     "thumbnailSource": "https://github.com/shczhen/rokid-agora-seoul-guide/blob/main/docs/images/cover/cover.jpg",
     "videoUrl": "https://github.com/shczhen/rokid-agora-seoul-guide/releases/download/v1.2.0/seoul-guide.mp4",
     "videoDuration": "0:15",
-    "demoNote": "The video is an illustrated concept film, not device footage: the scenes are drawn, the voices are synthetic, and the lens display is unmodified output of the app in the Rokid Ink simulator. Running the recipe needs Rokid Glasses with a Rokid developer account, and an Agora project with Conversational AI enabled. The guide speaks English. Walking directions are a demonstration that starts from a fixed point and uses public map services. The Gemini Live profile is not tested on the glasses.",
+    "demoNote": "The video is an illustrated concept film, not device footage: the scenes are drawn, the voices are synthetic, and the lens display is unmodified output of the app in the Rokid Ink simulator. Running the recipe needs Rokid Glasses with a Rokid developer account, and an Agora project with Conversational AI enabled. The guide speaks English. A Mandarin version needs a Shengwang project, a mainland China Rokid account and a MiniMax API key for mainland China; its steps are in the Simplified Chinese guide. Walking directions are a demonstration that starts from a fixed point and uses public map services. The Gemini Live profile is not tested on the glasses.",
     "labels": ["Smart glasses", "Voice AI"],
-    "searchTerms": ["rokid", "glasses", "AR", "wearable", "seoul", "眼镜", "导游", "字幕", "안경", "서울"]
+    "searchTerms": ["rokid", "glasses", "AR", "wearable", "seoul", "眼镜", "导游", "声网", "shengwang", "字幕", "안경", "서울"]
   }
 }
