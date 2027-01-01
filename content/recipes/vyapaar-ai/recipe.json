@@ -1,0 +1,27 @@
+{
+  "title": "Vyapaar AI",
+  "tagline": "Voice ordering and inventory for textile wholesalers.",
+  "description": "Returning buyers can reorder fabric by voice, request a policy-based discount, and confirm a quote that splits available stock from backordered metres. The owner dashboard shows orders, receivables, and what needs sourcing. The ordering desk uses Gemini 4 Live directly, and the project also includes the original Agora voice quickstart.",
+  "tags": [
+    "voice-ai"
+  ],
+  "platforms": [
+    "TypeScript",
+    "Web"
+  ],
+  "useCases": [
+    "Voice AI",
+    "Sales"
+  ],
+  "capabilities": [
+    "Voice Agent",
+    "Gemini 4 Live",
+    "Function Calling",
+    "Next.js"
+  ],
+  "mainRepoUrl": "https://github.com/neel2026/vyapaar-ai",
+  "recipeUrl": "https://github.com/neel2026/vyapaar-ai/blob/main/README.md",
+  "author": "Neel Patel",
+  "updated": "2026-12-13",
+  "difficulty": "Intermediate"
+}
