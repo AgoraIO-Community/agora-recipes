@@ -1,0 +1,19 @@
+{
+  "title": "Talent Network Voice Assistant",
+  "tagline": "Turn a conversation about your work into an editable talent profile.",
+  "description": "Practice a startup talent application with Quinn. Speak or type answers, explore follow-up questions tailored to your student status, and review a downloadable draft. Use the fictional sample profile to try the flow. No application is submitted.",
+  "tags": ["voice-ai"],
+  "platforms": ["TypeScript"],
+  "useCases": ["Recruitment", "Voice Forms"],
+  "capabilities": ["Conversational AI", "Tool Calling", "Agora RTC", "Agora RTM", "Next.js"],
+  "mainRepoUrl": "https://github.com/AgoraIO-Community/agora-talent-network-assistant-demo",
+  "recipeUrl": "https://github.com/AgoraIO-Community/agora-talent-network-assistant-demo/blob/main/RECIPE.md",
+  "author": "digitallysavvy",
+  "updated": "2026-12-17",
+  "difficulty": "Intermediate",
+  "media": {
+    "thumbnail": "https://raw.githubusercontent.com/AgoraIO-Community/agora-talent-network-assistant-demo/b52e7fd1934b6f9a13e5419598e490a2102b639b/docs/recipe-cover.webp",
+    "thumbnailSource": "https://raw.githubusercontent.com/AgoraIO-Community/agora-talent-network-assistant-demo/b52e7fd1934b6f9a13e5419598e490a2102b639b/docs/recipe-cover.webp",
+    "thumbnailAlt": "A translucent profile card floats above a colorful voice waveform."
+  }
+}
