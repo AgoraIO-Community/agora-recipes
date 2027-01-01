@@ -79,6 +79,87 @@ Material URLs must use absolute HTTPS URLs without embedded credentials. Omit un
 
 When `recipeUrl` is present, `difficulty` is required; otherwise it is optional. Whenever supplied, `difficulty` must be `Beginner`, `Intermediate`, or `Advanced`. For a standalone GitHub guide, the loader can infer `mainRepoUrl` from the guide's repository. A guide outside GitHub needs an explicit `mainRepoUrl`. `cli` configuration is only valid on entries with a guide. Entries without guides do not expose a guide reader or recipe prompt and stay outside Recipe-specific API and Markdown responses.
 
+## CLI engine-version metadata
+
+For AI recipes with a guide, declare supported Conversational AI versions explicitly
+in optional `cli.engineVersions`. The version selector is implemented in
+[Agora CLI PR #101](https://github.com/AgoraIO/cli/pull/101); publish commands using
+`--engine-version` only after that CLI release is available, and check the installed
+CLI help. This documentation change does not release the CLI or migrate recipes.
+
+The following is a `cli` fragment, not a complete catalog entry. Keep the required
+base `projectType` and complete `env` metadata valid for older CLIs:
+
+```json
+{
+  "cli": {
+    "projectType": "node",
+    "env": {
+      "examplePath": "server/.env.example",
+      "targetPath": "server/.env.local",
+      "appIdKey": "AGORA_APP_ID",
+      "appCertificateKey": "AGORA_APP_CERTIFICATE"
+    },
+    "installCommand": "npm install",
+    "runCommand": "npm run dev",
+    "engineVersions": {
+      "2": { "ref": "v2" },
+      "3": { "ref": "main" }
+    }
+  }
+}
+```
+
+Use actual paths and commands from the recipe. Keys are `"2"` and `"3"`, and each
+entry requires a distinct valid Git `ref` verified to contain that version. These
+are explicit mappings, not branch-name conventions. A recipe that only supports
+v2 on main can instead declare this fragment inside `cli`:
+
+```json
+{
+  "engineVersions": {
+    "2": { "ref": "main" }
+  }
+}
+```
+
+Never assume main means v3, search for a similarly named branch, or fall back to
+the repository default when a requested version/ref is unsupported. Declaring
+both versions does not migrate either implementation. Do not infer compatibility
+from npm latest, a repository name or a user's location.
+
+Each version entry may override `env`, `installCommand` and `runCommand`. An env
+override supplies the complete four-field env object shown above; it is not a
+partial field merge. Omitted overrides inherit base CLI metadata. Setup commands
+are guidance returned to the developer, not permission to execute catalog text.
+Do not put credentials in metadata or commit environment files containing them.
+
+For version-aware recipes, the CLI selects flag, environment override, explicitly
+declared ref, saved preference, then declared v3 (otherwise v2), in that order.
+Contradictory version/ref choices fail. An explicit v3 request on a v2-only mapping
+fails rather than falling back. Successful setup records the selected version/ref
+locally and returns JSON guidance; it does not prompt, change the saved default or
+upgrade an existing app. CN setup remains blocked until verified regional support
+is provided; mapping v2 does not establish that support.
+
+Recipes without this metadata retain their existing no-selector workflow. Explicit
+version/ref selection requires catalog opt-in. Older CLIs do not use this mapping:
+they still clone the repository default and use base env/setup metadata, so verify
+that combination before changing the default branch or base metadata.
+
+Before declaring support, verify each ref's published SDK pin, env paths, install
+and startup commands, and CLI scaffold/credential behavior. Record live acceptance
+separately from build or fixture tests. Keep the guide consistent with the selected
+version. Check the deployed recipe-detail API returns the mapping before announcing
+availability. See the [CLI contract](https://github.com/AgoraIO/cli/blob/feat/convoai-v3-ga/docs/recipe-engine-versions.md)
+and [catalog adoption handoff](https://github.com/AgoraIO/cli/issues/114).
+
+Maintainer follow-up: the current loader and recipe API pass through the `cli`
+object, but `RecipeCLIConfig` and catalog validation currently describe only base
+fields. Add typed validation and regression tests for this mapping before relying
+on catalog checks to reject malformed version declarations. This docs-only change
+does not implement that validation or opt any production recipe into both versions.
+
 ## Media and Recommendations
 
 Keep media in the entry's `recipe.json`, independently of recommendation:

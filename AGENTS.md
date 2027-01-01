@@ -129,6 +129,8 @@ Optional `demoUrl` is an absolute HTTPS link to an existing web demo or native d
 
 `updated` must be a valid `YYYY-MM-DD` date. `platforms` should use clear language or runtime labels such as `TypeScript`, `Python`, `Go`, `iOS`, or `Android`; reuse existing labels when possible so filters stay useful.
 
+For AI recipe version selection, follow [CLI engine-version metadata](CONTRIBUTING.md#cli-engine-version-metadata). Require explicit verified `cli.engineVersions` mappings; never infer versions from branch names or fall back to an undeclared branch. Preserve base CLI metadata for older clients and gate selector commands on the CLI release.
+
 ## Recipe Quality Checklist
 
 - The slug is kebab-case and matches the implementation repo path where practical.
