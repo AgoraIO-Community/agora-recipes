@@ -1,0 +1,21 @@
+{
+  "title": "Dhapu Nani's Folk Tales",
+  "tagline": "Listen to Rajasthani folk tales from a Marwadi-speaking voice nani in your browser.",
+  "description": "Talk to Dhapu, a grandmother persona from Jodhpur who tells Rajasthani folk tales in Marwadi, pausing between parts to ask what happens next. The Next.js app runs Gemini Live 1 on Agora Conversational AI Engine, with an animated storyteller that follows the live audio and a live transcript, and helps developers adapt a regional-language voice persona of their own.",
+  "tags": ["voice-ai"],
+  "platforms": ["TypeScript"],
+  "useCases": ["Entertainment", "Voice AI", "Conversational AI"],
+  "capabilities": ["Conversational AI", "Voice Agent", "Agora RTC", "RTM", "Gemini Live", "Gemini Live 1", "Speech-to-Speech", "Avatar", "Next.js"],
+  "mainRepoUrl": "https://github.com/satishjhanwer/marwadi-agent",
+  "recipeUrl": "https://github.com/satishjhanwer/marwadi-agent/blob/main/docs/ai/RECIPE.md",
+  "author": "Satish Jhanwer",
+  "updated": "2026-12-28",
+  "difficulty": "Intermediate",
+  "media": {
+    "thumbnail": "https://raw.githubusercontent.com/satishjhanwer/marwadi-agent/8a775b79a437032e82326eb552b1e972f2d873c9/docs/images/nani-cover.webp",
+    "thumbnailAlt": "Start screen of the app: an illustrated Dhapu Nani in a Rajasthani arch at night, beside the Devanagari title and a Start a story button",
+    "thumbnailSource": "https://raw.githubusercontent.com/satishjhanwer/marwadi-agent/8a775b79a437032e82326eb552b1e972f2d873c9/docs/images/nani-cover.webp",
+    "videoUrl": "https://github.com/satishjhanwer/marwadi-agent/releases/download/demo-video/dhapu-nani-demo.mp4",
+    "videoDuration": "1:47"
+  }
+}
