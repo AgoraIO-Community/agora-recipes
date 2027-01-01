@@ -11,7 +11,8 @@
     { "slug": "bhaasha-agora" },
     { "slug": "daily-mandir-ai" },
     { "slug": "watchwise-ai" },
-    { "slug": "agora-gemma-voice-coach" }
+    { "slug": "agora-gemma-voice-coach" },
+    { "slug": "agora-bridge" }
   ],
   "actions": [
     {
