@@ -1,0 +1,34 @@
+{
+  "title": "TourBuddy AI",
+  "tagline": "Talk with a voice tour guide on iPhone that finds places, answers route questions, and opens Apple Maps.",
+  "description": "Ask TourBuddy about attractions, restaurants, and routes, then say where you want to go. A SwiftUI iOS app joins an Agora channel, renders the live transcript over RTM, and calls a local FastAPI server that issues tokens and starts an Agora Conversational AI agent with Deepgram STT, Agora-managed OpenAI, and MiniMax TTS. Optional Google Maps MCP tools resolve places and routes, and agent tool calls post navigation and map-link events that the app opens in Apple Maps or shows as links.",
+  "tags": [
+    "voice-ai"
+  ],
+  "platforms": [
+    "iOS",
+    "Swift",
+    "Python"
+  ],
+  "useCases": [
+    "Travel",
+    "Voice AI",
+    "Tool Use"
+  ],
+  "capabilities": [
+    "Conversational AI",
+    "Voice Agent",
+    "Agora RTC",
+    "RTM",
+    "MCP",
+    "Tool Calling",
+    "FastAPI"
+  ],
+  "mainRepoUrl": "https://github.com/sowmyapuranik1-bot/TourBuddyAI",
+  "author": "Sowmya",
+  "updated": "2026-12-16",
+  "media": {
+    "videoUrl": "https://youtube.com/shorts/c6DD7OsKKfg",
+    "demoNote": "Runs from source on macOS with Xcode and an iOS Simulator or device, plus the FastAPI server in server/ with an Agora App ID and App Certificate. Place search and routes need a Google Maps API key; Apple Maps navigation needs a public HTTPS NAVIGATION_EVENT_URL."
+  }
+}
