@@ -1,0 +1,37 @@
+{
+  "title": "PropertyOps: Voice AI Ops Copilot for Hotel Front Desks",
+  "tagline": "A voice copilot for hotel front desks that moves rooms, enforces policy, records approvals, and hands over the shift.",
+  "description": "PropertyOps is a voice-first operations copilot for hotel duty managers. It looks up guests and room availability, applies hotel policy server-side, moves rooms, records compensation with human approval codes, creates department tasks with SLAs, corrects folio charges, and summarizes the shift handover on a live console with an audit trail.",
+  "tags": [
+    "voice-ai",
+    "rtc"
+  ],
+  "platforms": [
+    "Python",
+    "Web"
+  ],
+  "useCases": [
+    "Hospitality",
+    "Voice AI",
+    "Tool Use",
+    "Task Automation"
+  ],
+  "capabilities": [
+    "Conversational AI",
+    "Voice Agent",
+    "Agora RTC",
+    "Tool Calling",
+    "FastAPI",
+    "SQLite",
+    "STT",
+    "TTS",
+    "Observability"
+  ],
+  "demoUrl": "https://propertyops-lemd.onrender.com",
+  "mainRepoUrl": "https://github.com/m-prabhu/PropertyOps",
+  "author": "m-prabhu",
+  "updated": "2026-12-17",
+  "media": {
+    "demoNote": "Microphone required. Hosted on Render's free tier; the first visit may take up to a minute to wake. Use Reset demo state to restore the seeded hotel."
+  }
+}

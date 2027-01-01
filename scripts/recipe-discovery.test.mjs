@@ -90,7 +90,7 @@ test('search spans fields, supports multiple words, and includes Chinese aliases
 })
 test('topic, category, platform, and preview filters combine without hiding valid matches', () => {
   const results = search('', { topic: 'tools', platforms: ['Python'], category: 'rtc', previewOnly: true })
-  assert.deepEqual(results.map(recipe => recipe.slug), ['aria-voice-sales-agent'])
+  assert.deepEqual(results.map(recipe => recipe.slug), ['propertyops', 'aria-voice-sales-agent'])
   assert.equal(search('not-a-real-recipe-zzzz').length, 0)
 })
 test('descriptions, card summaries, natural phrases, and domain aliases are searchable', () => {
