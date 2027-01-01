@@ -17,7 +17,7 @@ for (const locale of locales) {
   assert.ok(directory.includes('voice-ai-hackathon-2026'), `${locale}: activity archive`)
   const topic = await html(localized('/topics/voice-ai-in-practice', locale))
   const cards = [...topic.matchAll(/<article[^>]*data-recipe-slug="[^"]+"[^>]*>([\s\S]*?)<\/article>/g)]
-  assert.equal(cards.length, 8, `${locale}: explicit Topic members`)
+  assert.equal(cards.length, 9, `${locale}: explicit Topic members`)
   for (const [, card] of cards) assert.doesNotMatch(card, /href="(?:\/(?:zh-Hans|zh-Hant|ja|hi|es|pt-BR))?\/topics\//, 'cards do not link Topic membership')
   const conference = await html(localized('/topics/irte2026', locale))
   assert.ok(conference.includes('dumpling-booth'), `${locale}: conference explicitly includes the original Dumpling Booth entry`)
