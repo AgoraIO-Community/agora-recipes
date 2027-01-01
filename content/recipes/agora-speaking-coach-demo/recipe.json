@@ -45,7 +45,7 @@
   },
   "setup": {
     "packageName": "agora-speaking-coach-demo",
-    "packageVersion": "0.1.11",
+    "packageVersion": "0.1.13",
     "npmAvailable": true,
     "directory": "my-speaking-app",
     "testRequest": "Help me introduce myself in Spanish.",
