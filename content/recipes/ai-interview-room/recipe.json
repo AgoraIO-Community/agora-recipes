@@ -1,0 +1,40 @@
+{
+  "title": "AI Interview Room",
+  "tagline": "Practice job interviews with a live AI interviewer, by video, illustration or voice.",
+  "description": "Paste a job post, share your résumé, and talk to a live AI interviewer: an Anam video avatar, an illustrated interviewer or voice only. Every question is tied to a line from the job post and your experience, and the set changes each time you practise. Follow-ups stay short, and you get a scored report with tone, sentiment, a STAR check and an ideal answer for each question, plus a live transcript and Agora call analytics. Access codes set the interview length (5, 10 or 30 minutes) and which interviewers are offered.",
+  "tags": [
+    "voice-ai",
+    "rtc"
+  ],
+  "platforms": [
+    "Web",
+    "React",
+    "Node.js"
+  ],
+  "useCases": [
+    "Interview Practice",
+    "Education",
+    "Voice AI"
+  ],
+  "capabilities": [
+    "Conversational AI",
+    "Voice Agent",
+    "Agora RTC",
+    "Avatar"
+  ],
+  "mainRepoUrl": "https://github.com/anishTPM/ai-interview-room",
+  "recipeUrl": "https://github.com/anishTPM/ai-interview-room/blob/main/README.md",
+  "demoUrl": "https://ai-interview.apps.anish3d.com/?code=AGORA",
+  "author": "Anish Shah",
+  "updated": "2026-12-22",
+  "difficulty": "Intermediate",
+  "media": {
+    "thumbnail": "https://raw.githubusercontent.com/anishTPM/ai-interview-room/2629d469fc32a86e45149f5cdb82a303da6b9f1d/docs/recipe-cover.webp",
+    "thumbnailAlt": "Interview Room home page: the headline Practice job interviews with AI, an access code field, and a ribbon showing how a question is built from the job post and résumé.",
+    "thumbnailSource": "https://raw.githubusercontent.com/anishTPM/ai-interview-room/2629d469fc32a86e45149f5cdb82a303da6b9f1d/docs/recipe-cover.webp",
+    "demoNote": "English only. Needs a microphone. The demo link fills in AGORA, a limited trial code (5 minutes, 2 questions). If it has run out, use Request code on the home page to ask the author on LinkedIn.",
+    "labels": [
+      "Video avatar"
+    ]
+  }
+}
