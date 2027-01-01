@@ -1,0 +1,35 @@
+{
+  "title": "Kids Storybook Voice Demo",
+  "tagline": "Hatch a turtle, meet a butterfly, and ask a country guide about the Taj Mahal.",
+  "description": "Build a Next.js storybook that starts an Agora voice session for the character a child selects. The Chrome walkthrough shows live English greetings, suggested questions, spoken replies and captions across three scenes.",
+  "tags": [
+    "voice-ai",
+    "rtc"
+  ],
+  "platforms": [
+    "TypeScript"
+  ],
+  "useCases": [
+    "Education",
+    "Voice AI"
+  ],
+  "capabilities": [
+    "Conversational AI",
+    "Voice Agent",
+    "Agora RTC",
+    "Next.js"
+  ],
+  "mainRepoUrl": "https://github.com/Arpitnolkha/Kidfundemo",
+  "recipeUrl": "https://github.com/Arpitnolkha/Kidfundemo/blob/main/README.md",
+  "demoUrl": "https://kidfundemo.vercel.app/",
+  "author": "Arpit Nolkha",
+  "updated": "2026-12-22",
+  "difficulty": "Intermediate",
+  "media": {
+    "thumbnail": "https://raw.githubusercontent.com/Arpitnolkha/Kidfundemo/0cb9f7735a6fc325ebda884603e932d178072a96/docs/images/thumbnail.webp",
+    "thumbnailSource": "https://github.com/Arpitnolkha/Kidfundemo/blob/0cb9f7735a6fc325ebda884603e932d178072a96/docs/images/thumbnail.webp",
+    "thumbnailAlt": "“A Talking World!” illustration of a smiling green turtle hatching beside a blue butterfly and a globe topped with landmarks.",
+    "videoUrl": "https://youtu.be/-QqozHBx9WM",
+    "demoNote": "Use Chrome with microphone permission and audio output. Local setup uses Node 24 and pnpm 11.21.0. Demo mode gives mock text replies without keys. Live hosting needs Agora RTC, RTM and Conversational AI, an App ID, a server-side App Certificate and a Murf API key. English replies were tested with suggested questions. Hindi and Hinglish are experimental. Spoken input and other browsers remain unverified."
+  }
+}
